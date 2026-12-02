@@ -159,7 +159,9 @@ team. So does the pool: *"top 20 RB"* must stay RB and not widen into the flex p
 ## Not built yet
 
 `settle.py` — read `status = 'pending_condition'` from the ledger, run each through interpret →
-evaluate → explain, write `resolution_json` back. Waiting on real filed trades and a finished
+evaluate → explain, write `resolution_json` back. The form's pick board reads
+`resolution.branch` (`"if_true"` / `"if_false"`) — or `resolution.met` — to know which picks moved,
+so the settlement record must carry one of them alongside the explanation. Waiting on real filed trades and a finished
 season.
 
 Worth doing before then: run `interpret` at **filing** time and show the manager how the agent

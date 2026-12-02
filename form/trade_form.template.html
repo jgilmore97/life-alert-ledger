@@ -106,30 +106,11 @@
     background:repeating-linear-gradient(90deg, var(--gold) 0 12px, transparent 12px 24px);
   }
 
-  /* ---------- masthead: the program cover ---------- */
-  .masthead {
-    background:var(--accent); color:var(--on-accent);
-    border:4px solid var(--edge);
-    box-shadow:inset 0 9px 0 var(--gold), inset 0 -9px 0 var(--gold), 8px 8px 0 var(--shade);
-    padding:26px 24px; margin-bottom:30px;
-  }
   h1 {
     font-family:var(--display); font-weight:400; font-size:clamp(34px,7vw,64px);
     line-height:.98; margin:0 0 10px; text-transform:uppercase; color:var(--on-accent);
     text-shadow:4px 4px 0 var(--hot);
   }
-  .standfirst {
-    color:var(--on-accent); opacity:.92; max-width:46ch; margin:0; font-size:15.5px;
-    text-wrap:balance;
-  }
-  .playbill { display:flex; align-items:center; gap:24px; }
-  .playbill > div { min-width:0; }
-  .playdiagram { width:210px; height:100px; flex:none; color:var(--on-accent); opacity:.9; }
-  .playdiagram line, .playdiagram circle, .playdiagram path { fill:none; stroke:currentColor; stroke-width:3; }
-  .playdiagram .route { stroke-dasharray:6 5; }
-  .playdiagram .head { fill:currentColor; stroke:none; }
-  @media (max-width:760px) { .playdiagram { display:none; } }
-
   .notice {
     margin:0 0 26px; padding:13px 16px; font-size:15px; font-weight:500;
     background:var(--gold); color:var(--on-gold);
@@ -398,6 +379,174 @@
   .entry-cond .q { font-family:var(--block); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
   .entry-terms { font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:8px; }
 
+
+  /* ---------- tabs: two tickets on the program cover ---------- */
+  .wrap.wide { max-width:1240px; }
+  .tabs { display:flex; gap:12px; margin:0 0 30px; flex-wrap:wrap; }
+  .tab {
+    font-family:var(--block); font-weight:400; font-size:19px; letter-spacing:.09em;
+    text-transform:uppercase; cursor:pointer; padding:9px 20px 8px;
+    background:var(--surface); color:var(--ink); border:3px solid var(--edge); border-radius:0;
+    box-shadow:var(--hard-sm); transition:transform .05s, box-shadow .05s;
+  }
+  .tab:hover { background:var(--surface-2); }
+  .tab[aria-selected="true"] { background:var(--gold); color:var(--on-gold); box-shadow:var(--hard); }
+  .tab:active { transform:translate(3px,3px); box-shadow:0 0 0 var(--shade); }
+
+  /* ---------- pick board ---------- */
+  .board-tools {
+    display:flex; flex-wrap:wrap; gap:10px 20px; align-items:center; margin-bottom:16px;
+    font-size:14px; font-weight:600;
+  }
+  .legend { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; }
+  .legend > span { display:inline-flex; align-items:center; gap:8px; }
+  .legend .tile { cursor:default; width:auto; padding:2px 8px; box-shadow:none; }
+  .legend .tile[data-badge] { margin-right:8px; padding-right:24px; }
+  .board-tools label {
+    display:inline-flex; gap:8px; align-items:center; margin-left:auto; cursor:pointer;
+    font-family:var(--block); font-weight:400; font-size:14px; letter-spacing:.1em; text-transform:uppercase;
+  }
+  .board-tools input { accent-color:var(--hot); width:17px; height:17px; }
+
+  .board { background:var(--surface); border:3px solid var(--edge); box-shadow:var(--hard); }
+  .brow {
+    display:grid; grid-template-columns:176px repeat(var(--years), minmax(0, 1fr));
+    border-top:3px solid var(--edge);
+  }
+  .brow.head {
+    border-top:none; position:sticky; top:0; z-index:5;
+    background:var(--accent); color:var(--on-accent); border-bottom:0;
+  }
+  .brow.head > div {
+    font-family:var(--block); font-size:14px; letter-spacing:.12em; text-transform:uppercase;
+    padding:9px 12px 8px;
+  }
+  .brow.head > div + div { border-left:3px solid var(--edge); }
+  .brow.head .yr { font-size:26px; letter-spacing:.05em; line-height:1.1; }
+  .brow.head .lanes {
+    display:grid; grid-template-columns:repeat(var(--rounds), minmax(0, 1fr)); gap:6px; margin-top:3px;
+    font-family:var(--mono); font-size:11.5px; font-weight:700; letter-spacing:.04em; opacity:.85;
+  }
+  .bmgr { padding:12px 13px; background:var(--surface-2); }
+  .bmgr .nm {
+    font-family:var(--block); font-size:18px; letter-spacing:.05em; text-transform:uppercase; line-height:1.15;
+  }
+  .bmgr .tm { font-size:13px; color:var(--muted); line-height:1.3; font-weight:500; }
+  .bcell {
+    padding:11px 11px 12px; display:grid; grid-template-columns:repeat(var(--rounds), minmax(0, 1fr));
+    gap:6px; align-items:start; border-left:3px solid var(--edge);
+  }
+  .lane { display:flex; flex-direction:column; gap:7px; min-width:0; }
+  .bcell .yr-tag { display:none; grid-column:1 / -1; }
+
+  /* a pick is a ticket stub: black outline, hard shadow, colour says whose it is */
+  .tile {
+    position:relative; display:flex; flex-direction:column; align-items:flex-start;
+    width:100%; min-width:0; padding:4px 7px 5px; cursor:pointer; text-align:left;
+    font-family:var(--mono); line-height:1.2; color:var(--ink);
+    background:var(--surface); border:2px solid var(--edge); border-radius:0;
+    box-shadow:2px 2px 0 var(--shade); transition:transform .05s, box-shadow .05s;
+  }
+  .tile:active { transform:translate(2px,2px); box-shadow:0 0 0 var(--shade); }
+  .tile .rd { font-size:14px; font-weight:700; }
+  .tile.r1 .rd { font-family:var(--block); font-weight:400; font-size:17px; letter-spacing:.04em; line-height:1.1; }
+  .tile .sub {
+    font-family:var(--body); font-size:11.5px; font-weight:600; line-height:1.25; opacity:.8;
+    max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .tile .sub.br {
+    font-family:var(--block); font-weight:400; font-size:11.5px; letter-spacing:.1em;
+    text-transform:uppercase; opacity:1;
+  }
+  .tile .sub.dest { opacity:1; font-weight:700; }
+  .tile.acq { background:var(--good); color:var(--paper); }
+  .tile.acq .sub { opacity:.95; }
+  .tile.cond {
+    border-style:dashed; box-shadow:none; color:var(--ink);
+    background:repeating-linear-gradient(135deg, var(--cond-soft) 0 6px, transparent 6px 12px);
+  }
+  .tile.in { background:var(--gold); color:var(--on-gold); }
+  .tile.out {
+    background:transparent; border:2px dashed var(--line); box-shadow:none; color:var(--muted);
+  }
+  .tile.out .rd { text-decoration:line-through; text-decoration-thickness:2px; text-decoration-color:var(--hot); }
+  .tile[data-badge]::after {
+    content:attr(data-badge); min-width:19px; height:19px; padding:0 4px;
+    background:var(--hot); color:var(--on-hot); border:2px solid var(--edge); border-radius:50%;
+    font:400 11px/15px var(--block); letter-spacing:.04em; text-align:center;
+  }
+  .tile[data-badge]::after { position:absolute; top:-9px; right:-9px; }
+  .tile:hover { background-image:linear-gradient(rgba(0,0,0,.06), rgba(0,0,0,.06)); }
+  .tile.linked, .tile.cond-hot { outline:3px solid var(--hot); outline-offset:2px; }
+  .tile[aria-pressed="true"] { outline:3px solid var(--edge); outline-offset:2px; }
+
+  /* a pick's history prints out on greenbar, like the trade preview */
+  .bdetail {
+    grid-column:1 / -1; border-top:3px solid var(--edge);
+    padding:14px 36px 16px; font-size:14.5px; display:flex; flex-direction:column; gap:10px;
+    background:
+      radial-gradient(circle at 11px 50%, var(--paper) 3.5px, transparent 4px) left  / 22px 26px repeat-y,
+      radial-gradient(circle at 11px 50%, var(--paper) 3.5px, transparent 4px) right / 22px 26px repeat-y,
+      repeating-linear-gradient(180deg, var(--bar1) 0 26px, var(--bar2) 26px 52px);
+  }
+  .bdetail .dh { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  .bdetail .dt { font-family:var(--block); font-size:21px; letter-spacing:.05em; text-transform:uppercase; }
+  .bdetail .dx {
+    margin-left:auto; cursor:pointer; padding:4px 10px; background:var(--surface);
+    font-family:var(--block); font-size:14px; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--ink); border:2.5px solid var(--edge); box-shadow:var(--hard-sm);
+  }
+  .bdetail ol { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; }
+  .bdetail li { font-family:var(--mono); font-size:14px; font-weight:700; line-height:26px; }
+  .bdetail li .when { color:var(--muted); font-weight:400; }
+  .bdetail .ride {
+    background:var(--surface); border:3px solid var(--edge); box-shadow:var(--hard-sm); padding:10px 13px;
+  }
+  .bdetail .warn {
+    font-weight:700; color:var(--on-hot); background:var(--hot); border:2.5px solid var(--edge); padding:5px 10px;
+  }
+
+  /* condition card — the hover tip and the click-open detail share it */
+  .ctip {
+    position:fixed; z-index:60; width:max-content; max-width:min(350px, calc(100vw - 16px));
+    background:var(--surface); color:var(--ink); border:3px solid var(--edge); box-shadow:var(--hard);
+    padding:0 14px 12px; font-size:14px; pointer-events:none;
+  }
+  .ctip .cblock .cb-h {
+    margin:0 -14px 0; padding:7px 14px 6px; background:var(--gold); color:var(--on-gold);
+    border-bottom:3px solid var(--edge);
+  }
+  .ctip .cblock + .cblock .cb-h { border-top:3px solid var(--edge); }
+  .ctip .cblock + .cblock { margin-top:12px; }
+  .bdetail .cblock + .cblock { margin-top:10px; padding-top:10px; border-top:2px dashed var(--line); }
+  .cb-h {
+    display:flex; gap:8px; align-items:center;
+    font-family:var(--block); font-size:14px; letter-spacing:.09em; text-transform:uppercase;
+  }
+  .cb-q { font-family:var(--mono); font-weight:700; font-size:14px; margin:9px 0 8px; line-height:1.4; }
+  .cb-opts { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px; font-size:14px; font-weight:500; }
+  .cb-opts b {
+    display:inline-block; width:58px; font-family:var(--block); font-weight:400; font-size:14px;
+    letter-spacing:.09em; text-transform:uppercase; color:var(--hot);
+  }
+  .cb-opts .here { font-weight:700; }
+  .cb-opts .here::after {
+    content:"THIS ONE"; margin-left:8px; font-family:var(--block); font-weight:400; font-size:11px;
+    letter-spacing:.1em; background:var(--gold); color:var(--on-gold); border:2px solid var(--edge); padding:0 4px;
+  }
+  .cb-m { font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:8px; }
+
+  @media (max-width:760px) {
+    .brow { grid-template-columns:1fr; }
+    .brow.head { display:none; }
+    .brow:nth-child(2) { border-top:none; }
+    .bmgr { border-bottom:3px solid var(--edge); }
+    .bcell { border-left:none; padding:8px 12px 12px; }
+    .bcell .yr-tag {
+      display:block; width:100%; font-family:var(--block); font-size:15px; letter-spacing:.1em;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } }
 </style>
 
@@ -426,30 +575,14 @@
 </div>
 
 <div class="wrap" id="app" hidden>
-  <header class="masthead">
-    <div class="playbill">
-      <div>
-        <h1>Trade Ledger</h1>
-        <p class="standfirst">
-          Form to help make tracking trades with draft picks and conditional picks easier.
-        </p>
-      </div>
-      <svg class="playdiagram" viewBox="0 0 200 92" aria-hidden="true" focusable="false">
-        <line class="los" x1="6" y1="46" x2="194" y2="46"/>
-        <circle cx="60" cy="30" r="7"/><circle cx="84" cy="30" r="7"/>
-        <circle cx="108" cy="30" r="7"/><circle cx="132" cy="30" r="7"/>
-        <path d="M34 60 l12 12 M46 60 l-12 12"/>
-        <path d="M156 60 l12 12 M168 60 l-12 12"/>
-        <path class="route" d="M40 58 V 24 Q 40 10 62 10 H 96"/>
-        <path class="head" d="M94 4 l14 6 -14 6 z"/>
-        <path class="route" d="M162 58 Q 186 44 186 22"/>
-        <path class="head" d="M180 24 l6 -14 6 14 z"/>
-      </svg>
-    </div>
-  </header>
+  <nav class="tabs" role="tablist" aria-label="Ledger views">
+    <button type="button" class="tab mk mk-x" role="tab" id="tabTrade" aria-controls="paneTrade" aria-selected="true">File a trade</button>
+    <button type="button" class="tab mk mk-o" role="tab" id="tabBoard" aria-controls="paneBoard" aria-selected="false">Pick board</button>
+  </nav>
 
   <div class="notice" id="notice" hidden></div>
 
+  <div id="paneTrade" role="tabpanel" aria-labelledby="tabTrade">
   <!-- ============ the two sides ============ -->
   <section>
     <div class="sec-head">
@@ -691,6 +824,22 @@
     </div>
     <div id="ledger"></div>
   </section>
+  </div>
+
+  <!-- ============ pick board ============ -->
+  <div id="paneBoard" role="tabpanel" aria-labelledby="tabBoard" hidden>
+    <div class="board-tools">
+      <div class="legend">
+        <span><span class="tile"><span class="rd">1st</span></span> their own</span>
+        <span><span class="tile acq"><span class="rd">1st</span></span> acquired</span>
+        <span><span class="tile cond" data-badge="S"><span class="rd">1st</span></span> sending, conditional</span>
+        <span><span class="tile in" data-badge="A"><span class="rd">1st</span></span> arriving, conditional</span>
+        <span><span class="tile out"><span class="rd">1st</span></span> traded away</span>
+      </div>
+      <label><input type="checkbox" id="showOut" checked> Show traded away</label>
+    </div>
+    <div class="board" id="board"></div>
+  </div>
 
 </div>
 
@@ -1178,6 +1327,359 @@
     rows.forEach(r => el.appendChild(entryNode(r)));
   }
 
+  /* ---------- pick board ----------
+     Holdings aren't stored anywhere: they're replayed from the ledger, oldest trade
+     first, starting from every manager holding their own picks. That keeps the board
+     and the record from ever disagreeing — fix a trade, and the board follows. */
+
+  let allTrades = [];
+  const board = { selected: null, selectedKind: null, selectedRow: null, showOut: true };
+
+  /** The board speaks in first names. Two managers sharing one get a last initial. */
+  function who(id) {
+    const m = byId(id);
+    if (!m) return String(id || "—");
+    const parts = m.name.split(" ");
+    const first = parts[0];
+    const clash = MANAGERS.some(x => x.id !== m.id && x.name.split(" ")[0] === first);
+    return clash && parts.length > 1 ? `${first} ${parts[parts.length - 1][0]}.` : first;
+  }
+
+  /** Records store manager ids; older or hand-made ones may carry a name. */
+  function mgrId(v) {
+    if (byId(v)) return v;
+    const m = MANAGERS.find(x => x.name === v || shortName(x.id) === v || x.name.split(" ")[0] === v);
+    return m ? m.id : v;
+  }
+  const fmtDate = iso => iso
+    ? new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })
+    : "undated";
+  const BRANCH = { if_true: "if met", if_false: "if not" };
+  const SETTLES = {
+    regular_season_end: "settles after the regular season",
+    playoffs_end: "settles after the playoffs",
+    commissioner_call: "commissioner settles it",
+  };
+  const pickName = p => `${who(p.orig)}'s ${p.year} ${ord(p.round)}`;
+  const condTag = n => n < 26 ? String.fromCharCode(65 + n) : "C" + (n + 1);
+
+  /** Which branch a resolved conditional trade took, or null if it hasn't. The
+      settlement run writes `resolution.branch` ("if_true" / "if_false"); `met`
+      is accepted as the same fact said another way. */
+  function settledBranch(t) {
+    if (t.status !== "resolved" || !t.resolution) return null;
+    const r = t.resolution;
+    if (r.branch === "if_true" || r.branch === "if_false") return r.branch;
+    if (typeof r.met === "boolean") return r.met ? "if_true" : "if_false";
+    return null;
+  }
+
+  /** Returns every pick with its holder and history, plus each unsettled
+      condition. A pending condition hangs an entry on every pick it could move —
+      one per branch — so the pick shows up both where it sits and where it'd go. */
+  function replay(trades) {
+    const picks = new Map();
+    const problems = [];
+    const conds = [];
+    const get = (year, round, orig) => {
+      const k = `${year}-${round}-${orig}`;
+      if (!picks.has(k)) picks.set(k, { key: k, year, round, orig, holder: orig, history: [], pending: [] });
+      return picks.get(k);
+    };
+    ACTIVE.forEach(m => PICK_YEARS.forEach(y => ROUNDS.forEach(r => get(y, r, m.id))));
+
+    const move = (raw, from, to, t, how) => {
+      const p = get(Number(raw.year), Number(raw.round), mgrId(raw.via || from));
+      if (p.holder !== from) {
+        problems.push(`${fmtDate(t.filed_at)}: ${who(from)} sent ${pickName(p)}, ` +
+          `but by the record ${who(p.holder)} held it then.`);
+      }
+      p.history.push({ from, to, at: t.filed_at, how, trade: t });
+      p.holder = to;
+    };
+
+    trades.slice()
+      .sort((x, y) => String(x.filed_at || "").localeCompare(String(y.filed_at || "")))
+      .forEach(t => {
+        const A = mgrId(t.side_a.manager_id), B = mgrId(t.side_b.manager_id);
+        (t.side_a.picks || []).forEach(p => move(p, A, B, t, "trade"));
+        (t.side_b.picks || []).forEach(p => move(p, B, A, t, "trade"));
+        if (!t.conditional) return;
+
+        const branch = settledBranch(t);
+        if (branch) {
+          const s = (t.scenarios || []).find(x => x.branch === branch);
+          ((s && s.picks) || []).forEach(p => move(p, mgrId(p.from), mgrId(p.to), t, branch));
+        } else if (t.status === "resolved") {
+          problems.push(`${fmtDate(t.filed_at)}: a conditional trade between ${who(A)} and ` +
+            `${who(B)} is marked resolved, but the record doesn't say which way it went.`);
+        } else {
+          const cond = { tag: condTag(conds.length), trade: t, options: [] };
+          (t.scenarios || []).forEach(s => (s.picks || []).forEach(raw => {
+            const from = mgrId(raw.from);
+            const pick = get(Number(raw.year), Number(raw.round), mgrId(raw.via || from));
+            const entry = { cond, branch: s.branch, from, to: mgrId(raw.to), pick };
+            pick.pending.push(entry);
+            cond.options.push(entry);
+          }));
+          if (cond.options.length) conds.push(cond);
+        }
+      });
+    return { picks: [...picks.values()], problems, conds };
+  }
+
+  /** The terms of one condition: what it says, and what moves each way. */
+  function condBlock(cond, here) {
+    const t = cond.trade, c = t.condition || {};
+    const el = document.createElement("div"); el.className = "cblock";
+
+    const h = document.createElement("div"); h.className = "cb-h";
+    const A = mgrId(t.side_a.manager_id), B = mgrId(t.side_b.manager_id);
+    h.append(document.createTextNode(`${who(A)} ⇄ ${who(B)} · filed ${fmtDate(t.filed_at)}`));
+
+    const q = document.createElement("div"); q.className = "cb-q";
+    q.textContent = "“" + (c.text || "condition not written out") + "”";
+
+    const ul = document.createElement("ul"); ul.className = "cb-opts";
+    ["if_true", "if_false"].forEach(br => {
+      const opts = cond.options.filter(o => o.branch === br);
+      const li = document.createElement("li");
+      const b = document.createElement("b"); b.textContent = BRANCH[br];
+      li.appendChild(b);
+      if (!opts.length) { li.appendChild(document.createTextNode("no picks move")); ul.appendChild(li); return; }
+      opts.forEach((o, i) => {
+        const row = i === 0 ? li : document.createElement("li");
+        if (i > 0) { const pad = document.createElement("b"); row.appendChild(pad); }
+        row.appendChild(document.createTextNode(`${pickName(o.pick)} → ${who(o.to)}`));
+        if (o === here) row.classList.add("here");
+        ul.appendChild(row);
+      });
+    });
+
+    el.append(h, q, ul);
+    const meta = [c.window_text, SETTLES[c.settle_when]].filter(Boolean).join(" · ");
+    if (meta) { const m = document.createElement("div"); m.className = "cb-m"; m.textContent = meta; el.appendChild(m); }
+    return el;
+  }
+
+  /* hover card */
+  const tip = document.createElement("div");
+  tip.className = "ctip"; tip.hidden = true; tip.setAttribute("role", "tooltip"); tip.id = "condTip";
+  document.body.appendChild(tip);
+
+  function showTip(anchor, entries) {
+    tip.innerHTML = "";
+    const seen = new Set();
+    entries.forEach(e => {
+      if (seen.has(e.cond)) return;
+      seen.add(e.cond);
+      tip.appendChild(condBlock(e.cond, e));
+    });
+    tip.hidden = false;
+    const r = anchor.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    const left = Math.max(8, Math.min(r.left, innerWidth - w - 8));
+    const top = r.bottom + 8 + h > innerHeight - 8 ? Math.max(8, r.top - h - 8) : r.bottom + 8;
+    tip.style.left = left + "px";
+    tip.style.top = top + "px";
+    const tags = [...seen].map(c => c.tag);
+    document.querySelectorAll("#board .tile[data-cond]").forEach(t => {
+      t.classList.toggle("cond-hot", tags.some(g => t.dataset.cond.split(" ").includes(g)));
+    });
+  }
+  function hideTip() {
+    tip.hidden = true;
+    document.querySelectorAll("#board .cond-hot").forEach(t => t.classList.remove("cond-hot"));
+  }
+  addEventListener("scroll", hideTip, { passive: true });
+
+  const KIND_ORDER = { own: 0, acq: 1, in: 2, out: 3 };
+
+  function tileNode(p, kind, extra) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.dataset.key = p.key;
+    const ties = kind === "in" ? [extra.entry] : kind === "out" ? [] : p.pending;
+    b.className = `tile ${kind === "own" ? "" : kind} r${p.round}` + (ties.length && kind !== "in" ? " cond" : "");
+    if (ties.length) {
+      b.dataset.cond = [...new Set(ties.map(e => e.cond.tag))].join(" ");
+      b.dataset.badge = kind === "in" ? "A" : "S";
+    }
+
+    const lines = [];
+    const line = (text, cls) => {
+      const el = document.createElement("span"); el.className = "sub" + (cls ? " " + cls : "");
+      el.textContent = text; lines.push(el);
+    };
+    let says;
+    if (kind === "own")      { line("own"); says = `their own ${p.year} ${ord(p.round)}`; }
+    else if (kind === "acq") { line("via " + who(p.orig)); says = `${p.year} ${ord(p.round)} via ${who(p.orig)}`; }
+    else if (kind === "out") { line("→ " + who(p.holder)); says = `${p.year} ${ord(p.round)}, traded to ${who(p.holder)}`; }
+    else {
+      line("via " + who(p.orig));
+      line(BRANCH[extra.entry.branch], "br");
+      says = `${pickName(p)}, arriving, conditional: from ${who(extra.entry.from)} ${BRANCH[extra.entry.branch]}`;
+    }
+    if (ties.length && kind !== "in") {
+      const e = ties[0];
+      line(BRANCH[e.branch] + (ties.length > 1 ? ` +${ties.length - 1}` : ""), "br");
+      line("→ " + who(e.to), "dest");
+      says += ", sending, conditional: " + ties.map(t => `${BRANCH[t.branch]}, to ${who(t.to)}`).join("; ");
+    }
+    if (ties.length) {
+      says += `. Condition: ${(ties[0].cond.trade.condition || {}).text || "not written out"}`;
+      b.setAttribute("aria-describedby", "condTip");
+      b.addEventListener("mouseenter", () => showTip(b, ties));
+      b.addEventListener("focus", () => showTip(b, ties));
+      b.addEventListener("mouseleave", hideTip);
+      b.addEventListener("blur", hideTip);
+    } else {
+      b.title = says;
+    }
+    b.setAttribute("aria-label", says);
+
+    const rd = document.createElement("span"); rd.className = "rd"; rd.textContent = ord(p.round);
+    b.append(rd, ...lines);
+
+    b.setAttribute("aria-pressed",
+      String(board.selected === p.key && board.selectedKind === kind && board.selectedRow === extra.row));
+    if (board.selected === p.key) b.classList.add("linked");
+    b.addEventListener("click", () => {
+      const same = board.selected === p.key && board.selectedKind === kind && board.selectedRow === extra.row;
+      board.selected = same ? null : p.key;
+      board.selectedKind = kind;
+      board.selectedRow = extra.row;
+      hideTip();
+      renderBoard();
+    });
+    return b;
+  }
+
+  function detailNode(p) {
+    const d = document.createElement("div");
+    d.className = "bdetail";
+    const dh = document.createElement("div"); dh.className = "dh";
+    const dt = document.createElement("span"); dt.className = "dt";
+    dt.textContent = `${p.year} ${ord(p.round)} — originally ${who(p.orig)}'s`;
+    const now = document.createElement("span"); now.className = "entry-when";
+    now.textContent = p.holder === p.orig ? "never moved" : `held by ${who(p.holder)}`;
+    const x = document.createElement("button"); x.type = "button"; x.className = "dx"; x.textContent = "Close ×";
+    x.addEventListener("click", () => { board.selected = null; renderBoard(); });
+    dh.append(dt, now, x);
+    d.appendChild(dh);
+
+    if (p.history.length) {
+      const ol = document.createElement("ol");
+      p.history.forEach(h => {
+        const li = document.createElement("li");
+        const how = h.how === "trade" ? ""
+          : h.how === "if_true" ? "  (condition met)" : "  (condition not met)";
+        li.textContent = `${who(h.from)} → ${who(h.to)}${how}  `;
+        const w = document.createElement("span"); w.className = "when"; w.textContent = fmtDate(h.at);
+        li.appendChild(w);
+        ol.appendChild(li);
+      });
+      d.appendChild(ol);
+    }
+
+    const seen = new Set();
+    p.pending.forEach(pd => {
+      if (seen.has(pd.cond)) return;
+      seen.add(pd.cond);
+      const r = document.createElement("div"); r.className = "ride";
+      r.appendChild(condBlock(pd.cond, pd));
+      d.appendChild(r);
+    });
+    p.pending.filter(pd => pd.from !== p.holder).forEach(pd => {
+      const w = document.createElement("div"); w.className = "warn";
+      w.textContent = `The condition has ${who(pd.from)} sending it, but ${who(p.holder)} holds it now.`;
+      d.appendChild(w);
+    });
+    return d;
+  }
+
+  function renderBoard() {
+    hideTip();
+    const { picks } = replay(allTrades);
+    const shown = picks.filter(p => PICK_YEARS.includes(p.year));
+    const el = $("board");
+    el.innerHTML = "";
+    el.style.setProperty("--years", PICK_YEARS.length);
+    el.style.setProperty("--rounds", ROUNDS.length);
+
+    // header
+    const head = document.createElement("div"); head.className = "brow head";
+    const h0 = document.createElement("div"); h0.textContent = "Manager"; head.appendChild(h0);
+    PICK_YEARS.forEach(y => {
+      const h = document.createElement("div"); h.className = "yr"; h.textContent = y;
+      const lanes = document.createElement("div"); lanes.className = "lanes";
+      ROUNDS.forEach(r => { const l = document.createElement("span"); l.textContent = "Rd " + r; lanes.appendChild(l); });
+      h.appendChild(lanes);
+      head.appendChild(h);
+    });
+    el.appendChild(head);
+
+    const selectedPick = shown.find(p => p.key === board.selected) || null;
+    if (!selectedPick) board.selected = null;
+
+    ACTIVE.forEach(m => {
+      const row = document.createElement("div"); row.className = "brow";
+
+      const info = document.createElement("div"); info.className = "bmgr";
+      const nm = document.createElement("div"); nm.className = "nm"; nm.textContent = m.name;
+      const tm = document.createElement("div"); tm.className = "tm"; tm.textContent = m.team_name || "";
+      info.append(nm, tm);
+      row.appendChild(info);
+
+      PICK_YEARS.forEach(y => {
+        const cell = document.createElement("div"); cell.className = "bcell";
+        const tag = document.createElement("span"); tag.className = "yr-tag"; tag.textContent = y;
+        cell.appendChild(tag);
+
+        const tiles = [];
+        shown.filter(p => p.year === y).forEach(p => {
+          if (p.holder === m.id) tiles.push({ p, kind: p.orig === m.id ? "own" : "acq", extra: {} });
+          else if (p.orig === m.id && board.showOut) tiles.push({ p, kind: "out", extra: {} });
+          p.pending
+            .filter(pd => pd.to === m.id && p.holder !== m.id)
+            .forEach(pd => tiles.push({ p, kind: "in", extra: { entry: pd } }));
+        });
+        const lanes = ROUNDS.map(() => { const l = document.createElement("div"); l.className = "lane"; return l; });
+        tiles
+          .sort((a, b) => KIND_ORDER[a.kind] - KIND_ORDER[b.kind]
+                       || who(a.p.orig).localeCompare(who(b.p.orig)))
+          .forEach(t => lanes[ROUNDS.indexOf(t.p.round)].appendChild(tileNode(t.p, t.kind, { ...t.extra, row: m.id })));
+        lanes.forEach(l => cell.appendChild(l));
+        row.appendChild(cell);
+      });
+
+      if (selectedPick && board.selectedRow === m.id) row.appendChild(detailNode(selectedPick));
+      el.appendChild(row);
+    });
+  }
+
+  $("showOut").addEventListener("change", e => { board.showOut = e.target.checked; renderBoard(); });
+
+  /* ---------- tabs ---------- */
+  function showTab(name) {
+    const isBoard = name === "board";
+    $("tabTrade").setAttribute("aria-selected", String(!isBoard));
+    $("tabBoard").setAttribute("aria-selected", String(isBoard));
+    $("paneTrade").hidden = isBoard;
+    $("paneBoard").hidden = !isBoard;
+    $("app").classList.toggle("wide", isBoard);
+    if (isBoard) renderBoard();
+    const hash = isBoard ? "#picks" : "";
+    if (location.hash !== hash) history.replaceState(null, "", location.pathname + location.search + hash);
+  }
+  $("tabTrade").addEventListener("click", () => showTab("trade"));
+  $("tabBoard").addEventListener("click", () => showTab("board"));
+  $("tabTrade").parentElement.addEventListener("keydown", e => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    const next = $("tabTrade").getAttribute("aria-selected") === "true" ? "board" : "trade";
+    showTab(next);
+    $(next === "board" ? "tabBoard" : "tabTrade").focus();
+  });
+
   /* ---------- endpoint ---------- */
   async function api(path, options) {
     const res = await fetch(ENDPOINT + path, {
@@ -1194,12 +1696,21 @@
     return body;
   }
 
+  /** The board needs every trade ever filed — a 2026 trade can move a 2029 pick —
+      while the list under the form shows this season's. One fetch feeds both. */
+  const TRADES_PATH = "/trades?limit=500";
+  function useTrades(trades) {
+    allTrades = trades || [];
+    renderLedger(allTrades.filter(t => Number(t.season) === SEASON));
+    if (!$("paneBoard").hidden) renderBoard();
+  }
+
   async function loadLedger() {
     try {
-      const data = await api(`/trades?season=${SEASON}&limit=200`, { method: "GET" });
-      renderLedger(data.trades || []);
+      const data = await api(TRADES_PATH, { method: "GET" });
+      useTrades(data.trades);
     } catch (e) {
-      renderLedger([]);
+      useTrades([]);
       showNotice("Couldn't load the filed trades — " + e.message);
     }
   }
@@ -1250,11 +1761,12 @@
   });
 
   /* ---------- boot ---------- */
-  function start() {
+  function start(trades) {
     $("gate").hidden = true;
     $("app").hidden = false;
     redraw();
-    if (ENDPOINT) loadLedger(); else renderLedger([]);
+    showTab(location.hash === "#picks" ? "board" : "trade");
+    if (trades) useTrades(trades); else if (ENDPOINT) loadLedger(); else useTrades([]);
   }
 
   if (!ENDPOINT) {
@@ -1270,10 +1782,9 @@
       $("gateStatus").textContent = "Checking…";
       $("gateStatus").className = "status";
       try {
-        const data = await api(`/trades?season=${SEASON}&limit=200`, { method: "GET" });
+        const data = await api(TRADES_PATH, { method: "GET" });
         try { sessionStorage.setItem("llf_pw", pw); } catch (e) { /* private window */ }
-        start();
-        renderLedger(data.trades || []);
+        start(data.trades);
       } catch (e) {
         password = "";
         try { sessionStorage.removeItem("llf_pw"); } catch (err) {}
