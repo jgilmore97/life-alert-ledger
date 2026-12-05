@@ -18,3 +18,18 @@ CREATE TABLE IF NOT EXISTS trades (
 
 CREATE INDEX IF NOT EXISTS idx_trades_season ON trades (season, filed_at DESC);
 CREATE INDEX IF NOT EXISTS idx_trades_pending ON trades (status) WHERE status = 'pending_condition';
+
+-- Every commissioner correction, with the full row it replaced, so any fix can be undone.
+-- before_json / after_json are {record, status, resolution}; null means "no row" (a delete
+-- has no after, a restore of a deleted trade has no before).
+CREATE TABLE IF NOT EXISTS corrections (
+  id          TEXT PRIMARY KEY,
+  trade_id    TEXT NOT NULL,
+  at          TEXT NOT NULL,                -- ISO 8601, worker clock
+  action      TEXT NOT NULL,                -- edit | delete | restore
+  note        TEXT,
+  before_json TEXT,
+  after_json  TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_corrections_at ON corrections (at DESC);

@@ -1,15 +1,26 @@
 /**
  * Life Alert Fantasy — trade ledger endpoint.
  *
- *   POST /trade   file a trade      (X-League-Password required)
- *   GET  /trades  read the ledger   (X-League-Password required)
- *   GET  /health  liveness, no auth
+ *   POST   /trade                  file a trade                (league password)
+ *   GET    /trades                 read the ledger             (league password)
+ *   GET    /health                 liveness, no auth
  *
- * The league password is checked HERE, server-side. The static form's login
- * screen is convenience on top of this; this is the part that actually holds.
+ *   GET    /commish/check          is this the commissioner?   (league + commissioner password)
+ *   PUT    /trade/:id              correct a filed trade       (league + commissioner password)
+ *   DELETE /trade/:id              take a trade off the record (league + commissioner password)
+ *   GET    /commish/log            every correction, newest first
+ *   POST   /commish/restore/:cid   put back what a correction replaced
+ *
+ * Both passwords are checked HERE, server-side. The static form's login screens are
+ * convenience on top of this; this is the part that actually holds. Every correction
+ * writes the row it replaced to `corrections`, so nothing the commissioner does is
+ * unrecoverable.
  */
 
 const JSON_HEADERS = { "Content-Type": "application/json" };
+const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
+const TRADE_PATH = new RegExp(`^/trade/(${UUID})$`);
+const RESTORE_PATH = new RegExp(`^/commish/restore/(${UUID})$`);
 
 function cors(env, origin) {
   const allowed = (env.ALLOWED_ORIGINS || "*").split(",").map(s => s.trim());
@@ -18,8 +29,8 @@ function cors(env, origin) {
     : (allowed.includes(origin) ? origin : allowed[0] || "null");
   return {
     "Access-Control-Allow-Origin": value,
-    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, X-League-Password",
+    "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, X-League-Password, X-Commish-Password",
     "Access-Control-Max-Age": "86400",
     "Vary": "Origin",
   };
@@ -57,6 +68,147 @@ function validate(r) {
   return null;
 }
 
+/* ---------- rows ---------- */
+
+/** A full trades row as one value, so a correction can store it and put it back. */
+async function snapshot(env, id) {
+  const row = await env.LEDGER.prepare(
+    `SELECT record_json, status, resolution_json FROM trades WHERE id = ?`).bind(id).first();
+  if (!row) return null;
+  return {
+    record: JSON.parse(row.record_json),
+    status: row.status,
+    resolution: row.resolution_json ? JSON.parse(row.resolution_json) : null,
+  };
+}
+
+/** INSERT OR REPLACE for a snapshot. The indexed columns are derived from the record,
+    so they can never drift from what record_json says. */
+function writeRow(env, snap) {
+  const r = snap.record;
+  return env.LEDGER.prepare(
+    `INSERT OR REPLACE INTO trades (id, season, filed_at, filed_by, status, conditional,
+       side_a_manager_id, side_a_manager, side_b_manager_id, side_b_manager,
+       record_json, resolution_json)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+  ).bind(
+    r.id, Number(r.season), r.filed_at, r.filed_by || null, snap.status, r.conditional ? 1 : 0,
+    r.side_a.manager_id, r.side_a.manager, r.side_b.manager_id, r.side_b.manager,
+    JSON.stringify(r), snap.resolution ? JSON.stringify(snap.resolution) : null
+  );
+}
+
+function logCorrection(env, { tradeId, action, note, before, after }) {
+  const id = crypto.randomUUID();
+  return {
+    id,
+    stmt: env.LEDGER.prepare(
+      `INSERT INTO corrections (id, trade_id, at, action, note, before_json, after_json)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`
+    ).bind(
+      id, tradeId, new Date().toISOString(), action, String(note || "").slice(0, 500) || null,
+      before ? JSON.stringify(before) : null, after ? JSON.stringify(after) : null
+    ),
+  };
+}
+
+/** A trade that stops being conditional has nothing to settle. A resolved conditional
+    trade stays resolved through a correction: fixing a typo shouldn't unsettle it. */
+function statusFor(record, prev) {
+  if (!record.conditional) return { status: "settled", resolution: null };
+  if (prev.status === "resolved") return { status: "resolved", resolution: prev.resolution };
+  return { status: "pending_condition", resolution: null };
+}
+
+/* ---------- commissioner routes ---------- */
+
+async function commish(request, env, url, headers) {
+  if (!env.COMMISSIONER_PASSWORD) {
+    return reply({ error: "Commissioner tools aren't configured — set COMMISSIONER_PASSWORD on the worker." }, 503, headers);
+  }
+  if (!passwordOk(request.headers.get("X-Commish-Password"), env.COMMISSIONER_PASSWORD)) {
+    return reply({ error: "That's not the commissioner password." }, 403, headers);
+  }
+
+  if (request.method === "GET" && url.pathname === "/commish/check") {
+    return reply({ ok: true }, 200, headers);
+  }
+
+  if (request.method === "GET" && url.pathname === "/commish/log") {
+    const { results } = await env.LEDGER.prepare(
+      `SELECT id, trade_id, at, action, note, before_json, after_json FROM corrections
+       ORDER BY at DESC LIMIT 200`).all();
+    const log = (results || []).map(r => ({
+      id: r.id, trade_id: r.trade_id, at: r.at, action: r.action, note: r.note,
+      before: r.before_json ? JSON.parse(r.before_json) : null,
+      after: r.after_json ? JSON.parse(r.after_json) : null,
+    }));
+    return reply({ log }, 200, headers);
+  }
+
+  const tradeMatch = url.pathname.match(TRADE_PATH);
+
+  if (request.method === "PUT" && tradeMatch) {
+    const id = tradeMatch[1];
+    const body = await request.json();
+    const incoming = body && body.record;
+    const problem = validate(incoming);
+    if (problem) return reply({ error: problem }, 400, headers);
+
+    const before = await snapshot(env, id);
+    if (!before) return reply({ error: "No trade with that id." }, 404, headers);
+
+    // The client can change the terms. It can't change when or in what season the
+    // trade was filed, its id, or settlement state it read back from GET /trades.
+    const { status: _s, resolution: _r, id: _i, filed_at: _f, season: _y, ...terms } = incoming;
+    const now = new Date().toISOString();
+    const record = {
+      ...terms,
+      id,
+      season: before.record.season,
+      filed_at: before.record.filed_at,
+      corrected_at: now,
+    };
+    const after = { record, ...statusFor(record, before) };
+    const log = logCorrection(env, { tradeId: id, action: "edit", note: body.note, before, after });
+    await env.LEDGER.batch([writeRow(env, after), log.stmt]);
+    return reply({ ok: true, id, correction: log.id }, 200, headers);
+  }
+
+  if (request.method === "DELETE" && tradeMatch) {
+    const id = tradeMatch[1];
+    let note = null;
+    try { note = (await request.json()).note; } catch (e) { /* no body */ }
+    const before = await snapshot(env, id);
+    if (!before) return reply({ error: "No trade with that id." }, 404, headers);
+    const log = logCorrection(env, { tradeId: id, action: "delete", note, before, after: null });
+    await env.LEDGER.batch([
+      env.LEDGER.prepare(`DELETE FROM trades WHERE id = ?`).bind(id),
+      log.stmt,
+    ]);
+    return reply({ ok: true, id, correction: log.id }, 200, headers);
+  }
+
+  const restoreMatch = url.pathname.match(RESTORE_PATH);
+  if (request.method === "POST" && restoreMatch) {
+    const row = await env.LEDGER.prepare(
+      `SELECT trade_id, before_json FROM corrections WHERE id = ?`).bind(restoreMatch[1]).first();
+    if (!row) return reply({ error: "No correction with that id." }, 404, headers);
+    if (!row.before_json) return reply({ error: "That correction didn't replace anything, so there's nothing to restore." }, 400, headers);
+
+    const target = JSON.parse(row.before_json);
+    const current = await snapshot(env, row.trade_id);
+    const log = logCorrection(env, {
+      tradeId: row.trade_id, action: "restore", note: `restored from correction ${restoreMatch[1].slice(0, 8)}`,
+      before: current, after: target,
+    });
+    await env.LEDGER.batch([writeRow(env, target), log.stmt]);
+    return reply({ ok: true, id: row.trade_id, correction: log.id }, 200, headers);
+  }
+
+  return reply({ error: "No such endpoint." }, 404, headers);
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
@@ -74,6 +226,10 @@ export default {
     }
 
     try {
+      if (url.pathname.startsWith("/commish/") || TRADE_PATH.test(url.pathname)) {
+        return await commish(request, env, url, headers);
+      }
+
       if (request.method === "POST" && url.pathname === "/trade") {
         const record = await request.json();
         const problem = validate(record);
