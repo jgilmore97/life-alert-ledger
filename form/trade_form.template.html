@@ -393,6 +393,29 @@
   .tab[aria-selected="true"] { background:var(--gold); color:var(--on-gold); box-shadow:var(--hard); }
   .tab:active { transform:translate(3px,3px); box-shadow:0 0 0 var(--shade); }
 
+  /* ---------- commissioner ---------- */
+  .edit-banner {
+    display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin:0 0 26px; padding:13px 16px;
+    background:var(--hot); color:var(--on-hot); border:3px solid var(--edge); box-shadow:var(--hard);
+    font-size:15px; font-weight:600;
+  }
+  .edit-banner .t {
+    font-family:var(--block); font-weight:400; font-size:19px; letter-spacing:.08em; text-transform:uppercase;
+  }
+  .edit-banner .btn-add { margin-left:auto; }
+  .commish-lock { max-width:460px; }
+  .entry-id { font-family:var(--mono); font-size:12px; color:var(--muted); }
+  .entry-tools { display:flex; gap:9px; margin-left:auto; }
+  .entry-tools .btn-add { font-size:14px; padding:5px 11px; }
+  .btn-add.danger:hover { background:var(--hot); color:var(--on-hot); }
+  .badge.fix { background:var(--hot); color:var(--on-hot); }
+  .log-line { font-family:var(--mono); font-size:13.5px; margin:4px 0; }
+  .log-line b {
+    display:inline-block; width:64px; font-family:var(--block); font-weight:400; font-size:13px;
+    letter-spacing:.09em; text-transform:uppercase; color:var(--muted);
+  }
+  .log-note { font-size:14.5px; font-style:italic; margin-bottom:6px; }
+
   /* ---------- pick board ---------- */
   .board-tools {
     display:flex; flex-wrap:wrap; gap:10px 20px; align-items:center; margin-bottom:16px;
@@ -578,11 +601,17 @@
   <nav class="tabs" role="tablist" aria-label="Ledger views">
     <button type="button" class="tab mk mk-x" role="tab" id="tabTrade" aria-controls="paneTrade" aria-selected="true">File a trade</button>
     <button type="button" class="tab mk mk-o" role="tab" id="tabBoard" aria-controls="paneBoard" aria-selected="false">Pick board</button>
+    <button type="button" class="tab mk mk-x" role="tab" id="tabCommish" aria-controls="paneCommish" aria-selected="false">Commish</button>
   </nav>
 
   <div class="notice" id="notice" hidden></div>
 
   <div id="paneTrade" role="tabpanel" aria-labelledby="tabTrade">
+  <div class="edit-banner" id="editBanner" hidden>
+    <span class="t">Commissioner correction</span>
+    <span id="editWhat"></span>
+    <button type="button" class="btn-add" id="editCancel">Cancel</button>
+  </div>
   <!-- ============ the two sides ============ -->
   <section>
     <div class="sec-head">
@@ -810,6 +839,10 @@
         <span class="fld-label">Filed by</span>
         <select id="filedBy"></select>
       </label>
+      <label class="fld" id="editNoteFld" style="flex:1 1 240px" hidden>
+        <span class="fld-label">Reason for the correction</span>
+        <input type="text" id="editNote" placeholder="e.g. picks were entered on the wrong side" maxlength="500">
+      </label>
       <button type="button" class="btn btn-primary" id="submitBtn">File this trade</button>
       <button type="button" class="btn btn-ghost" id="copyBtn">Copy record</button>
       <span class="status" id="status"></span>
@@ -839,6 +872,55 @@
       <label><input type="checkbox" id="showOut" checked> Show traded away</label>
     </div>
     <div class="board" id="board"></div>
+  </div>
+
+  <!-- ============ commissioner ============ -->
+  <div id="paneCommish" role="tabpanel" aria-labelledby="tabCommish" hidden>
+    <div id="commishLock">
+      <section>
+        <div class="sec-head">
+          <h2>Commissioner</h2><div class="rule"></div>
+          <span class="hint">Corrections only</span>
+        </div>
+        <div class="cond-card commish-lock">
+          <p class="howto">Editing or deleting a filed trade needs the commissioner password.</p>
+          <label class="fld">
+            <span class="fld-label">Commissioner password</span>
+            <input type="password" id="commishPw" autocomplete="off">
+          </label>
+          <div class="actions" style="margin-top:0">
+            <button type="button" class="btn btn-primary" id="commishBtn">Unlock</button>
+            <span class="status" id="commishStatus"></span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="commishBody" hidden>
+      <div class="actions" style="margin-top:0">
+        <button type="button" class="btn-add" id="commishLockBtn">Lock</button>
+        <span class="status" id="commishFlash" style="padding-bottom:9px"></span>
+      </div>
+      <section>
+        <div class="sec-head">
+          <h2>Every trade</h2><div class="rule"></div>
+          <span class="hint" id="commishCount"></span>
+        </div>
+        <p class="howto scope-note">
+          <strong>Edit</strong> loads a trade into the form, where you can change anything about it.
+          <strong>Delete</strong> takes it off the record and the pick board. Every change is logged
+          below with the version it replaced, and can be put back.
+        </p>
+        <div id="commishTrades"></div>
+      </section>
+      <section>
+        <div class="sec-head">
+          <h2>Corrections log</h2><div class="rule"></div>
+          <span class="hint" id="logCount"></span>
+        </div>
+        <div id="commishLog"></div>
+      </section>
+    </div>
   </div>
 
 </div>
@@ -1273,6 +1355,7 @@
     when.textContent = r.filed_at
       ? new Date(r.filed_at).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })
       : "not a real trade — this is what an entry looks like";
+    if (r.corrected_at) when.textContent += " · corrected by the commissioner " + fmtDate(r.corrected_at);
     top.appendChild(when);
     div.appendChild(top);
 
@@ -1660,24 +1743,33 @@
   $("showOut").addEventListener("change", e => { board.showOut = e.target.checked; renderBoard(); });
 
   /* ---------- tabs ---------- */
+  const TABS = {
+    trade:   { tab: "tabTrade",   pane: "paneTrade",   hash: "" },
+    board:   { tab: "tabBoard",   pane: "paneBoard",   hash: "#picks" },
+    commish: { tab: "tabCommish", pane: "paneCommish", hash: "#commish" },
+  };
+  const TAB_ORDER = Object.keys(TABS);
+  const currentTab = () => TAB_ORDER.find(k => !$(TABS[k].pane).hidden) || "trade";
+  const tabFromHash = () => TAB_ORDER.find(k => TABS[k].hash && TABS[k].hash === location.hash) || "trade";
+
   function showTab(name) {
-    const isBoard = name === "board";
-    $("tabTrade").setAttribute("aria-selected", String(!isBoard));
-    $("tabBoard").setAttribute("aria-selected", String(isBoard));
-    $("paneTrade").hidden = isBoard;
-    $("paneBoard").hidden = !isBoard;
-    $("app").classList.toggle("wide", isBoard);
-    if (isBoard) renderBoard();
-    const hash = isBoard ? "#picks" : "";
+    TAB_ORDER.forEach(k => {
+      $(TABS[k].tab).setAttribute("aria-selected", String(k === name));
+      $(TABS[k].pane).hidden = k !== name;
+    });
+    $("app").classList.toggle("wide", name === "board");
+    if (name === "board") renderBoard();
+    if (name === "commish") enterCommish();
+    const hash = TABS[name].hash;
     if (location.hash !== hash) history.replaceState(null, "", location.pathname + location.search + hash);
   }
-  $("tabTrade").addEventListener("click", () => showTab("trade"));
-  $("tabBoard").addEventListener("click", () => showTab("board"));
+  TAB_ORDER.forEach(k => $(TABS[k].tab).addEventListener("click", () => showTab(k)));
   $("tabTrade").parentElement.addEventListener("keydown", e => {
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-    const next = $("tabTrade").getAttribute("aria-selected") === "true" ? "board" : "trade";
+    const step = e.key === "ArrowRight" ? 1 : -1;
+    const next = TAB_ORDER[(TAB_ORDER.indexOf(currentTab()) + step + TAB_ORDER.length) % TAB_ORDER.length];
     showTab(next);
-    $(next === "board" ? "tabBoard" : "tabTrade").focus();
+    $(TABS[next].tab).focus();
   });
 
   /* ---------- endpoint ---------- */
@@ -1703,6 +1795,7 @@
     allTrades = trades || [];
     renderLedger(allTrades.filter(t => Number(t.season) === SEASON));
     if (!$("paneBoard").hidden) renderBoard();
+    if (!$("paneCommish").hidden && commishPw) renderCommish();
   }
 
   async function loadLedger() {
@@ -1733,25 +1826,316 @@
     }
   });
 
+  /** Empty the form. After a filing the managers stay put (the same person often files
+      again); `full` clears them too, for leaving a commissioner correction. */
+  function clearForm(full) {
+    state.a.players = []; state.a.picks = [];
+    state.b.players = []; state.b.picks = [];
+    state.condition = { text: "", subject: null,
+                        rank: full ? "total" : state.condition.rank, from_week: 1, to_week: REG_WEEKS };
+    state.scenarios = [ { picks: [] }, { picks: [] } ];
+    state.conditional = false;
+    $("condOn").checked = false; $("condBody").hidden = true;
+    $("condText").value = "";
+    $("wkFrom").value = "1"; $("wkTo").value = String(REG_WEEKS);
+    if (full) {
+      state.a.manager = ""; state.b.manager = ""; state.filedBy = "";
+      $("mgrA").value = ""; $("mgrB").value = ""; $("filedBy").value = "";
+      $("condRank").value = "total";
+    }
+  }
+
+  /* ---------- commissioner: corrections ----------
+     A correction reuses the whole form: the trade loads into it, the commissioner changes
+     whatever's wrong, and "Save correction" replaces the filed record. The worker checks
+     the commissioner password and logs the version it replaced. */
+
+  let editing = null;        // the filed record being corrected, or null
+  let commishPw = "";
+  const commishHeaders = () => ({ "X-Commish-Password": commishPw });
+  const tradeLabel = t => `${surname(t.side_a.manager)} ⇄ ${surname(t.side_b.manager)}, filed ${fmtDate(t.filed_at)}`;
+
+  /** Records → form state. Records hold manager ids (or names, in older ones). */
+  function loadRecord(r) {
+    const A = mgrId(r.side_a.manager_id), B = mgrId(r.side_b.manager_id);
+    const side = (s, owner) => ({
+      manager: owner,
+      players: (s.players || []).map(p => ({ id: p.id, name: p.name, pos: p.pos, team: p.team })),
+      picks: (s.picks || []).map(p => ({
+        year: Number(p.year), round: Number(p.round), via: mgrId(p.via || owner), owner
+      }))
+    });
+    state.a = side(r.side_a, A);
+    state.b = side(r.side_b, B);
+    state.conditional = !!r.conditional;
+    const c = r.condition || {};
+    state.condition = {
+      text: c.text || "", subject: c.subject_player || null, rank: c.rank_by || "total",
+      from_week: Number(c.from_week) || 1, to_week: Number(c.to_week) || REG_WEEKS
+    };
+    state.scenarios = ["if_true", "if_false"].map(br => {
+      const s = (r.scenarios || []).find(x => x.branch === br);
+      return { picks: ((s && s.picks) || []).map(p => {
+        const from = mgrId(p.from);
+        return { year: Number(p.year), round: Number(p.round), from, to: mgrId(p.to),
+                 via: mgrId(p.via || from), owner: mgrId(p.owner || from) };
+      }) };
+    });
+    const filer = r.filed_by ? mgrId(r.filed_by) : "";
+    state.filedBy = byId(filer) ? filer : "";
+
+    $("mgrA").value = A; $("mgrB").value = B; $("filedBy").value = state.filedBy;
+    $("condOn").checked = state.conditional; $("condBody").hidden = !state.conditional;
+    $("condText").value = state.condition.text;
+    $("condRank").value = state.condition.rank;
+    $("wkFrom").value = String(state.condition.from_week);
+    $("wkTo").value = String(state.condition.to_week);
+  }
+
+  function setEditing(r) {
+    editing = r;
+    $("editBanner").hidden = !r;
+    $("editNoteFld").hidden = !r;
+    $("copyBtn").hidden = !!r;
+    $("submitBtn").textContent = r ? "Save correction" : "File this trade";
+    $("editNote").value = "";
+    $("editWhat").textContent = r ? `${tradeLabel(r)} (${r.id.slice(0, 8)})` : "";
+  }
+
+  function startEdit(t) {
+    loadRecord(t);
+    setEditing(t);
+    redraw();
+    showTab("trade");
+    scrollTo(0, 0);
+  }
+
+  function stopEdit() {
+    clearForm(true);
+    setEditing(null);
+    redraw();
+  }
+  $("editCancel").addEventListener("click", () => { stopEdit(); showTab("commish"); });
+
+  /** The form only models some fields. Anything else on the original record (a
+      scenario's label, a condition's settle_when) carries through untouched. */
+  function correctedRecord() {
+    const fresh = record(), orig = editing;
+    return {
+      ...orig, ...fresh,
+      season: orig.season,
+      filed_by: fresh.filed_by || orig.filed_by || null,
+      condition: fresh.condition ? { ...(orig.condition || {}), ...fresh.condition } : null,
+      scenarios: fresh.scenarios.map(s => {
+        const o = (orig.scenarios || []).find(x => x.branch === s.branch);
+        return o && o.label ? { ...s, label: o.label } : s;
+      })
+    };
+  }
+
+  async function saveCorrection() {
+    flash("Saving the correction…", false);
+    try {
+      await api("/trade/" + editing.id, {
+        method: "PUT", headers: commishHeaders(),
+        body: JSON.stringify({ record: correctedRecord(), note: $("editNote").value.trim() })
+      });
+      stopEdit();
+      flash("", false);
+      await loadLedger();
+      showTab("commish");
+      commishFlash("Correction saved. The old version is in the log.", false);
+    } catch (e) {
+      flash(e.status === 403 ? "The commissioner password was rejected — unlock the Commish tab again." : e.message, true);
+    } finally {
+      redraw();
+    }
+  }
+
+  let commishTimer = null;
+  function commishFlash(msg, isErr) {
+    const el = $("commishFlash");
+    el.textContent = msg;
+    el.className = "status " + (isErr ? "err" : "ok");
+    clearTimeout(commishTimer);
+    commishTimer = setTimeout(() => { el.textContent = ""; el.className = "status"; }, 9000);
+  }
+
+  function showCommish(unlocked) {
+    $("commishLock").hidden = unlocked;
+    $("commishBody").hidden = !unlocked;
+  }
+
+  async function unlockCommish(pw) {
+    commishPw = pw;
+    $("commishStatus").textContent = "Checking…";
+    $("commishStatus").className = "status";
+    try {
+      await api("/commish/check", { method: "GET", headers: commishHeaders() });
+      try { sessionStorage.setItem("llf_commish", pw); } catch (e) { /* private window */ }
+      $("commishPw").value = "";
+      $("commishStatus").textContent = "";
+      showCommish(true);
+      renderCommish();
+      loadLog();
+    } catch (e) {
+      commishPw = "";
+      try { sessionStorage.removeItem("llf_commish"); } catch (err) {}
+      showCommish(false);
+      $("commishStatus").textContent = e.status === 403 ? "That's not the commissioner password." : e.message;
+      $("commishStatus").className = "status err";
+      $("commishPw").focus();
+    }
+  }
+
+  function enterCommish() {
+    if (!ENDPOINT) {
+      showCommish(false);
+      $("commishStatus").textContent = "The ledger isn't wired up yet.";
+      $("commishStatus").className = "status err";
+      return;
+    }
+    if (commishPw) { showCommish(true); renderCommish(); loadLog(); return; }
+    let saved = null;
+    try { saved = sessionStorage.getItem("llf_commish"); } catch (e) {}
+    if (saved) unlockCommish(saved);
+    else { showCommish(false); setTimeout(() => $("commishPw").focus(), 0); }
+  }
+
+  $("commishBtn").addEventListener("click", () => unlockCommish($("commishPw").value));
+  $("commishPw").addEventListener("keydown", e => { if (e.key === "Enter") unlockCommish($("commishPw").value); });
+  $("commishLockBtn").addEventListener("click", () => {
+    commishPw = "";
+    try { sessionStorage.removeItem("llf_commish"); } catch (e) {}
+    if (editing) stopEdit();
+    showCommish(false);
+    $("commishPw").focus();
+  });
+
+  function toolButton(text, onClick, danger) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "btn-add" + (danger ? " danger" : ""); b.textContent = text;
+    b.addEventListener("click", onClick);
+    return b;
+  }
+
+  function renderCommish() {
+    const el = $("commishTrades");
+    el.innerHTML = "";
+    $("commishCount").textContent = allTrades.length
+      ? `${allTrades.length} on record, every season` : "No trades filed yet";
+    allTrades.forEach(t => {
+      const node = entryNode(t);
+      const top = node.querySelector(".entry-top");
+      const id = document.createElement("span");
+      id.className = "entry-id"; id.textContent = "#" + String(t.id).slice(0, 8);
+      const tools = document.createElement("span"); tools.className = "entry-tools";
+      tools.append(toolButton("Edit", () => startEdit(t)),
+                   toolButton("Delete", () => deleteTrade(t), true));
+      top.append(id, tools);
+      el.appendChild(node);
+    });
+  }
+
+  async function deleteTrade(t) {
+    const note = prompt(`Delete the ${tradeLabel(t)} trade?\n\nIt comes off the record and the ` +
+      `pick board. You can put it back from the corrections log.\n\nReason (optional):`, "");
+    if (note === null) return;
+    commishFlash("Deleting…", false);
+    try {
+      await api("/trade/" + t.id, { method: "DELETE", headers: commishHeaders(), body: JSON.stringify({ note }) });
+      if (editing && editing.id === t.id) stopEdit();
+      await loadLedger();
+      await loadLog();
+      commishFlash("Deleted. Restore it from the log if that was a mistake.", false);
+    } catch (e) {
+      commishFlash(e.message, true);
+    }
+  }
+
+  async function restoreCorrection(c) {
+    if (!confirm(`Put back the version of the ${tradeLabel(c.before.record)} trade that this correction replaced?`)) return;
+    commishFlash("Restoring…", false);
+    try {
+      await api("/commish/restore/" + c.id, { method: "POST", headers: commishHeaders() });
+      await loadLedger();
+      await loadLog();
+      commishFlash("Restored.", false);
+    } catch (e) {
+      commishFlash(e.message, true);
+    }
+  }
+
+  async function loadLog() {
+    try {
+      const data = await api("/commish/log", { method: "GET", headers: commishHeaders() });
+      renderLog(data.log || []);
+    } catch (e) {
+      renderLog([]);
+      commishFlash("Couldn't load the corrections log — " + e.message, true);
+    }
+  }
+
+  const ACTION = { edit: "Edited", delete: "Deleted", restore: "Restored" };
+  const snapText = s => {
+    if (!s) return "not on the record";
+    const r = s.record;
+    return `${surname(r.side_a.manager)} sent ${sideText(r.side_a)}; ` +
+           `${surname(r.side_b.manager)} sent ${sideText(r.side_b)}` + (r.conditional ? "  (conditional)" : "");
+  };
+
+  function renderLog(log) {
+    const el = $("commishLog");
+    el.innerHTML = "";
+    $("logCount").textContent = log.length ? `${log.length} correction${log.length === 1 ? "" : "s"}` : "";
+    if (!log.length) {
+      const p = document.createElement("p"); p.className = "howto"; p.textContent = "No corrections yet.";
+      el.appendChild(p);
+      return;
+    }
+    log.forEach(c => {
+      const div = document.createElement("div"); div.className = "entry";
+      const top = document.createElement("div"); top.className = "entry-top";
+      const badge = document.createElement("span"); badge.className = "badge fix";
+      badge.textContent = ACTION[c.action] || c.action;
+      const when = document.createElement("span"); when.className = "entry-when";
+      when.textContent = new Date(c.at).toLocaleString(undefined,
+        { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
+      const id = document.createElement("span"); id.className = "entry-id";
+      id.textContent = "trade " + String(c.trade_id).slice(0, 8);
+      top.append(badge, when, id);
+      if (c.before) {
+        const tools = document.createElement("span"); tools.className = "entry-tools";
+        tools.appendChild(toolButton("Restore before", () => restoreCorrection(c)));
+        top.appendChild(tools);
+      }
+      div.appendChild(top);
+      if (c.note) {
+        const n = document.createElement("div"); n.className = "log-note"; n.textContent = "“" + c.note + "”";
+        div.appendChild(n);
+      }
+      [["Before", c.before], ["After", c.after]].forEach(([label, snap]) => {
+        const l = document.createElement("div"); l.className = "log-line";
+        const b = document.createElement("b"); b.textContent = label;
+        l.append(b, document.createTextNode(snapText(snap)));
+        div.appendChild(l);
+      });
+      el.appendChild(div);
+    });
+  }
+
   /* ---------- submit ---------- */
   $("submitBtn").addEventListener("click", async () => {
     const err = validate();
     if (err) { flash(err, true); return; }
     if (!ENDPOINT) { flash("The ledger isn't wired up yet — hit Copy record and send it to Jack.", true); return; }
     $("submitBtn").disabled = true;
+    if (editing) { await saveCorrection(); return; }
     flash("Filing…", false);
     try {
       await api("/trade", { method: "POST", body: JSON.stringify(record()) });
       flash("Filed. It's on the record below.", false);
-      state.a.players = []; state.a.picks = [];
-      state.b.players = []; state.b.picks = [];
-      state.condition = { text: "", subject: null,
-                          rank: state.condition.rank, from_week: 1, to_week: REG_WEEKS };
-      state.scenarios = [ { picks: [] }, { picks: [] } ];
-      state.conditional = false;
-      $("condOn").checked = false; $("condBody").hidden = true;
-      $("condText").value = "";
-      $("wkFrom").value = "1"; $("wkTo").value = String(REG_WEEKS);
+      clearForm(false);
       await loadLedger();
     } catch (e) {
       flash(e.message + " Hit Copy record and send it to Jack.", true);
@@ -1765,7 +2149,7 @@
     $("gate").hidden = true;
     $("app").hidden = false;
     redraw();
-    showTab(location.hash === "#picks" ? "board" : "trade");
+    showTab(tabFromHash());
     if (trades) useTrades(trades); else if (ENDPOINT) loadLedger(); else useTrades([]);
   }
 

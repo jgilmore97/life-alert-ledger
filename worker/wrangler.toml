@@ -16,3 +16,6 @@ ALLOWED_ORIGINS = "*"
 
 # The league password is a SECRET, never a var. Set it with:
 #   wrangler secret put LEAGUE_PASSWORD
+#
+# Commissioner tools (edit / delete / restore trades) need a second, separate secret:
+#   wrangler secret put COMMISSIONER_PASSWORD
