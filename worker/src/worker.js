@@ -68,6 +68,15 @@ function validate(r) {
   return null;
 }
 
+/** The ledger goes by first names. Trades filed before that hold full ones, and reads are
+    public, so names are cut down on the way in and on the way out. */
+const firstName = n => (typeof n === "string" && !n.startsWith("(") ? n.trim().split(/\s+/)[0] : n);
+function firstNames(record) {
+  const side = s => (s ? { ...s, manager: firstName(s.manager) } : s);
+  return { ...record, filed_by: firstName(record.filed_by) ?? null,
+           side_a: side(record.side_a), side_b: side(record.side_b) };
+}
+
 /* ---------- rows ---------- */
 
 /** A full trades row as one value, so a correction can store it and put it back. */
@@ -76,7 +85,7 @@ async function snapshot(env, id) {
     `SELECT record_json, status, resolution_json FROM trades WHERE id = ?`).bind(id).first();
   if (!row) return null;
   return {
-    record: JSON.parse(row.record_json),
+    record: firstNames(JSON.parse(row.record_json)),
     status: row.status,
     resolution: row.resolution_json ? JSON.parse(row.resolution_json) : null,
   };
@@ -85,7 +94,7 @@ async function snapshot(env, id) {
 /** INSERT OR REPLACE for a snapshot. The indexed columns are derived from the record,
     so they can never drift from what record_json says. */
 function writeRow(env, snap) {
-  const r = snap.record;
+  const r = firstNames(snap.record);
   return env.LEDGER.prepare(
     `INSERT OR REPLACE INTO trades (id, season, filed_at, filed_by, status, conditional,
        side_a_manager_id, side_a_manager, side_b_manager_id, side_b_manager,
@@ -134,10 +143,14 @@ async function commish(request, env, url, headers) {
     const { results } = await env.LEDGER.prepare(
       `SELECT id, trade_id, at, action, note, before_json, after_json FROM corrections
        ORDER BY at DESC LIMIT 200`).all();
+    const version = json => {
+      const v = json ? JSON.parse(json) : null;
+      return v && { ...v, record: firstNames(v.record) };
+    };
     const log = (results || []).map(r => ({
       id: r.id, trade_id: r.trade_id, at: r.at, action: r.action, note: r.note,
-      before: r.before_json ? JSON.parse(r.before_json) : null,
-      after: r.after_json ? JSON.parse(r.after_json) : null,
+      before: version(r.before_json),
+      after: version(r.after_json),
     }));
     return reply({ log }, 200, headers);
   }
@@ -227,9 +240,10 @@ export default {
           return reply({ error: "That's not the league password." }, 401, headers);
         }
 
-        const record = await request.json();
-        const problem = validate(record);
+        const body = await request.json();
+        const problem = validate(body);
         if (problem) return reply({ error: problem }, 400, headers);
+        const record = firstNames(body);
 
         const id = crypto.randomUUID();
         const filedAt = new Date().toISOString();   // server clock, not the client's
@@ -266,7 +280,7 @@ export default {
 
         const { results } = await stmt.all();
         const trades = (results || []).map(row => ({
-          ...JSON.parse(row.record_json),
+          ...firstNames(JSON.parse(row.record_json)),
           status: row.status,
           resolution: row.resolution_json ? JSON.parse(row.resolution_json) : null,
         }));

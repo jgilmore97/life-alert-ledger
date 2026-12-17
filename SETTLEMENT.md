@@ -26,7 +26,7 @@ returns a verdict with the arithmetic attached.
 ```
 
 The simpler design — hand Claude the condition and the stats, ask "did it happen" — loses the
-thing that matters. This output moves a dynasty first-round pick, so when Topper says *"no way
+thing that matters. This output moves a dynasty first-round pick, so when Derek says *"no way
 he was RB10"* the answer has to be a table he can read, reproducible in December and again in
 March. Splitting the job isolates the judgement call ("does *RB2* mean rank 2 or the second
 tier?") from the arithmetic, which then cannot hallucinate. It also means the model can't be
@@ -69,7 +69,7 @@ silently missing the board.
 
 ## Conditions on a manager, not a player
 
-"If Topper makes the playoffs" hangs on how a *team* finished, and the league's own standings
+"If Derek makes the playoffs" hangs on how a *team* finished, and the league's own standings
 settle it as cleanly as a stat line — so `manager_placement` is a first-class predicate kind.
 
 It turns on one distinction the model is drilled on:

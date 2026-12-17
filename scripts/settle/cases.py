@@ -22,7 +22,7 @@ SUBJECTS = {
 
 def trade(text, *, subject=None, rank_by="total", from_week=1, to_week=15,
           if_true=None, if_false=None,
-          a="Derek Topper", b="Maggie Mansfield", player=("Tony Pollard", "RB")):
+          a="Derek", b="Maggie", player=("Tony Pollard", "RB")):
     """A filed trade record, shaped exactly as the form submits it.
 
     `if_true`/`if_false` are the hand-written branch labels the form used to ask for.
@@ -46,9 +46,9 @@ def trade(text, *, subject=None, rank_by="total", from_week=1, to_week=15,
         },
         "scenarios": [
             {"branch": "if_true", **({"label": if_true} if if_true else {}),
-             "picks": [{"year": 2027, "round": 1, "from": "Topper", "to": "Mansfield"}]},
+             "picks": [{"year": 2027, "round": 1, "from": "Derek", "to": "Maggie"}]},
             {"branch": "if_false", **({"label": if_false} if if_false else {}),
-             "picks": [{"year": 2027, "round": 2, "from": "Topper", "to": "Mansfield"}]},
+             "picks": [{"year": 2027, "round": 2, "from": "Derek", "to": "Maggie"}]},
         ],
     }
 
@@ -165,11 +165,11 @@ CASES = [
     # ---- manager placement: about a team, not a player ----
     dict(
         name="makes the playoffs",
-        record=trade("if Topper makes the playoffs"),
+        record=trade("if Derek makes the playoffs"),
         # 10-team league, top 4 make it — the bracket size comes from site.json.
         expect=dict(settleable=True, kind="manager_placement",
                     measure="regular_season_rank", operator="lte", threshold=4,
-                    manager_contains="Topper"),
+                    manager_contains="Derek"),
     ),
     dict(
         name="wins the championship",
@@ -179,7 +179,7 @@ CASES = [
     ),
     dict(
         name="reaches the final",
-        record=trade("if Topper makes it to the championship game"),
+        record=trade("if Derek makes it to the championship game"),
         expect=dict(settleable=True, kind="manager_placement",
                     measure="final_rank", operator="lte", threshold=2),
     ),
@@ -191,20 +191,20 @@ CASES = [
     ),
     dict(
         name="win total",
-        record=trade("if Topper wins at least 9 games"),
+        record=trade("if Derek wins at least 9 games"),
         expect=dict(settleable=True, kind="manager_placement",
                     measure="wins", operator="gte", threshold=9),
     ),
     dict(
         name="seed, not title",
-        record=trade("if Topper gets a top 2 seed"),
+        record=trade("if Derek gets a top 2 seed"),
         # The trap: a seed is regular_season_rank, not final_rank.
         expect=dict(settleable=True, kind="manager_placement",
                     measure="regular_season_rank", operator="lte", threshold=2),
     ),
     dict(
         name="player and placement together",
-        record=trade("if Pollard is a top 20 RB and Topper misses the playoffs",
+        record=trade("if Pollard is a top 20 RB and Derek misses the playoffs",
                      subject="pollard"),
         expect=dict(settleable=True, combine="and", n_terms=2),
     ),

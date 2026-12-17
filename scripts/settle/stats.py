@@ -86,6 +86,7 @@ class TeamStanding:
     all"). The 4-seed who wins the title is regular_season_rank 4 and final_rank 1."""
     team_id: int
     manager: str
+    full_name: str               # only for matching what a condition says; never shown
     team_name: str
     regular_season_rank: int
     final_rank: int
@@ -161,9 +162,11 @@ class SeasonStats:
             owners = getattr(team, "owners", None) or []
             o = owners[0] if owners else {}
             name = f"{(o.get('firstName') or '').strip()} {(o.get('lastName') or '').strip()}".strip()
+            unclaimed = f"(unclaimed) {team.team_name}"
             rows[team.team_id] = TeamStanding(
                 team_id=team.team_id,
-                manager=name or f"(unclaimed) {team.team_name}",
+                manager=name.split()[0] if name else unclaimed,
+                full_name=name or unclaimed,
                 team_name=team.team_name,
                 regular_season_rank=team.standing,          # ESPN: playoffSeed
                 final_rank=team.final_standing,             # ESPN: rankCalculatedFinal
@@ -194,15 +197,17 @@ class SeasonStats:
         return self._playoff_teams
 
     def find_manager(self, name: str) -> TeamStanding | None:
-        """Resolve however the condition wrote them — "Derek Topper", "Topper", "derek".
+        """Resolve however the condition wrote them. A first name is the norm and is tried
+        first, whole: "Jack" is Jack, not also Jackson. A last or full name still works.
         Ambiguity returns None rather than picking, same as players."""
         self._load_standings()
         target = name.strip().lower()
         rows = list(self._standings.values())
         for match in (
             lambda t: t.manager.lower() == target,
-            lambda t: t.manager.lower().split()[-1:] == [target],
-            lambda t: target in t.manager.lower(),
+            lambda t: t.full_name.lower() == target,
+            lambda t: t.full_name.lower().split()[-1:] == [target],
+            lambda t: target in t.full_name.lower(),
             lambda t: target in t.team_name.lower(),
         ):
             hits = [t for t in rows if match(t)]

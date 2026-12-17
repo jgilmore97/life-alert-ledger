@@ -792,13 +792,13 @@
           <div class="subhead">Conditioning on manager performance</div>
           <p class="howto">
             Follow the patterns below when the condition depends on a manager's season. Use the
-            manager's last name.
+            manager's first name.
           </p>
           <ul class="phrasing">
             <li class="say"><span class="mark">say</span>
-              <span><q>Topper makes the playoffs</q>, <q>Mansfield wins the championship</q>,
-              <q>Gilmore gets a top 2 seed</q>, <q>Agne wins at least 9 games</q>,
-              <q>Nelson finishes last</q></span></li>
+              <span><q>Derek makes the playoffs</q>, <q>Maggie wins the championship</q>,
+              <q>Jack gets a top 2 seed</q>, <q>Veronica wins at least 9 games</q>,
+              <q>Kilian finishes last</q></span></li>
           </ul>
           <p class="howto">
             Every condition must be settleable with a number of some kind.
@@ -1000,12 +1000,7 @@
 
   const ACTIVE = MANAGERS.filter(m => m.claimed);
   const byId = id => MANAGERS.find(m => m.id === id) || null;
-  const shortName = id => {
-    const m = byId(id);
-    if (!m) return "—";
-    const parts = m.name.split(" ");
-    return parts.length > 1 ? parts[parts.length - 1] : m.name;
-  };
+  const shortName = id => (byId(id) || { name: "—" }).name;   // managers go by first name everywhere
   const ord = r => ["", "1st", "2nd", "3rd", "4th"][r] || (r + "th");
   const pickLabel = p => `${p.year} ${ord(p.round)}` + (p.via && p.via !== p.owner ? ` via ${shortName(p.via)}` : "");
   const $ = id => document.getElementById(id);
@@ -1387,12 +1382,11 @@
       .concat((s.picks || []).map(p => `${p.year} ${ord(p.round)}`));
     return bits.length ? bits.join(", ") : "nothing";
   }
-  /* Real managers are stored as full names and shown by surname. Placeholder labels like
-     "Manager 1" have no surname to take, so leave anything ending in a number alone. */
-  const surname = n => {
-    const parts = String(n || "").trim().split(/\s+/);
-    const last = parts[parts.length - 1];
-    return parts.length > 1 && !/^\d+$/.test(last) ? last : String(n || "");
+  /* Cuts an older record's full name to the first. Labels like "Manager 1" or
+     "(unclaimed) …" aren't names, so they stay whole. */
+  const firstName = n => {
+    const text = String(n || "").trim();
+    return /^\(|\d$/.test(text) ? text : text.split(/\s+/)[0];
   };
   const nameOf = v => (byId(v) ? shortName(v) : v);
 
@@ -1422,9 +1416,9 @@
       const l = document.createElement("div");
       l.className = "entry-line";
       const who = document.createElement("strong");
-      who.textContent = surname(from.manager);
+      who.textContent = firstName(from.manager);
       l.appendChild(who);
-      l.appendChild(document.createTextNode(` sends ${sideText(from)} to ${surname(to.manager)}`));
+      l.appendChild(document.createTextNode(` sends ${sideText(from)} to ${firstName(to.manager)}`));
       div.appendChild(l);
     });
 
@@ -1477,20 +1471,12 @@
   let allTrades = [];
   const board = { selected: null, selectedKind: null, selectedRow: null, showOut: true };
 
-  /** The board speaks in first names. Two managers sharing one get a last initial. */
-  function who(id) {
-    const m = byId(id);
-    if (!m) return String(id || "—");
-    const parts = m.name.split(" ");
-    const first = parts[0];
-    const clash = MANAGERS.some(x => x.id !== m.id && x.name.split(" ")[0] === first);
-    return clash && parts.length > 1 ? `${first} ${parts[parts.length - 1][0]}.` : first;
-  }
+  const who = id => (byId(id) ? shortName(id) : String(id || "—"));
 
   /** Records store manager ids; older or hand-made ones may carry a name. */
   function mgrId(v) {
     if (byId(v)) return v;
-    const m = MANAGERS.find(x => x.name === v || shortName(x.id) === v || x.name.split(" ")[0] === v);
+    const m = MANAGERS.find(x => x.name === firstName(v));
     return m ? m.id : v;
   }
   const fmtDate = iso => iso
@@ -1917,7 +1903,9 @@
   });
   $("askCancel").addEventListener("click", () => $("ask").close());
   $("ask").addEventListener("cancel", e => { if (askBusy) e.preventDefault(); });   // Esc mid-request
-  $("ask").addEventListener("close", () => { $("askPw").value = ""; asking = null; });
+  $("ask").addEventListener("close", () => {      // fires late, so it may have reopened by now
+    if (!$("ask").open) { $("askPw").value = ""; asking = null; }
+  });
 
   function showNotice(text) {
     $("notice").hidden = false;
@@ -1963,7 +1951,7 @@
      version it replaced. */
 
   let editing = null;        // the filed record being corrected, or null
-  const tradeLabel = t => `${surname(t.side_a.manager)} ⇄ ${surname(t.side_b.manager)}, filed ${fmtDate(t.filed_at)}`;
+  const tradeLabel = t => `${firstName(t.side_a.manager)} ⇄ ${firstName(t.side_b.manager)}, filed ${fmtDate(t.filed_at)}`;
 
   /** Records → form state. Records hold manager ids (or names, in older ones). */
   function loadRecord(r) {
@@ -2137,8 +2125,8 @@
   const snapText = s => {
     if (!s) return "not on the record";
     const r = s.record;
-    return `${surname(r.side_a.manager)} sent ${sideText(r.side_a)}; ` +
-           `${surname(r.side_b.manager)} sent ${sideText(r.side_b)}` + (r.conditional ? "  (conditional)" : "");
+    return `${firstName(r.side_a.manager)} sent ${sideText(r.side_a)}; ` +
+           `${firstName(r.side_b.manager)} sent ${sideText(r.side_b)}` + (r.conditional ? "  (conditional)" : "");
   };
 
   function renderLog(log) {
