@@ -406,6 +406,7 @@
     font-family:var(--block); font-weight:400; font-size:19px; letter-spacing:.08em; text-transform:uppercase;
   }
   .edit-banner .btn-add { margin-left:auto; }
+  .commish-lock { max-width:460px; }
   .entry-id { font-family:var(--mono); font-size:12px; color:var(--muted); }
   .entry-tools { display:flex; gap:9px; margin-left:auto; }
   .entry-tools .btn-add { font-size:14px; padding:5px 11px; }
@@ -969,6 +970,24 @@
 
   <!-- ============ commissioner ============ -->
   <div id="paneCommish" role="tabpanel" aria-labelledby="tabCommish" hidden>
+    <section id="commishLock">
+      <div class="sec-head">
+        <h2>Commissioner only</h2><div class="rule"></div>
+      </div>
+      <form class="cond-card commish-lock" id="commishForm">
+        <p class="howto">Editing, deleting and restoring trades happens in here.</p>
+        <label class="fld">
+          <span class="fld-label">Commissioner password</span>
+          <input type="password" id="commishPw" autocomplete="off">
+        </label>
+        <div class="actions" style="margin-top:0">
+          <button type="submit" class="btn btn-primary" id="commishGo">Unlock</button>
+          <span class="status" id="commishStatus" role="status"></span>
+        </div>
+      </form>
+    </section>
+
+    <div id="commishBody" hidden>
       <span class="status" id="commishFlash" role="status"></span>
       <section>
         <div class="sec-head">
@@ -988,10 +1007,9 @@
           <h2>Corrections log</h2><div class="rule"></div>
           <span class="hint" id="logCount"></span>
         </div>
-        <div id="commishLog">
-          <button type="button" class="btn-add" id="logBtn">Show the log</button>
-        </div>
+        <div id="commishLog"></div>
       </section>
+    </div>
   </div>
 
 </div>
@@ -1817,7 +1835,7 @@
     });
     $("app").classList.toggle("wide", name === "board");
     if (name === "board") renderBoard();
-    if (name === "commish") renderCommish();
+    if (name === "commish") enterCommish();
     if (name === "sale") dealer.enter(); else dealer.leave();
     const hash = TABS[name].hash;
     if (location.hash !== hash) history.replaceState(null, "", location.pathname + location.search + hash);
@@ -1854,7 +1872,7 @@
     allTrades = trades || [];
     renderLedger(allTrades.filter(t => Number(t.season) === SEASON));
     if (!$("paneBoard").hidden) renderBoard();
-    if (!$("paneCommish").hidden) renderCommish();
+    if (!$("paneCommish").hidden && commishOpen) renderCommish();
   }
 
   async function loadLedger() {
@@ -2127,11 +2145,40 @@
     const data = await api("/commish/log", { method: "GET", headers: commishAuth(pw) });
     renderLog(data.log || []);
   }
-  $("logBtn").addEventListener("click", () => askPassword({
-    title: "Corrections log", go: "Show it", commish: true,
-    what: "Every edit, delete and restore, with the version it replaced.",
-    run: loadLog
-  }));
+
+  /* The tab stays locked until the worker hands over the corrections log, which it only does
+     for the commissioner password. Unlocked lasts until the page is reloaded. The password
+     itself isn't kept, so each change still asks for it. */
+  let commishOpen = false;
+  function enterCommish() {
+    $("commishLock").hidden = commishOpen;
+    $("commishBody").hidden = !commishOpen;
+    if (commishOpen) renderCommish(); else setTimeout(() => $("commishPw").focus(), 0);
+  }
+  $("commishForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const say = (msg, isErr) => {
+      $("commishStatus").textContent = msg;
+      $("commishStatus").className = "status" + (isErr ? " err" : "");
+    };
+    const pw = $("commishPw").value;
+    if (!ENDPOINT) { say("The ledger isn't wired up yet.", true); return; }
+    if (!pw) { say("Enter the password.", true); return; }
+    $("commishGo").disabled = true;
+    say("Checking…", false);
+    try {
+      await loadLog(pw);
+      commishOpen = true;
+      $("commishPw").value = "";
+      say("", false);
+      enterCommish();
+    } catch (err) {
+      say(err.message, true);
+      $("commishPw").select();
+    } finally {
+      $("commishGo").disabled = false;
+    }
+  });
 
   const ACTION = { edit: "Edited", delete: "Deleted", restore: "Restored" };
   const snapText = s => {
