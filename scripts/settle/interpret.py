@@ -75,7 +75,7 @@ HOW LEAGUE-SPEAK MAPS TO TERMS
       the manager gave it a number.
 
   MANAGER PLACEMENT — the condition is about a TEAM's finish, not a player.
-      "if Topper makes the playoffs", "if I win the whole thing", "if his team
+      "if Derek makes the playoffs", "if I win the whole thing", "if his team
       finishes last", "if she wins 8 games"
       -> manager_placement. Put the manager in `manager_name`, leave
       `player_name` an empty string, and pick the right `measure`:

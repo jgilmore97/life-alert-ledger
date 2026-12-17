@@ -50,8 +50,8 @@ def fetch(season: int | None = None, limit: int = 200) -> list[dict]:
     return r.json().get("trades", [])
 
 
-def last_name(v) -> str:
-    return str(v or "").split(" ")[-1]
+def first_name(v) -> str:
+    return str(v or "").split(" ")[0]
 
 
 def describe(side: dict) -> str:
@@ -68,16 +68,16 @@ def show(trades: list[dict]) -> None:
         a, b = t.get("side_a", {}), t.get("side_b", {})
         flag = {"pending_condition": "CONDITIONAL", "resolved": "RESOLVED"}.get(t.get("status"), "SETTLED")
         print(f"\n[{flag}]  {(t.get('filed_at') or '')[:10]}  ({t.get('id', '')[:8]})")
-        print(f"  {last_name(a.get('manager')):<12} sends  {describe(a)}")
-        print(f"  {last_name(b.get('manager')):<12} sends  {describe(b)}")
+        print(f"  {first_name(a.get('manager')):<12} sends  {describe(a)}")
+        print(f"  {first_name(b.get('manager')):<12} sends  {describe(b)}")
         c = t.get("condition")
         if c:
             print(f"  Condition : {c.get('text')}")
             print(f"  Measured  : {c.get('window_text')} · {c.get('rank_by')} · {c.get('scoring')}")
             for s in t.get("scenarios", []):
                 picks = "; ".join(
-                    f"{p['year']} {ORD.get(p['round'], p['round'])} {last_name(p.get('from'))}"
-                    f" -> {last_name(p.get('to'))}" for p in s.get("picks", [])
+                    f"{p['year']} {ORD.get(p['round'], p['round'])} {first_name(p.get('from'))}"
+                    f" -> {first_name(p.get('to'))}" for p in s.get("picks", [])
                 ) or "no picks move"
                 head = "Yes" if s.get("branch") == "if_true" else "No "
                 print(f"    {head}: {s.get('label') or '—'} — {picks}")

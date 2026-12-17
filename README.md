@@ -10,7 +10,14 @@ Designed to spare me tracking this manually and condition checking at the end of
 The form's second tab, the **pick board**, shows who holds every rookie pick for the next three drafts,
 replayed from the filed trades: where each acquired pick came from, and which ones ride on a pending condition.
 
-The third tab, **Commish**, is behind a separate commissioner password (the worker's
-`COMMISSIONER_PASSWORD` secret, checked server-side). It lists every filed trade with **Edit**,
-which loads the trade back into the form to correct, and **Delete**. Every correction is logged
-with the version it replaced, and any of them can be put back from the log.
+The third tab, **Jack's trade block**, is a guy in a trench coat. What's in the coat comes from `config/forsale.json`
+(ESPN player id and asking price); rebuild with `python3 scripts/build_form.py --photos` after changing it.
+
+The fourth tab, **Commish**, lists every filed trade with **Edit**, which loads the trade back into
+the form to correct, and **Delete**. Every correction is logged with the version it replaced, and
+any of them can be put back from the log.
+
+Anyone with the link can look at all of this. Changing anything asks for a password at the moment
+you lock it in: the league password to file a trade, and the separate commissioner password (the
+worker's `COMMISSIONER_PASSWORD` secret) to edit, delete or restore one, or to open the corrections
+log. The worker checks both; the page doesn't remember either.

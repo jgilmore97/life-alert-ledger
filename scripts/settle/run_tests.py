@@ -235,9 +235,9 @@ def main() -> None:
         for name, pos in (("Jahmyr Gibbs", "RB"), ("Puka Nacua", "WR"), ("Tony Pollard", "RB")):
             print(f"  {rank_consistency(stats, name, pos, 1, 15)}")
         print("evaluator self-check (standings consistency):")
-        for who, measure in (("Derek Topper", "regular_season_rank"),
-                             ("Jack Gilmore", "final_rank"),
-                             ("Maggie Mansfield", "wins")):
+        for who, measure in (("Derek", "regular_season_rank"),
+                             ("Jack", "final_rank"),
+                             ("Maggie", "wins")):
             print(f"  {placement_consistency(stats, who, measure)}")
         print(f"\n{DIM}pool: {stats.pool_size} players, "
               f"league {TEST_LEAGUE} scoring, {TEST_SEASON}{OFF}")

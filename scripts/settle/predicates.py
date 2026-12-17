@@ -292,7 +292,7 @@ def _evaluate_placement(term: Term, stats: SeasonStats) -> TermResult:
     if team is None:
         raise Unsettleable(
             f"Couldn't pin down '{term.manager_name}' to one team — check the spelling, "
-            f"or use a full name if two managers share a surname."
+            f"or use the first name the trade form shows."
         )
 
     value = team.measure(term.measure)

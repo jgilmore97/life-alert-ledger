@@ -11,7 +11,7 @@ database_id = "51b0e3a4-02bc-4c32-9986-abe1fdba3495"
 
 [vars]
 # Comma-separated origins allowed to call this worker. "*" allows any origin —
-# acceptable here only because every write requires the league password.
+# acceptable here only because reads are public and every write requires a password.
 ALLOWED_ORIGINS = "*"
 
 # The league password is a SECRET, never a var. Set it with:

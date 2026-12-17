@@ -2,7 +2,7 @@
 Pull canonical league identities from ESPN. Read-only; nothing here writes back.
 
 Writes two files consumed by the trade form:
-  config/managers.json  — manager list (name, team id, claimed)
+  config/managers.json  — manager list (first name, team id, claimed)
   config/players.json   — NFL player universe (id, name, position, pro team)
 
 Usage:  python scripts/fetch_league_data.py
@@ -55,8 +55,7 @@ def fetch_managers(lg: League) -> list[dict]:
         owners = getattr(team, "owners", None) or []
         if owners:
             o = owners[0]
-            first, last = (o.get("firstName") or "").strip(), (o.get("lastName") or "").strip()
-            name = f"{first} {last}".strip()
+            name = ((o.get("firstName") or "").split() or [None])[0]   # first names only: this repo is public
             claimed = bool(o.get("id"))
         else:
             name, claimed = None, False
@@ -69,6 +68,10 @@ def fetch_managers(lg: League) -> list[dict]:
                 "claimed": claimed,
             }
         )
+    names = [m["name"] for m in managers]
+    if len(set(names)) != len(names):
+        raise SystemExit("Two managers share a first name, and first names are all the form has "
+                         f"to tell them apart: {', '.join(sorted(names))}")
     return sorted(managers, key=lambda m: (not m["claimed"], m["name"]))
 
 
