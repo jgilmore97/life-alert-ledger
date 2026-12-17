@@ -2,17 +2,17 @@
  * Life Alert Fantasy — trade ledger endpoint.
  *
  *   POST   /trade                  file a trade                (league password)
- *   GET    /trades                 read the ledger             (league password)
- *   GET    /health                 liveness, no auth
+ *   GET    /trades                 read the ledger             (open)
+ *   GET    /health                 liveness                    (open)
  *
- *   GET    /commish/check          is this the commissioner?   (league + commissioner password)
- *   PUT    /trade/:id              correct a filed trade       (league + commissioner password)
- *   DELETE /trade/:id              take a trade off the record (league + commissioner password)
- *   GET    /commish/log            every correction, newest first
- *   POST   /commish/restore/:cid   put back what a correction replaced
+ *   PUT    /trade/:id              correct a filed trade       (commissioner password)
+ *   DELETE /trade/:id              take a trade off the record (commissioner password)
+ *   GET    /commish/log            every correction            (commissioner password)
+ *   POST   /commish/restore/:cid   put back what one replaced  (commissioner password)
  *
- * Both passwords are checked HERE, server-side. The static form's login screens are
- * convenience on top of this; this is the part that actually holds. Every correction
+ * Anyone can read the trades; nothing changes them without a password. Both passwords
+ * are checked HERE, on every request that needs one. The form asks for a password at the
+ * moment something is locked in and doesn't keep it. Every correction
  * writes the row it replaced to `corrections`, so nothing the commissioner does is
  * unrecoverable.
  */
@@ -130,10 +130,6 @@ async function commish(request, env, url, headers) {
     return reply({ error: "That's not the commissioner password." }, 403, headers);
   }
 
-  if (request.method === "GET" && url.pathname === "/commish/check") {
-    return reply({ ok: true }, 200, headers);
-  }
-
   if (request.method === "GET" && url.pathname === "/commish/log") {
     const { results } = await env.LEDGER.prepare(
       `SELECT id, trade_id, at, action, note, before_json, after_json FROM corrections
@@ -218,19 +214,19 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
     if (url.pathname === "/health") return reply({ ok: true }, 200, headers);
 
-    if (!env.LEAGUE_PASSWORD) {
-      return reply({ error: "Ledger isn't configured yet — the commissioner needs to set the league password." }, 503, headers);
-    }
-    if (!passwordOk(request.headers.get("X-League-Password"), env.LEAGUE_PASSWORD)) {
-      return reply({ error: "That's not the league password." }, 401, headers);
-    }
-
     try {
       if (url.pathname.startsWith("/commish/") || TRADE_PATH.test(url.pathname)) {
         return await commish(request, env, url, headers);
       }
 
       if (request.method === "POST" && url.pathname === "/trade") {
+        if (!env.LEAGUE_PASSWORD) {
+          return reply({ error: "Ledger isn't configured yet — the commissioner needs to set the league password." }, 503, headers);
+        }
+        if (!passwordOk(request.headers.get("X-League-Password"), env.LEAGUE_PASSWORD)) {
+          return reply({ error: "That's not the league password." }, 401, headers);
+        }
+
         const record = await request.json();
         const problem = validate(record);
         if (problem) return reply({ error: problem }, 400, headers);

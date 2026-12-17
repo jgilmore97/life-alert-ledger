@@ -2,10 +2,16 @@
 Inject live league data into the trade form and write docs/index.html.
 
 Usage:  python scripts/build_form.py
+        python scripts/build_form.py --photos    also download any missing trade block headshots
+
+The Jack's trade block tab reads config/forsale.json: an ESPN player id and an asking price. The name
+there is only a label. After adding a player, run once with --photos and commit the new picture.
 """
 from __future__ import annotations
 
 import json
+import sys
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -26,6 +32,26 @@ HEAD = """<!doctype html>
 <body>
 """
 FOOT = "\n</body>\n</html>\n"
+
+
+HEADSHOT = "https://a.espncdn.com/combiner/i?img=/i/headshots/nfl/players/full/{}.png&w=350&h=254"
+
+
+def for_sale(players: list[dict]) -> list[dict]:
+    """Players in config/forsale.json, with team and position from players.json."""
+    by_id = {str(p["id"]): p for p in players}
+    out = []
+    for o in json.loads((ROOT / "config" / "forsale.json").read_text()):
+        p = by_id.get(str(o["id"]))
+        if p is None:
+            raise SystemExit(f"config/forsale.json: {o['id']} isn't in config/players.json")
+        photo = ROOT / "docs" / "forsale" / f"{o['id']}.png"
+        if not photo.exists():
+            if "--photos" not in sys.argv:
+                raise SystemExit(f"No photo for {p['name']}. Run: python3 scripts/build_form.py --photos")
+            photo.write_bytes(urllib.request.urlopen(HEADSHOT.format(o["id"]), timeout=20).read())
+        out.append({"id": p["id"], "name": p["name"], "pos": p["pos"], "team": p["team"], "price": o["price"]})
+    return out
 
 
 def main() -> None:
@@ -52,6 +78,7 @@ def main() -> None:
         "__ENDPOINT__": json.dumps(cfg.get("endpoint")),
         "__REG_WEEKS__": str(cfg["regular_season_weeks"]),
         "__MAX_WEEK__": str(cfg["max_week"]),
+        "__FORSALE_JSON__": json.dumps(for_sale(players), separators=(",", ":")),
     }
     for token, value in subs.items():
         if token not in html:

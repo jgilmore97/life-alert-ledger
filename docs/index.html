@@ -15,7 +15,7 @@
 <title>Life Alert Trade Ledger</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ultra&family=Anton&family=Barlow:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ultra&family=Anton&family=Barlow:wght@400;500;600;700&family=Courier+Prime:wght@400;700&family=Londrina+Solid:wght@400;900&family=Patrick+Hand&display=swap">
 <style>
   /* ============================================================
      1976 game program. Harvest gold, turf green, burnt orange,
@@ -102,23 +102,21 @@
   }
   .mk-o::before { border:4px solid currentColor; border-radius:50%; }
 
-  /* ---------- gate ---------- */
-  .gate { max-width:430px; margin:11vh auto 0; padding:0 20px; }
-  .gate-card {
+  /* ---------- password prompt ---------- */
+  .ask {
+    width:min(430px, calc(100vw - 32px)); padding:0; color:var(--ink);
     background:var(--surface); border:4px solid var(--edge); box-shadow:var(--hard);
-    padding:0 20px 20px; display:flex; flex-direction:column; gap:15px;
   }
-  .gate h1 {
-    font-family:var(--display); font-size:30px; line-height:1.1; margin:0 -20px;
-    padding:16px 20px; text-transform:uppercase; color:var(--on-accent);
-    background:var(--accent); border-bottom:4px solid var(--edge);
-    text-shadow:3px 3px 0 var(--hot);
+  .ask::backdrop { background:rgba(10,14,8,.6); }
+  .ask form { display:flex; flex-direction:column; gap:15px; padding:0 20px 20px; }
+  .ask h2 {
+    margin:0 -20px; padding:12px 20px 10px; font-family:var(--block); font-weight:400; font-size:23px;
+    letter-spacing:.06em; text-transform:uppercase; line-height:1.15;
+    color:var(--on-accent); background:var(--accent); border-bottom:4px solid var(--edge);
   }
-  .gate p { margin:0; color:var(--muted); font-size:15px; }
-  .gate-rule {
-    height:12px; margin:-6px 0 0;
-    background:repeating-linear-gradient(90deg, var(--gold) 0 12px, transparent 12px 24px);
-  }
+  .ask .actions { margin-top:0; }
+  .ask .status { padding:0; flex-basis:100%; }
+  .ask .status:empty { display:none; }
 
   h1 {
     font-family:var(--display); font-weight:400; font-size:clamp(34px,7vw,64px);
@@ -406,6 +404,11 @@
   .tab:hover { background:var(--surface-2); }
   .tab[aria-selected="true"] { background:var(--gold); color:var(--on-gold); box-shadow:var(--hard); }
   .tab:active { transform:translate(3px,3px); box-shadow:0 0 0 var(--shade); }
+  @media (max-width:560px) {
+    .tabs { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:22px; }
+    .tab { font-size:15.5px; letter-spacing:.04em; padding:9px 8px 8px; white-space:nowrap; }
+    .tab.mk::before { margin-right:7px; width:14px; height:14px; vertical-align:-2px; }
+  }
 
   /* ---------- commissioner ---------- */
   .edit-banner {
@@ -417,7 +420,6 @@
     font-family:var(--block); font-weight:400; font-size:19px; letter-spacing:.08em; text-transform:uppercase;
   }
   .edit-banner .btn-add { margin-left:auto; }
-  .commish-lock { max-width:460px; }
   .entry-id { font-family:var(--mono); font-size:12px; color:var(--muted); }
   .entry-tools { display:flex; gap:9px; margin-left:auto; }
   .entry-tools .btn-add { font-size:14px; padding:5px 11px; }
@@ -584,23 +586,76 @@
     }
   }
 
+  /* ---------- Jack's trade block: the guy in the coat. Same colours in both themes, they're the drawing's. ---------- */
+  .dealer {
+    --coat:#355d1e; --skin:#fdf4c0; --hat:#330b06;
+    position:relative; background:var(--coat); color:#fff; border:3px solid var(--edge); box-shadow:var(--hard);
+    font:19px/1.4 "Patrick Hand","Comic Sans MS",cursive; scroll-margin-top:12px;
+  }
+  .dealer.show { height:clamp(430px, 74vh, 740px); overflow:hidden; }
+  .dealer button { cursor:pointer; }
+  .dealer button:focus-visible { outline:4px solid #fff; outline-offset:3px; }
+  .d-stage { position:absolute; inset:0; overflow:hidden; background:#e39a74; z-index:1; }
+  .d-cam { position:absolute; inset:0; will-change:transform; }
+  .d-cam > svg { position:absolute; inset:0; width:100%; height:100%; }
+  .d-guy { position:absolute; }
+  .d-guy img { position:absolute; inset:0; width:100%; height:100%; visibility:hidden; }
+  .d-guy img.on { visibility:visible; }
+  .d-guy.pop { animation:d-pop .18s ease-out; }
+  @keyframes d-pop { 0% { transform:scale(1.03,.97); } 100% { transform:none; } }
+  .d-green { position:absolute; inset:0; background:var(--coat); opacity:0; pointer-events:none; }
+  .d-ctl { position:absolute; right:14px; bottom:14px; display:flex; gap:10px; }
+  .d-btn {
+    min-height:44px; padding:0 20px; font:400 20px "Londrina Solid",Impact,sans-serif;
+    color:#000; background:var(--skin); border:4px solid #000; border-radius:20px 8px 22px 10px;
+  }
+  .d-menu {
+    position:relative; display:flex; flex-direction:column; align-items:center; gap:20px;
+    padding:34px clamp(22px,5vw,40px) 36px;
+  }
+  .d-menu::before {
+    content:""; position:absolute; inset:9px; border:3px dashed #6c9450;
+    border-radius:26px 14px 30px 18px; pointer-events:none;
+  }
+  .d-title { margin:0; font:900 clamp(32px,7vw,50px)/1.05 "Londrina Solid",Impact,sans-serif; text-align:center; }
+  .d-hint { margin:6px 0 0; text-align:center; font-size:20px; }
+  .d-rack { width:100%; max-width:540px; }
+  .d-row {
+    position:relative; width:100%; display:flex; align-items:center; gap:clamp(12px,4vw,24px); padding:9px 0;
+    text-align:left; font:inherit; color:#fff; background:none; border:0;
+  }
+  .d-row img { flex:none; width:clamp(84px,24vw,120px); aspect-ratio:1; object-fit:cover; }
+  .d-row b { display:block; font:900 clamp(26px,7vw,40px)/1.05 "Londrina Solid",Impact,sans-serif; }
+  .d-row:hover b, .d-row[aria-expanded="true"] b {
+    text-decoration:underline; text-decoration-thickness:4px; text-underline-offset:6px;
+  }
+  .d-price { padding:2px 0 16px calc(clamp(84px,24vw,120px) + clamp(12px,4vw,24px)); line-height:1.25; }
+  .d-price b { display:block; font:900 clamp(23px,5.6vw,30px)/1.1 "Londrina Solid",Impact,sans-serif; }
+  .d-close { position:relative; color:#fff; background:var(--hat); }
+
   @media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } }
 </style>
 
-<!-- ============ password gate ============ -->
-<div class="gate" id="gate" hidden>
-  <div class="gate-card">
-    <h1>Life Alert Fantasy</h1>
-    <div class="gate-rule"></div>
-    <p>The trade ledger is league-only. Enter the league password to file or read trades.</p>
-    <label class="fld">
-      <span class="fld-label">League password</span>
-      <input type="password" id="gatePw" autocomplete="current-password">
+<!-- ============ password prompt: every change to the ledger goes through this ============ -->
+<dialog class="ask" id="ask" aria-labelledby="askTitle">
+  <form id="askForm">
+    <h2 id="askTitle"></h2>
+    <p class="howto" id="askWhat"></p>
+    <label class="fld" id="askNoteFld" hidden>
+      <span class="fld-label">Reason (optional)</span>
+      <input type="text" id="askNote" maxlength="500">
     </label>
-    <button type="button" class="btn btn-primary" id="gateBtn">Enter</button>
-    <span class="status" id="gateStatus"></span>
-  </div>
-</div>
+    <label class="fld">
+      <span class="fld-label" id="askLabel"></span>
+      <input type="password" id="askPw" autocomplete="off">
+    </label>
+    <div class="actions">
+      <button type="submit" class="btn btn-primary" id="askGo"></button>
+      <button type="button" class="btn btn-ghost" id="askCancel">Cancel</button>
+      <span class="status" id="askStatus" role="status"></span>
+    </div>
+  </form>
+</dialog>
 
 <div class="fieldnum l" aria-hidden="true">
   <span>10</span><span>20</span><span>30</span><span>40</span><span>50</span>
@@ -611,11 +666,12 @@
   <span>40</span><span>30</span><span>20</span><span>10</span>
 </div>
 
-<div class="wrap" id="app" hidden>
+<div class="wrap" id="app">
   <nav class="tabs" role="tablist" aria-label="Ledger views">
     <button type="button" class="tab mk mk-x" role="tab" id="tabTrade" aria-controls="paneTrade" aria-selected="true">File a trade</button>
     <button type="button" class="tab mk mk-o" role="tab" id="tabBoard" aria-controls="paneBoard" aria-selected="false">Pick board</button>
-    <button type="button" class="tab mk mk-x" role="tab" id="tabCommish" aria-controls="paneCommish" aria-selected="false">Commish</button>
+    <button type="button" class="tab mk mk-x" role="tab" id="tabSale" aria-controls="paneSale" aria-selected="false">Jack's trade block</button>
+    <button type="button" class="tab mk mk-o" role="tab" id="tabCommish" aria-controls="paneCommish" aria-selected="false">Commish</button>
   </nav>
 
   <div class="notice" id="notice" hidden></div>
@@ -888,33 +944,34 @@
     <div class="board" id="board"></div>
   </div>
 
+  <!-- ============ Jack's trade block ============ -->
+  <div id="paneSale" role="tabpanel" aria-labelledby="tabSale" hidden>
+    <div class="dealer show" id="dealer">
+      <div class="d-stage" id="dStage">
+        <div class="d-cam" id="dCam">
+          <svg id="dWall" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div class="d-guy" id="dGuy" role="img" aria-label="A shady dealer in a green trench coat and a brown hat"></div>
+        </div>
+        <div class="d-green" id="dGreen"></div>
+        <div class="d-ctl">
+          <button type="button" class="d-btn" id="dPlay" hidden>Play</button>
+          <button type="button" class="d-btn" id="dSkip">Skip</button>
+        </div>
+      </div>
+      <div class="d-menu" id="dMenu" inert>
+        <div>
+          <h2 class="d-title">See anything you like?</h2>
+          <p class="d-hint">Tap a name for the price.</p>
+        </div>
+        <div class="d-rack" id="dRack"></div>
+        <button type="button" class="d-btn d-close" id="dClose">Close the coat</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ============ commissioner ============ -->
   <div id="paneCommish" role="tabpanel" aria-labelledby="tabCommish" hidden>
-    <div id="commishLock">
-      <section>
-        <div class="sec-head">
-          <h2>Commissioner</h2><div class="rule"></div>
-          <span class="hint">Corrections only</span>
-        </div>
-        <div class="cond-card commish-lock">
-          <p class="howto">Editing or deleting a filed trade needs the commissioner password.</p>
-          <label class="fld">
-            <span class="fld-label">Commissioner password</span>
-            <input type="password" id="commishPw" autocomplete="off">
-          </label>
-          <div class="actions" style="margin-top:0">
-            <button type="button" class="btn btn-primary" id="commishBtn">Unlock</button>
-            <span class="status" id="commishStatus"></span>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <div id="commishBody" hidden>
-      <div class="actions" style="margin-top:0">
-        <button type="button" class="btn-add" id="commishLockBtn">Lock</button>
-        <span class="status" id="commishFlash" style="padding-bottom:9px"></span>
-      </div>
+      <span class="status" id="commishFlash" role="status"></span>
       <section>
         <div class="sec-head">
           <h2>Every trade</h2><div class="rule"></div>
@@ -923,7 +980,8 @@
         <p class="howto scope-note">
           <strong>Edit</strong> loads a trade into the form, where you can change anything about it.
           <strong>Delete</strong> takes it off the record and the pick board. Every change is logged
-          below with the version it replaced, and can be put back.
+          below with the version it replaced, and can be put back. Either one asks for the
+          commissioner password before it happens.
         </p>
         <div id="commishTrades"></div>
       </section>
@@ -932,9 +990,10 @@
           <h2>Corrections log</h2><div class="rule"></div>
           <span class="hint" id="logCount"></span>
         </div>
-        <div id="commishLog"></div>
+        <div id="commishLog">
+          <button type="button" class="btn-add" id="logBtn">Show the log</button>
+        </div>
       </section>
-    </div>
   </div>
 
 </div>
@@ -949,6 +1008,7 @@
   const PICK_YEARS = [2027, 2028, 2029];
   const ENDPOINT   = "https://life-alert-ledger.laf-conditional.workers.dev";      // null until the worker is deployed
   const REG_WEEKS  = 15;     // last week of the regular season
+  const FOR_SALE   = [{"id":4361370,"name":"Chris Olave","pos":"WR","team":"NO","price":"Please contact the sales team"},{"id":4432620,"name":"Parker Washington","pos":"WR","team":"JAX","price":"Please contact the sales team"},{"id":4248528,"name":"Christian Watson","pos":"WR","team":"GB","price":"Please contact the sales team"},{"id":4431459,"name":"Tyler Warren","pos":"TE","team":"IND","price":"A first"}];
   const MAX_WEEK   = 17;      // last week of the playoffs
   const ROUNDS = [1, 2, 3, 4];
 
@@ -980,7 +1040,6 @@
     filedBy: ""
   };
 
-  let password = "";
 
   /* ---------- select helpers ---------- */
   function fillManagers(sel, placeholder) {
@@ -1760,6 +1819,7 @@
   const TABS = {
     trade:   { tab: "tabTrade",   pane: "paneTrade",   hash: "" },
     board:   { tab: "tabBoard",   pane: "paneBoard",   hash: "#picks" },
+    sale:    { tab: "tabSale",    pane: "paneSale",    hash: "#tradeblock" },
     commish: { tab: "tabCommish", pane: "paneCommish", hash: "#commish" },
   };
   const TAB_ORDER = Object.keys(TABS);
@@ -1773,7 +1833,8 @@
     });
     $("app").classList.toggle("wide", name === "board");
     if (name === "board") renderBoard();
-    if (name === "commish") enterCommish();
+    if (name === "commish") renderCommish();
+    if (name === "sale") dealer.enter(); else dealer.leave();
     const hash = TABS[name].hash;
     if (location.hash !== hash) history.replaceState(null, "", location.pathname + location.search + hash);
   }
@@ -1790,7 +1851,7 @@
   async function api(path, options) {
     const res = await fetch(ENDPOINT + path, {
       ...options,
-      headers: { "Content-Type": "application/json", "X-League-Password": password, ...(options || {}).headers }
+      headers: { "Content-Type": "application/json", ...(options || {}).headers }
     });
     let body = null;
     try { body = await res.json(); } catch (e) { /* non-JSON error page */ }
@@ -1809,7 +1870,7 @@
     allTrades = trades || [];
     renderLedger(allTrades.filter(t => Number(t.season) === SEASON));
     if (!$("paneBoard").hidden) renderBoard();
-    if (!$("paneCommish").hidden && commishPw) renderCommish();
+    if (!$("paneCommish").hidden) renderCommish();
   }
 
   async function loadLedger() {
@@ -1821,6 +1882,56 @@
       showNotice("Couldn't load the filed trades — " + e.message);
     }
   }
+
+  /* ---------- the password prompt ----------
+     Looking is open to anyone. Whatever changes the ledger asks here, at the moment it's
+     locked in. `run` gets the password and does the request; if the worker turns it down the
+     prompt stays open with the reason. The password isn't kept anywhere afterwards. */
+  const leagueAuth  = pw => ({ "X-League-Password": pw });
+  const commishAuth = pw => ({ "X-Commish-Password": pw });
+  let asking = null, askBusy = false;
+
+  function askPassword({ title, what, go, commish, note, run }) {
+    if (!ENDPOINT) { flash("The ledger isn't wired up yet.", true); return; }
+    asking = run;
+    $("askTitle").textContent = title;
+    $("askWhat").textContent = what;
+    $("askLabel").textContent = commish ? "Commissioner password" : "League password";
+    $("askGo").textContent = go;
+    $("askNoteFld").hidden = !note;
+    $("askNote").value = "";
+    $("askPw").value = "";
+    $("askStatus").textContent = "";
+    $("ask").showModal();
+    $("askPw").focus();
+  }
+
+  $("askForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    if (askBusy) return;
+    const say = (msg, isErr) => {
+      $("askStatus").textContent = msg;
+      $("askStatus").className = "status" + (isErr ? " err" : "");
+    };
+    const pw = $("askPw").value;
+    if (!pw) { say("Enter the password.", true); $("askPw").focus(); return; }
+    askBusy = true;
+    $("askGo").disabled = $("askCancel").disabled = true;
+    say("Working…", false);
+    try {
+      await asking(pw, $("askNote").value.trim());
+      $("ask").close();
+    } catch (err) {
+      say(err.message, true);
+      if (err.status === 401 || err.status === 403) $("askPw").select();
+    } finally {
+      askBusy = false;
+      $("askGo").disabled = $("askCancel").disabled = false;
+    }
+  });
+  $("askCancel").addEventListener("click", () => $("ask").close());
+  $("ask").addEventListener("cancel", e => { if (askBusy) e.preventDefault(); });   // Esc mid-request
+  $("ask").addEventListener("close", () => { $("askPw").value = ""; asking = null; });
 
   function showNotice(text) {
     $("notice").hidden = false;
@@ -1861,12 +1972,11 @@
 
   /* ---------- commissioner: corrections ----------
      A correction reuses the whole form: the trade loads into it, the commissioner changes
-     whatever's wrong, and "Save correction" replaces the filed record. The worker checks
-     the commissioner password and logs the version it replaced. */
+     whatever's wrong, and "Save correction" replaces the filed record. Saving, deleting and
+     restoring each ask for the commissioner password; the worker checks it and logs the
+     version it replaced. */
 
   let editing = null;        // the filed record being corrected, or null
-  let commishPw = "";
-  const commishHeaders = () => ({ "X-Commish-Password": commishPw });
   const tradeLabel = t => `${surname(t.side_a.manager)} ⇄ ${surname(t.side_b.manager)}, filed ${fmtDate(t.filed_at)}`;
 
   /** Records → form state. Records hold manager ids (or names, in older ones). */
@@ -1947,23 +2057,21 @@
     };
   }
 
-  async function saveCorrection() {
-    flash("Saving the correction…", false);
-    try {
-      await api("/trade/" + editing.id, {
-        method: "PUT", headers: commishHeaders(),
-        body: JSON.stringify({ record: correctedRecord(), note: $("editNote").value.trim() })
-      });
-      stopEdit();
-      flash("", false);
-      await loadLedger();
-      showTab("commish");
-      commishFlash("Correction saved. The old version is in the log.", false);
-    } catch (e) {
-      flash(e.status === 403 ? "The commissioner password was rejected — unlock the Commish tab again." : e.message, true);
-    } finally {
-      redraw();
-    }
+  function saveCorrection() {
+    const id = editing.id, body = JSON.stringify({ record: correctedRecord(), note: $("editNote").value.trim() });
+    askPassword({
+      title: "Save correction", go: "Save it", commish: true,
+      what: `This replaces the filed version of ${tradeLabel(editing)}.`,
+      run: async pw => {
+        await api("/trade/" + id, { method: "PUT", headers: commishAuth(pw), body });
+        stopEdit();
+        flash("", false);
+        await loadLedger();
+        await loadLog(pw);
+        showTab("commish");
+        commishFlash("Correction saved. The old version is in the log.", false);
+      }
+    });
   }
 
   let commishTimer = null;
@@ -1974,57 +2082,6 @@
     clearTimeout(commishTimer);
     commishTimer = setTimeout(() => { el.textContent = ""; el.className = "status"; }, 9000);
   }
-
-  function showCommish(unlocked) {
-    $("commishLock").hidden = unlocked;
-    $("commishBody").hidden = !unlocked;
-  }
-
-  async function unlockCommish(pw) {
-    commishPw = pw;
-    $("commishStatus").textContent = "Checking…";
-    $("commishStatus").className = "status";
-    try {
-      await api("/commish/check", { method: "GET", headers: commishHeaders() });
-      try { sessionStorage.setItem("llf_commish", pw); } catch (e) { /* private window */ }
-      $("commishPw").value = "";
-      $("commishStatus").textContent = "";
-      showCommish(true);
-      renderCommish();
-      loadLog();
-    } catch (e) {
-      commishPw = "";
-      try { sessionStorage.removeItem("llf_commish"); } catch (err) {}
-      showCommish(false);
-      $("commishStatus").textContent = e.status === 403 ? "That's not the commissioner password." : e.message;
-      $("commishStatus").className = "status err";
-      $("commishPw").focus();
-    }
-  }
-
-  function enterCommish() {
-    if (!ENDPOINT) {
-      showCommish(false);
-      $("commishStatus").textContent = "The ledger isn't wired up yet.";
-      $("commishStatus").className = "status err";
-      return;
-    }
-    if (commishPw) { showCommish(true); renderCommish(); loadLog(); return; }
-    let saved = null;
-    try { saved = sessionStorage.getItem("llf_commish"); } catch (e) {}
-    if (saved) unlockCommish(saved);
-    else { showCommish(false); setTimeout(() => $("commishPw").focus(), 0); }
-  }
-
-  $("commishBtn").addEventListener("click", () => unlockCommish($("commishPw").value));
-  $("commishPw").addEventListener("keydown", e => { if (e.key === "Enter") unlockCommish($("commishPw").value); });
-  $("commishLockBtn").addEventListener("click", () => {
-    commishPw = "";
-    try { sessionStorage.removeItem("llf_commish"); } catch (e) {}
-    if (editing) stopEdit();
-    showCommish(false);
-    $("commishPw").focus();
-  });
 
   function toolButton(text, onClick, danger) {
     const b = document.createElement("button");
@@ -2051,44 +2108,44 @@
     });
   }
 
-  async function deleteTrade(t) {
-    const note = prompt(`Delete the ${tradeLabel(t)} trade?\n\nIt comes off the record and the ` +
-      `pick board. You can put it back from the corrections log.\n\nReason (optional):`, "");
-    if (note === null) return;
-    commishFlash("Deleting…", false);
-    try {
-      await api("/trade/" + t.id, { method: "DELETE", headers: commishHeaders(), body: JSON.stringify({ note }) });
-      if (editing && editing.id === t.id) stopEdit();
-      await loadLedger();
-      await loadLog();
-      commishFlash("Deleted. Restore it from the log if that was a mistake.", false);
-    } catch (e) {
-      commishFlash(e.message, true);
-    }
+  function deleteTrade(t) {
+    askPassword({
+      title: "Delete this trade", go: "Delete it", commish: true, note: true,
+      what: `${tradeLabel(t)}. It comes off the record and the pick board. You can put it back from the corrections log.`,
+      run: async (pw, note) => {
+        await api("/trade/" + t.id, { method: "DELETE", headers: commishAuth(pw), body: JSON.stringify({ note }) });
+        if (editing && editing.id === t.id) stopEdit();
+        await loadLedger();
+        await loadLog(pw);
+        commishFlash("Deleted. Restore it from the log if that was a mistake.", false);
+      }
+    });
   }
 
-  async function restoreCorrection(c) {
-    if (!confirm(`Put back the version of the ${tradeLabel(c.before.record)} trade that this correction replaced?`)) return;
-    commishFlash("Restoring…", false);
-    try {
-      await api("/commish/restore/" + c.id, { method: "POST", headers: commishHeaders() });
-      await loadLedger();
-      await loadLog();
-      commishFlash("Restored.", false);
-    } catch (e) {
-      commishFlash(e.message, true);
-    }
+  function restoreCorrection(c) {
+    askPassword({
+      title: "Restore this version", go: "Restore it", commish: true,
+      what: `This puts back the version of ${tradeLabel(c.before.record)} that the correction replaced.`,
+      run: async pw => {
+        await api("/commish/restore/" + c.id, { method: "POST", headers: commishAuth(pw) });
+        await loadLedger();
+        await loadLog(pw);
+        commishFlash("Restored.", false);
+      }
+    });
   }
 
-  async function loadLog() {
-    try {
-      const data = await api("/commish/log", { method: "GET", headers: commishHeaders() });
-      renderLog(data.log || []);
-    } catch (e) {
-      renderLog([]);
-      commishFlash("Couldn't load the corrections log — " + e.message, true);
-    }
+  /** The log holds deleted trades and the commissioner's notes, so reading it needs the
+      password too. After a change it reloads with the password that change just used. */
+  async function loadLog(pw) {
+    const data = await api("/commish/log", { method: "GET", headers: commishAuth(pw) });
+    renderLog(data.log || []);
   }
+  $("logBtn").addEventListener("click", () => askPassword({
+    title: "Corrections log", go: "Show it", commish: true,
+    what: "Every edit, delete and restore, with the version it replaced.",
+    run: loadLog
+  }));
 
   const ACTION = { edit: "Edited", delete: "Deleted", restore: "Restored" };
   const snapText = s => {
@@ -2139,61 +2196,174 @@
   }
 
   /* ---------- submit ---------- */
-  $("submitBtn").addEventListener("click", async () => {
+  $("submitBtn").addEventListener("click", () => {
     const err = validate();
     if (err) { flash(err, true); return; }
     if (!ENDPOINT) { flash("The ledger isn't wired up yet — hit Copy record and send it to Jack.", true); return; }
-    $("submitBtn").disabled = true;
-    if (editing) { await saveCorrection(); return; }
-    flash("Filing…", false);
-    try {
-      await api("/trade", { method: "POST", body: JSON.stringify(record()) });
-      flash("Filed. It's on the record below.", false);
-      clearForm(false);
-      await loadLedger();
-    } catch (e) {
-      flash(e.message + " Hit Copy record and send it to Jack.", true);
-    } finally {
-      redraw();
-    }
+    flash("", false);
+    if (editing) { saveCorrection(); return; }
+    const body = JSON.stringify(record());
+    askPassword({
+      title: "File this trade", go: "File it",
+      what: "Enter the league password to put this trade on the record.",
+      run: async pw => {
+        try {
+          await api("/trade", { method: "POST", headers: leagueAuth(pw), body });
+        } catch (e) {
+          if (e.status !== 401) e.message += " Cancel, then hit Copy record and send it to Jack.";
+          throw e;
+        }
+        flash("Filed. It's on the record below.", false);
+        clearForm(false);
+        redraw();
+        await loadLedger();
+      }
+    });
   });
 
-  /* ---------- boot ---------- */
-  function start(trades) {
-    $("gate").hidden = true;
-    $("app").hidden = false;
-    redraw();
-    showTab(tabFromHash());
-    if (trades) useTrades(trades); else if (ENDPOINT) loadLedger(); else useTrades([]);
-  }
+  /* ---------- Jack's trade block ----------
+     A flipbook of five poses, then a zoom into the green lining, which is the menu's
+     background. Pictures load the first time the tab is opened. */
+  const dealer = (() => {
+    const ART = { w: 712, h: 943, flap: [331, 374, 538, 657] };   // flap: plain green inside the open coat
+    const SHOW = [["look_left", 750], ["look_right", 650], ["look_left", 450], ["look_right", 550],
+                  ["arm_out", 600], ["grab", 550], ["open", 850]];
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const box = $("dealer"), stage = $("dStage"), cam = $("dCam"), guy = $("dGuy"),
+          green = $("dGreen"), menu = $("dMenu"), rack = $("dRack");
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    let run = 0, loaded = null, view = {};
 
-  if (!ENDPOINT) {
-    // No backend wired up yet: skip the gate, run in copy-only mode.
-    start();
+    const node = (tag, cls, text) => {
+      const el = document.createElement(tag);
+      if (cls) el.className = cls;
+      if (text != null) el.textContent = text;
+      return el;
+    };
+
+    function load() {
+      ["look_left", "look_right", "arm_out", "grab", "open"].forEach(p => {
+        const i = node("img"); i.alt = ""; i.dataset.pose = p; i.src = `forsale/${p}.webp`; guy.appendChild(i);
+      });
+      FOR_SALE.forEach(p => {
+        const row = node("button", "d-row"); row.type = "button";
+        row.setAttribute("aria-expanded", "false"); row.setAttribute("aria-controls", "dPrice" + p.id);
+        const face = node("img"); face.alt = ""; face.src = `forsale/${p.id}.png`;
+        const label = node("span"); label.append(node("b", "", p.name), `${p.pos}, ${p.team}`);
+        row.append(face, label);
+        const price = node("div", "d-price", "Asking price"); price.id = "dPrice" + p.id; price.hidden = true;
+        price.appendChild(node("b", "", p.price));
+        row.addEventListener("click", () => open(row.getAttribute("aria-expanded") === "true" ? null : row));
+        rack.append(row, price);
+      });
+      return Promise.all([...guy.children].map(i => i.decode().catch(() => {})));
+    }
+
+    function open(row) {
+      rack.querySelectorAll(".d-row").forEach(r => {
+        r.setAttribute("aria-expanded", String(r === row));
+        r.nextElementSibling.hidden = r !== row;
+      });
+    }
+
+    function pose(name) {
+      for (const i of guy.children) i.classList.toggle("on", i.dataset.pose === name);
+      guy.classList.remove("pop"); void guy.offsetWidth; guy.classList.add("pop");
+    }
+
+    /** Size the dealer to the stage and draw the alley behind him. */
+    function layout() {
+      const W = stage.clientWidth, H = stage.clientHeight;
+      if (!W || !H) return;
+      const s = Math.min(W * .96 / ART.w, H * .86 / ART.h), w = ART.w * s, h = ART.h * s;
+      const x = (W - w) / 2, y = H * .94 - h, [a, b, c, d] = ART.flap;
+      Object.assign(guy.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" });
+      view = { W, H, cx: x + (a + c) / 2 * s, cy: y + (b + d) / 2 * s,
+               k: 1.08 * Math.max(W / ((c - a) * s), H / ((d - b) * s)) };
+      const g = H * .87, bw = 74, bh = 30;
+      let bricks = "";
+      for (let j = 0; j * bh < g - 40; j++) for (let i = 0; i * bw < W + bw; i++) {
+        const n = Math.abs(Math.sin(i * 12.9 + j * 78.2) * 43758) % 1;
+        if (n < .2) bricks += `<path d="M${i * bw - (j % 2) * 37} ${j * bh + 10}q${bw * .4} ${n * 12 - 1} ${bw - 12} 0v${bh - 9}"/>`;
+      }
+      $("dWall").setAttribute("viewBox", `0 0 ${W} ${H}`);
+      $("dWall").innerHTML =
+        `<ellipse cx="${W / 2}" cy="${H * .5}" rx="${Math.max(w * .72, 260)}" ry="${H * .56}" fill="#f3bd98"/>` +
+        `<g fill="none" stroke="#a65a3a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${bricks}</g>` +
+        `<rect y="${g}" width="${W}" height="${H - g}" fill="#a89c92"/>` +
+        `<path d="M0 ${g}q${W * .25} 6 ${W * .5} 0t${W * .5} 1" fill="none" stroke="#000" stroke-width="7"/>` +
+        `<ellipse cx="${x + w * .3}" cy="${H * .935}" rx="${w * .22}" ry="${H * .016}" fill="#6f655d"/>`;
+    }
+    addEventListener("resize", layout);
+
+    const still = () => [cam, green].forEach(e => e.getAnimations().forEach(a => a.cancel()));
+
+    function zoom(back) {
+      const { W, H, cx, cy, k } = view;
+      cam.style.transformOrigin = "0 0";
+      const far = { transform: "translate(0px,0px) scale(1)" };
+      const near = { transform: `translate(${W / 2 - cx * k}px,${H / 2 - cy * k}px) scale(${k})` };
+      const o = { duration: back ? 380 : 520, easing: back ? "ease-out" : "cubic-bezier(.7,0,.9,.5)", fill: "forwards" };
+      green.animate(back ? [{ opacity: 1 }, { opacity: 0, offset: .25 }, { opacity: 0 }]
+                         : [{ opacity: 0 }, { opacity: 0, offset: .85 }, { opacity: 1 }], o);
+      return cam.animate(back ? [near, far] : [far, near], o).finished.catch(() => {});
+    }
+
+    function cover() { box.classList.add("show"); stage.hidden = false; menu.inert = true; layout(); still(); }
+    function reveal(focus) {
+      run++; still();
+      stage.hidden = true; menu.inert = false; box.classList.remove("show");
+      const first = rack.querySelector("button");
+      if (focus && first) first.focus({ preventScroll: true });
+    }
+
+    async function play() {
+      const me = ++run;
+      $("dPlay").hidden = true;
+      for (const [name, ms] of SHOW) { pose(name); await wait(ms); if (me !== run) return; }
+      await zoom(false);
+      if (me === run) reveal(false);
+    }
+    /** With "reduce motion" on, nothing moves until the viewer presses Play. */
+    function start() {
+      if (calm) { run++; pose("look_left"); $("dPlay").hidden = false; } else play();
+    }
+
+    $("dPlay").addEventListener("click", play);
+    $("dSkip").addEventListener("click", () => reveal(true));
+    $("dClose").addEventListener("click", async () => {
+      open(null); cover(); box.scrollIntoView({ block: "nearest" });
+      if (calm) { start(); return; }
+      pose("open");
+      const me = ++run;
+      await zoom(true); if (me !== run) return;
+      still(); pose("grab"); await wait(400); if (me !== run) return;
+      play();
+    });
+
+    return {
+      async enter() {
+        if (stage.hidden) return;         // the coat stays open until it's closed
+        const me = ++run;
+        cover();
+        await (loaded = loaded || load());
+        if (me === run) start();
+      },
+      leave() { run++; still(); }
+    };
+  })();
+
+  /* ---------- boot ---------- */
+  // Earlier versions kept the passwords for the session. Nothing does now.
+  try { ["llf_pw", "llf_commish"].forEach(k => sessionStorage.removeItem(k)); } catch (e) { /* private window */ }
+  redraw();
+  showTab(tabFromHash());
+  if (ENDPOINT) {
+    loadLedger();
+  } else {
+    useTrades([]);
     showNotice("The ledger isn't wired up yet, so “File this trade” won't save. " +
                "Fill it in and hit Copy record, then send it to Jack.");
-  } else {
-    $("gate").hidden = false;
-    const saved = sessionStorage.getItem("llf_pw");
-    const tryPassword = async pw => {
-      password = pw;
-      $("gateStatus").textContent = "Checking…";
-      $("gateStatus").className = "status";
-      try {
-        const data = await api(TRADES_PATH, { method: "GET" });
-        try { sessionStorage.setItem("llf_pw", pw); } catch (e) { /* private window */ }
-        start(data.trades);
-      } catch (e) {
-        password = "";
-        try { sessionStorage.removeItem("llf_pw"); } catch (err) {}
-        $("gateStatus").textContent = e.status === 401 ? "That's not the league password." : e.message;
-        $("gateStatus").className = "status err";
-        $("gatePw").focus();
-      }
-    };
-    $("gateBtn").addEventListener("click", () => tryPassword($("gatePw").value));
-    $("gatePw").addEventListener("keydown", e => { if (e.key === "Enter") tryPassword($("gatePw").value); });
-    if (saved) tryPassword(saved); else $("gatePw").focus();
   }
 })();
 </script>
