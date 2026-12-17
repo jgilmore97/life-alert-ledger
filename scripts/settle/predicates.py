@@ -80,7 +80,7 @@ class Term(BaseModel):
     position: str | None = Field(
         description=(
             "The pool to rank within, for position_rank only. Either one position — "
-            "QB, RB, WR, TE, K, D/ST — or a combined pool: FLEX (RB/WR/TE), "
+            "QB, RB, WR, TE, K, P, D/ST — or a combined pool: FLEX (RB/WR/TE), "
             "SUPERFLEX (QB/RB/WR/TE), REC_FLEX (WR/TE)."
         )
     )

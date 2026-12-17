@@ -30,7 +30,7 @@ LEAGUE_ID = int(os.getenv("COMMISH_LEAGUE_ID", "1988439171"))
 SEASON = int(os.getenv("COMMISH_SEASON", "2026"))
 
 # Positions that can plausibly appear in a trade.
-TRADEABLE_POSITIONS = {"QB", "RB", "WR", "TE", "K", "D/ST"}
+TRADEABLE_POSITIONS = {"QB", "RB", "WR", "TE", "K", "P", "D/ST"}
 
 
 def _league() -> League:
