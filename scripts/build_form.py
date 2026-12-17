@@ -39,7 +39,7 @@ HEADSHOT = "https://a.espncdn.com/combiner/i?img=/i/headshots/nfl/players/full/{
 
 def for_sale(players: list[dict]) -> dict:
     """config/forsale.json, with team and position filled in from players.json. An entry can
-    give its own pos and team instead, which a punter has to: players.json has none."""
+    give its own pos and team instead, for someone who isn't in there."""
     by_id = {str(p["id"]): p for p in players}
 
     def item(o: dict) -> dict:
