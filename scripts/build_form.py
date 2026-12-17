@@ -4,8 +4,8 @@ Inject live league data into the trade form and write docs/index.html.
 Usage:  python scripts/build_form.py
         python scripts/build_form.py --photos    also download any missing trade block headshots
 
-The Jack's trade block tab reads config/forsale.json: an ESPN player id and an asking price. The name
-there is only a label. After adding a player, run once with --photos and commit the new picture.
+The Jack's trade block tab reads config/forsale.json: ESPN player ids and asking prices, in the order
+shown. "lint" is the player behind the Pocket Lint button; his rank is typed in by hand. After adding a player, run once with --photos and commit the new picture.
 """
 from __future__ import annotations
 
@@ -37,21 +37,25 @@ FOOT = "\n</body>\n</html>\n"
 HEADSHOT = "https://a.espncdn.com/combiner/i?img=/i/headshots/nfl/players/full/{}.png&w=350&h=254"
 
 
-def for_sale(players: list[dict]) -> list[dict]:
-    """Players in config/forsale.json, with team and position from players.json."""
+def for_sale(players: list[dict]) -> dict:
+    """config/forsale.json, with team and position filled in from players.json. An entry can
+    give its own pos and team instead, which a punter has to: players.json has none."""
     by_id = {str(p["id"]): p for p in players}
-    out = []
-    for o in json.loads((ROOT / "config" / "forsale.json").read_text()):
-        p = by_id.get(str(o["id"]))
-        if p is None:
-            raise SystemExit(f"config/forsale.json: {o['id']} isn't in config/players.json")
+
+    def item(o: dict) -> dict:
+        known = by_id.get(str(o["id"]), {})
+        out = {**{k: known[k] for k in ("name", "pos", "team") if k in known}, **o}
+        if not (out.get("pos") and out.get("team")):
+            raise SystemExit(f"config/forsale.json: {o['id']} isn't in config/players.json; give it a pos and team")
         photo = ROOT / "docs" / "forsale" / f"{o['id']}.png"
         if not photo.exists():
             if "--photos" not in sys.argv:
-                raise SystemExit(f"No photo for {p['name']}. Run: python3 scripts/build_form.py --photos")
+                raise SystemExit(f"No photo for {out['name']}. Run: python3 scripts/build_form.py --photos")
             photo.write_bytes(urllib.request.urlopen(HEADSHOT.format(o["id"]), timeout=20).read())
-        out.append({"id": p["id"], "name": p["name"], "pos": p["pos"], "team": p["team"], "price": o["price"]})
-    return out
+        return out
+
+    block = json.loads((ROOT / "config" / "forsale.json").read_text())
+    return {"coat": [item(o) for o in block["coat"]], "lint": item(block["lint"])}
 
 
 def main() -> None:

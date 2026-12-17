@@ -631,7 +631,15 @@
   }
   .d-price { padding:2px 0 16px calc(clamp(84px,24vw,120px) + clamp(12px,4vw,24px)); line-height:1.25; }
   .d-price b { display:block; font:900 clamp(23px,5.6vw,30px)/1.1 "Londrina Solid",Impact,sans-serif; }
-  .d-close { position:relative; color:#fff; background:var(--hat); }
+  .d-btns { position:relative; display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+  .d-close { color:#fff; background:var(--hat); }
+  .d-lint { display:flex; flex-direction:column; align-items:center; text-align:center; }
+  .d-lint img { width:min(290px,72%); height:auto; margin-top:12px; }
+  .d-lint .nm { margin:10px 0 0; font:900 clamp(32px,8vw,44px)/1.05 "Londrina Solid",Impact,sans-serif; }
+  .d-lint p { margin:0; }
+  .d-lint .rank { margin:8px 0; color:#ffcf3f; font:900 clamp(28px,7vw,38px)/1.1 "Londrina Solid",Impact,sans-serif; }
+  .d-lint .tag { font-size:22px; line-height:1.25; text-wrap:balance; }
+  .d-lint .d-price { padding:16px 0 0; }
 
   @media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } }
 </style>
@@ -959,12 +967,16 @@
         </div>
       </div>
       <div class="d-menu" id="dMenu" inert>
-        <div>
+        <div id="dHead">
           <h2 class="d-title">See anything you like?</h2>
           <p class="d-hint">Tap a name for the price.</p>
         </div>
         <div class="d-rack" id="dRack"></div>
-        <button type="button" class="d-btn d-close" id="dClose">Close the coat</button>
+        <div class="d-lint" id="dLint" aria-live="polite" hidden></div>
+        <div class="d-btns">
+          <button type="button" class="d-btn" id="dLintBtn">Pocket Lint?</button>
+          <button type="button" class="d-btn d-close" id="dClose">Close the coat</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1008,7 +1020,7 @@
   const PICK_YEARS = [2027, 2028, 2029];
   const ENDPOINT   = "https://life-alert-ledger.laf-conditional.workers.dev";      // null until the worker is deployed
   const REG_WEEKS  = 15;     // last week of the regular season
-  const FOR_SALE   = [{"id":4361370,"name":"Chris Olave","pos":"WR","team":"NO","price":"Please contact the sales team"},{"id":4432620,"name":"Parker Washington","pos":"WR","team":"JAX","price":"Please contact the sales team"},{"id":4248528,"name":"Christian Watson","pos":"WR","team":"GB","price":"Please contact the sales team"},{"id":4431459,"name":"Tyler Warren","pos":"TE","team":"IND","price":"A first"}];
+  const FOR_SALE   = {"coat":[{"name":"Tyler Warren","pos":"TE","team":"IND","id":4431459,"price":"A first"},{"name":"Chris Olave","pos":"WR","team":"NO","id":4361370,"price":"Please contact the sales team"},{"name":"Parker Washington","pos":"WR","team":"JAX","id":4432620,"price":"Please contact the sales team"},{"name":"Christian Watson","pos":"WR","team":"GB","id":4248528,"price":"Please contact the sales team"}],"lint":{"id":4260224,"name":"Jordan Stout","pos":"P","team":"NYG","price":"A 4th","rank":"Punter rank: 3","tagline":"Don't lose on punter points in the playoffs"}};
   const MAX_WEEK   = 17;      // last week of the playoffs
   const ROUNDS = [1, 2, 3, 4];
 
@@ -2233,7 +2245,7 @@
       ["look_left", "look_right", "arm_out", "grab", "open"].forEach(p => {
         const i = node("img"); i.alt = ""; i.dataset.pose = p; i.src = `forsale/${p}.webp`; guy.appendChild(i);
       });
-      FOR_SALE.forEach(p => {
+      FOR_SALE.coat.forEach(p => {
         const row = node("button", "d-row"); row.type = "button";
         row.setAttribute("aria-expanded", "false"); row.setAttribute("aria-controls", "dPrice" + p.id);
         const face = node("img"); face.alt = ""; face.src = `forsale/${p.id}.png`;
@@ -2246,6 +2258,24 @@
       });
       return Promise.all([...guy.children].map(i => i.decode().catch(() => {})));
     }
+
+    /** The other pocket: one punter, in place of the list. */
+    function lint(on) {
+      const el = $("dLint"), p = FOR_SALE.lint;
+      $("dHead").hidden = rack.hidden = on;
+      el.hidden = !on;
+      $("dLintBtn").textContent = on ? "Back to the good stuff" : "Pocket Lint?";
+      el.textContent = "";
+      if (!on) return;
+      const face = node("img"); face.alt = ""; face.width = 350; face.height = 254; face.src = `forsale/${p.id}.png`;
+      const price = node("div", "d-price", "Asking price"); price.appendChild(node("b", "", p.price));
+      el.append(node("h2", "d-title", "Pocket lint"), face, node("h3", "nm", p.name), node("p", "", `${p.pos}, ${p.team}`),
+                node("p", "rank", p.rank), node("p", "tag", p.tagline), price);
+    }
+    $("dLintBtn").addEventListener("click", () => {
+      lint($("dLint").hidden);
+      if (box.getBoundingClientRect().top < 0) box.scrollIntoView({ block: "start" });
+    });
 
     function open(row) {
       rack.querySelectorAll(".d-row").forEach(r => {
@@ -2320,7 +2350,7 @@
     $("dPlay").addEventListener("click", play);
     $("dSkip").addEventListener("click", () => reveal(true));
     $("dClose").addEventListener("click", async () => {
-      open(null); cover(); box.scrollIntoView({ block: "nearest" });
+      open(null); lint(false); cover(); box.scrollIntoView({ block: "nearest" });
       if (calm) { start(); return; }
       pose("open");
       const me = ++run;

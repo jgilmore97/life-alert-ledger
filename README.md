@@ -11,7 +11,7 @@ The form's second tab, the **pick board**, shows who holds every rookie pick for
 replayed from the filed trades: where each acquired pick came from, and which ones ride on a pending condition.
 
 The third tab, **Jack's trade block**, is a guy in a trench coat. What's in the coat comes from `config/forsale.json`
-(ESPN player id and asking price); rebuild with `python3 scripts/build_form.py --photos` after changing it.
+(ESPN player ids and asking prices, plus the punter in the pocket lint); rebuild with `python3 scripts/build_form.py --photos` after changing it.
 
 The fourth tab, **Commish**, lists every filed trade with **Edit**, which loads the trade back into
 the form to correct, and **Delete**. Every correction is logged with the version it replaced, and
