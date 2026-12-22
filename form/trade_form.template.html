@@ -562,6 +562,41 @@
   }
   .cb-m { font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:8px; }
 
+  /* ---------- draft order, above the board ---------- */
+  .dorder { margin-bottom:30px; }
+  .dorder .sec-head h2::before { content:attr(data-yr); }
+  .do-grid {
+    list-style:none; margin:0; padding:0;
+    display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:12px;
+  }
+  .do-slot {
+    position:relative; display:flex; flex-direction:column; gap:3px; min-width:0;
+    padding:8px 11px 10px; background:var(--surface); border:3px solid var(--edge); box-shadow:var(--hard-sm);
+  }
+  .do-slot.open { background:repeating-linear-gradient(135deg, var(--cond-soft) 0 6px, var(--surface) 6px 12px); }
+  .do-slot.po { background:var(--surface-2); border-style:dashed; box-shadow:none; }
+  .do-top { display:flex; align-items:baseline; gap:9px; min-width:0; }
+  .do-n { font-family:var(--display); font-size:28px; line-height:1; flex:none; }
+  .do-who {
+    font-family:var(--block); font-size:19px; letter-spacing:.04em; text-transform:uppercase; line-height:1.15;
+    min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .do-slot.po .do-who { font-size:15px; letter-spacing:.07em; }
+  .do-p {
+    margin-left:auto; flex:none; font-family:var(--mono); font-size:13px; font-weight:700;
+    background:var(--hot); color:var(--on-hot); border:2px solid var(--edge); padding:0 5px;
+  }
+  .do-sub { font-size:13px; font-weight:600; color:var(--muted); line-height:1.3; }
+  .do-chips { display:flex; flex-wrap:wrap; gap:4px; margin-top:3px; }
+  .do-chip {
+    font-family:var(--mono); font-size:11.5px; font-weight:700; line-height:1.25; padding:1px 5px;
+    border:2px solid var(--edge); background:var(--good); color:var(--paper);
+  }
+  .do-chip.cond { border-style:dashed; background:var(--cond-soft); color:var(--ink); }
+  .do-note { font-size:14px; color:var(--muted); margin:12px 0 0; line-height:1.45; }
+  .do-note b { color:var(--ink); }
+  @media (max-width:1000px) { .do-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+
   @media (max-width:760px) {
     .brow { grid-template-columns:1fr; }
     .brow.head { display:none; }
@@ -926,6 +961,14 @@
 
   <!-- ============ pick board ============ -->
   <div id="paneBoard" role="tabpanel" aria-labelledby="tabBoard" hidden>
+    <div class="dorder" id="draftOrder" hidden>
+      <div class="sec-head">
+        <h2 id="doTitle">Draft order</h2><div class="rule"></div>
+        <span class="hint" id="doAsOf"></span>
+      </div>
+      <ol class="do-grid" id="doGrid"></ol>
+      <p class="do-note" id="doNote"></p>
+    </div>
     <div class="board-tools">
       <div class="legend">
         <span><span class="tile"><span class="rd">1st</span></span> their own</span>
@@ -1026,6 +1069,7 @@
   const REG_WEEKS  = __REG_WEEKS__;     // last week of the regular season
   const FOR_SALE   = __FORSALE_JSON__;
   const MAX_WEEK   = __MAX_WEEK__;      // last week of the playoffs
+  const DRAFT      = __DRAFT_ORDER_JSON__; // scripts/draft_order.py: next draft's order and odds, or null
   const ROUNDS = [1, 2, 3, 4];
 
   const ACTIVE = MANAGERS.filter(m => m.claimed);
@@ -1758,6 +1802,7 @@
   function renderBoard() {
     hideTip();
     const { picks } = replay(allTrades);
+    renderDraftOrder(picks);
     const shown = picks.filter(p => PICK_YEARS.includes(p.year));
     const el = $("board");
     el.innerHTML = "";
@@ -1813,6 +1858,98 @@
       if (selectedPick && board.selectedRow === m.id) row.appendChild(detailNode(selectedPick));
       el.appendChild(row);
     });
+  }
+
+  /* ---------- draft order ----------
+     The slots come from scripts/draft_order.py (the roster value lab's season forecast, played out).
+     Who holds each team's picks comes from the same ledger replay as the board, so the two agree. */
+
+  const pct = p => p >= 0.995 ? ">99%" : p < 0.005 ? "<1%" : Math.round(p * 100) + "%";
+  const PO_SLOTS = [
+    ["Semifinal loser", "the one with fewer regular-season points"],
+    ["Semifinal loser", "the one with more regular-season points"],
+    ["Runner-up", "loses the final"],
+    ["Champion", "wins the final"],
+  ];
+  const listNames = ids => ids.length < 2 ? ids.map(who).join("")
+    : ids.slice(0, -1).map(who).join(", ") + " or " + who(ids[ids.length - 1]);
+
+  /** Chips for a team's picks in the draft that someone else holds now, or that a pending condition could move. */
+  function heldChips(team, picks) {
+    const wrap = document.createElement("div"); wrap.className = "do-chips";
+    picks.filter(p => p.year === DRAFT.draft_year && p.orig === team)
+      .sort((a, b) => a.round - b.round)
+      .forEach(p => {
+        const add = (text, cls, title) => {
+          const c = document.createElement("span"); c.className = "do-chip" + (cls ? " " + cls : "");
+          c.textContent = text; c.title = title; wrap.appendChild(c);
+        };
+        if (p.holder !== team) add(`${ord(p.round)} → ${who(p.holder)}`, "", `${pickName(p)} is held by ${who(p.holder)}`);
+        p.pending.filter(e => e.to !== p.holder).forEach(e =>
+          add(`${ord(p.round)} → ${who(e.to)} ${BRANCH[e.branch]}`, "cond",
+              `${pickName(p)} goes to ${who(e.to)} ${BRANCH[e.branch]}: ${(e.cond.trade.condition || {}).text || "condition not written out"}`));
+      });
+    return wrap.childElementCount ? wrap : null;
+  }
+
+  function renderDraftOrder(picks) {
+    const box = $("draftOrder");
+    if (!DRAFT) { box.hidden = true; return; }
+    box.hidden = false;
+    $("doTitle").dataset.yr = DRAFT.draft_year;
+    const asOf = new Date(DRAFT.as_of);
+    $("doAsOf").textContent = DRAFT.games_left
+      ? "as of " + asOf.toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })
+      : "regular season final";
+
+    const grid = $("doGrid");
+    grid.innerHTML = "";
+    const slot = (n, cls) => {
+      const li = document.createElement("li"); li.className = "do-slot" + (cls ? " " + cls : "");
+      const top = document.createElement("div"); top.className = "do-top";
+      const num = document.createElement("span"); num.className = "do-n"; num.textContent = n;
+      top.appendChild(num); li.appendChild(top);
+      grid.appendChild(li);
+      return { li, top };
+    };
+    const span = (cls, text) => { const e = document.createElement("span"); e.className = cls; e.textContent = text; return e; };
+
+    DRAFT.record_slots.forEach(s => {
+      const [lead, ...rest] = s.odds;
+      const open = lead.p < 1;
+      const { li, top } = slot(s.slot, open ? "open" : "");
+      top.appendChild(span("do-who", who(lead.id)));
+      if (open) top.appendChild(span("do-p", pct(lead.p)));
+      if (rest.length) li.appendChild(span("do-sub", "or " + rest.map(o => `${who(o.id)} ${pct(o.p)}`).join(", ")));
+      const chips = heldChips(lead.id, picks);
+      if (chips) li.appendChild(chips);
+      li.setAttribute("aria-label", `Pick ${s.slot}: ` + s.odds.map(o => `${who(o.id)}${open ? " " + pct(o.p) : ""}`).join(", or "));
+    });
+
+    const first = DRAFT.record_slots.length + 1;
+    PO_SLOTS.forEach(([role, how], i) => {
+      const { li, top } = slot(first + i, "po");
+      top.appendChild(span("do-who", role));
+      li.appendChild(span("do-sub", how));
+    });
+
+    const f = DRAFT.field, note = $("doNote");
+    note.innerHTML = "";
+    const b = t => { const e = document.createElement("b"); e.textContent = t; return e; };
+    note.append(`Same order every round. Picks ${first}–${DRAFT.teams} are decided in the playoffs, so they get no odds. `);
+    if (DRAFT.seeds) {
+      const s = DRAFT.seeds;
+      note.append("Semifinals: ", b(`${who(s[0])} v ${who(s[3])}`), " and ", b(`${who(s[1])} v ${who(s[2])}`), ". ");
+    } else {
+      note.append("Playoff field: ", b(f.in.map(who).join(", ")));
+      if (f.maybe.length) note.append(", and ", b(listNames(f.maybe)));
+      note.append(". ");
+    }
+    if (DRAFT.games_left) {
+      note.append(`A percentage is the chance of that slot, from ${DRAFT.sims.toLocaleString()} playthroughs of the ` +
+        `${DRAFT.games_left} regular-season games left (the roster value lab's forecast, with points already scored locked in). ` +
+        "No percentage: the slot is the same in every one.");
+    }
   }
 
   $("showOut").addEventListener("change", e => { board.showOut = e.target.checked; renderBoard(); });

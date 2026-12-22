@@ -9,6 +9,11 @@ Designed to spare me tracking this manually and condition checking at the end of
 
 The form's second tab, the **pick board**, shows who holds every rookie pick for the next three drafts,
 replayed from the filed trades: where each acquired pick came from, and which ones ride on a pending condition.
+At the top is next year's **draft order**. Picks 1–6 (the teams that miss the playoffs) carry a percentage while the
+regular season can still move them; picks 7–10 are decided in the playoffs and get no odds, just the field or the semifinal pairings.
+The odds come from the roster value lab's season forecast (`FantasyWork/roster-value-lab/pick_odds.json`). To update them, refresh the lab
+(its `fetch_live.py` then `pick_odds.py`), then run `python3 scripts/draft_order.py` and `python3 scripts/build_form.py`, and commit
+`config/draft_order.json` with `docs/index.html`. The page shows when the odds were taken.
 
 The third tab, **Jack's trade block**, is a guy in a trench coat. What's in the coat comes from `config/forsale.json`
 (ESPN player ids and asking prices, plus the punter in the pocket lint); rebuild with `python3 scripts/build_form.py --photos` after changing it.
