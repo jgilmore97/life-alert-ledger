@@ -4,118 +4,111 @@
     "name": "Jahmyr Gibbs",
     "pos": "RB",
     "team": "DET",
-    "owned": 99.9
-  },
-  {
-    "id": 4430878,
-    "name": "Jaxon Smith-Njigba",
-    "pos": "WR",
-    "team": "SEA",
-    "owned": 99.9
-  },
-  {
-    "id": 4374302,
-    "name": "Amon-Ra St. Brown",
-    "pos": "WR",
-    "team": "DET",
-    "owned": 99.9
-  },
-  {
-    "id": 3117251,
-    "name": "Christian McCaffrey",
-    "pos": "RB",
-    "team": "SF",
-    "owned": 99.9
+    "owned": 99.8
   },
   {
     "id": 4362628,
     "name": "Ja'Marr Chase",
     "pos": "WR",
     "team": "CIN",
-    "owned": 99.9
+    "owned": 99.8
+  },
+  {
+    "id": 3117251,
+    "name": "Christian McCaffrey",
+    "pos": "RB",
+    "team": "SF",
+    "owned": 99.8
   },
   {
     "id": 3918298,
     "name": "Josh Allen",
     "pos": "QB",
     "team": "BUF",
-    "owned": 99.9
-  },
-  {
-    "id": 4241389,
-    "name": "CeeDee Lamb",
-    "pos": "WR",
-    "team": "DAL",
-    "owned": 99.9
-  },
-  {
-    "id": 4379399,
-    "name": "James Cook III",
-    "pos": "RB",
-    "team": "BUF",
-    "owned": 99.9
-  },
-  {
-    "id": 4430807,
-    "name": "Bijan Robinson",
-    "pos": "RB",
-    "team": "ATL",
-    "owned": 99.9
+    "owned": 99.8
   },
   {
     "id": 4567048,
     "name": "Kenneth Walker III",
     "pos": "RB",
     "team": "KC",
-    "owned": 99.9
+    "owned": 99.7
+  },
+  {
+    "id": 4430878,
+    "name": "Jaxon Smith-Njigba",
+    "pos": "WR",
+    "team": "SEA",
+    "owned": 99.7
   },
   {
     "id": 4262921,
     "name": "Justin Jefferson",
     "pos": "WR",
     "team": "MIN",
-    "owned": 99.8
+    "owned": 99.7
   },
   {
     "id": 4361307,
     "name": "Trey McBride",
     "pos": "TE",
     "team": "ARI",
-    "owned": 99.8
+    "owned": 99.6
   },
   {
     "id": 4432665,
     "name": "Brock Bowers",
     "pos": "TE",
     "team": "LV",
-    "owned": 99.8
+    "owned": 99.6
+  },
+  {
+    "id": 4430807,
+    "name": "Bijan Robinson",
+    "pos": "RB",
+    "team": "ATL",
+    "owned": 99.6
+  },
+  {
+    "id": 4379399,
+    "name": "James Cook III",
+    "pos": "RB",
+    "team": "BUF",
+    "owned": 99.6
+  },
+  {
+    "id": 4374302,
+    "name": "Amon-Ra St. Brown",
+    "pos": "WR",
+    "team": "DET",
+    "owned": 99.6
+  },
+  {
+    "id": 4241389,
+    "name": "CeeDee Lamb",
+    "pos": "WR",
+    "team": "DAL",
+    "owned": 99.5
   },
   {
     "id": 4242335,
     "name": "Jonathan Taylor",
     "pos": "RB",
     "team": "IND",
-    "owned": 99.6
+    "owned": 99.3
   },
   {
     "id": 3915511,
     "name": "Joe Burrow",
     "pos": "QB",
     "team": "CIN",
-    "owned": 99.5
+    "owned": 99.3
   },
   {
     "id": 3040151,
     "name": "George Kittle",
     "pos": "TE",
     "team": "SF",
-    "owned": 99.3
-  },
-  {
-    "id": 4426502,
-    "name": "Drake London",
-    "pos": "WR",
-    "team": "ATL",
     "owned": 99.1
   },
   {
@@ -123,84 +116,91 @@
     "name": "Chuba Hubbard",
     "pos": "RB",
     "team": "CAR",
-    "owned": 99.1
+    "owned": 99.0
   },
   {
     "id": 4361741,
     "name": "Brock Purdy",
     "pos": "QB",
     "team": "SF",
-    "owned": 99.0
+    "owned": 98.8
+  },
+  {
+    "id": 4426502,
+    "name": "Drake London",
+    "pos": "WR",
+    "team": "ATL",
+    "owned": 98.8
   },
   {
     "id": 4361370,
     "name": "Chris Olave",
     "pos": "WR",
     "team": "NO",
-    "owned": 98.9
+    "owned": 98.7
   },
   {
     "id": 4361579,
     "name": "Javonte Williams",
     "pos": "RB",
     "team": "DAL",
-    "owned": 98.7
-  },
-  {
-    "id": 4258173,
-    "name": "Nico Collins",
-    "pos": "WR",
-    "team": "HOU",
-    "owned": 98.5
-  },
-  {
-    "id": 4595348,
-    "name": "Malik Nabers",
-    "pos": "WR",
-    "team": "NYG",
-    "owned": 98.5
+    "owned": 98.6
   },
   {
     "id": 4239993,
     "name": "Tee Higgins",
     "pos": "WR",
     "team": "CIN",
-    "owned": 98.5
+    "owned": 98.4
   },
   {
-    "id": 3043078,
-    "name": "Derrick Henry",
-    "pos": "RB",
-    "team": "BAL",
+    "id": 4595348,
+    "name": "Malik Nabers",
+    "pos": "WR",
+    "team": "NYG",
     "owned": 98.4
+  },
+  {
+    "id": 4258173,
+    "name": "Nico Collins",
+    "pos": "WR",
+    "team": "HOU",
+    "owned": 98.3
   },
   {
     "id": 4890973,
     "name": "Ashton Jeanty",
     "pos": "RB",
     "team": "LV",
-    "owned": 98.3
+    "owned": 98.1
+  },
+  {
+    "id": 3043078,
+    "name": "Derrick Henry",
+    "pos": "RB",
+    "team": "BAL",
+    "owned": 98.1
   },
   {
     "id": 4426354,
     "name": "George Pickens",
     "pos": "WR",
     "team": "DAL",
-    "owned": 98.2
+    "owned": 98.1
   },
   {
     "id": 4429615,
     "name": "Zay Flowers",
     "pos": "WR",
     "team": "BAL",
-    "owned": 98.1
+    "owned": 97.9
   },
   {
     "id": 4685472,
     "name": "Tetairoa McMillan",
     "pos": "WR",
     "team": "CAR",
-    "owned": 97.9
+    "owned": 97.8
   },
   {
     "id": 4701936,
@@ -214,21 +214,14 @@
     "name": "Christian Watson",
     "pos": "WR",
     "team": "GB",
-    "owned": 97.7
+    "owned": 97.6
   },
   {
     "id": 4361050,
     "name": "Isaiah Likely",
     "pos": "TE",
     "team": "NYG",
-    "owned": 97.6
-  },
-  {
-    "id": 4596448,
-    "name": "Bucky Irving",
-    "pos": "RB",
-    "team": "TB",
-    "owned": 97.4
+    "owned": 97.5
   },
   {
     "id": 4362238,
@@ -242,41 +235,41 @@
     "name": "DeVonta Smith",
     "pos": "WR",
     "team": "PHI",
-    "owned": 97.0
+    "owned": 96.8
   },
   {
     "id": 4259545,
     "name": "D'Andre Swift",
     "pos": "RB",
     "team": "CHI",
-    "owned": 96.8
-  },
-  {
-    "id": 4569618,
-    "name": "Garrett Wilson",
-    "pos": "WR",
-    "team": "NYJ",
-    "owned": 95.9
-  },
-  {
-    "id": 4430737,
-    "name": "Kyren Williams",
-    "pos": "RB",
-    "team": "LAR",
-    "owned": 95.9
+    "owned": 96.7
   },
   {
     "id": -16026,
     "name": "Seahawks D/ST",
     "pos": "D/ST",
     "team": "SEA",
+    "owned": 96.4
+  },
+  {
+    "id": 4569618,
+    "name": "Garrett Wilson",
+    "pos": "WR",
+    "team": "NYJ",
     "owned": 95.8
   },
   {
-    "id": 4430027,
-    "name": "Sam LaPorta",
-    "pos": "TE",
-    "team": "DET",
+    "id": 4430737,
+    "name": "Kyren Williams",
+    "pos": "RB",
+    "team": "LAR",
+    "owned": 95.8
+  },
+  {
+    "id": 3916148,
+    "name": "Tony Pollard",
+    "pos": "RB",
+    "team": "TEN",
     "owned": 95.6
   },
   {
@@ -291,13 +284,20 @@
     "name": "Travis Kelce",
     "pos": "TE",
     "team": "KC",
-    "owned": 95.6
+    "owned": 95.5
   },
   {
-    "id": 3916148,
-    "name": "Tony Pollard",
+    "id": 4596448,
+    "name": "Bucky Irving",
     "pos": "RB",
-    "team": "TEN",
+    "team": "TB",
+    "owned": 95.5
+  },
+  {
+    "id": 4430027,
+    "name": "Sam LaPorta",
+    "pos": "TE",
+    "team": "DET",
     "owned": 95.3
   },
   {
@@ -305,27 +305,20 @@
     "name": "Saquon Barkley",
     "pos": "RB",
     "team": "PHI",
-    "owned": 94.9
+    "owned": 94.4
   },
   {
     "id": 4702555,
     "name": "Jonah Coleman",
     "pos": "RB",
     "team": "DEN",
-    "owned": 94.2
+    "owned": 94.3
   },
   {
     "id": 4569987,
     "name": "Jaylen Warren",
     "pos": "RB",
     "team": "PIT",
-    "owned": 94.0
-  },
-  {
-    "id": 2577417,
-    "name": "Dak Prescott",
-    "pos": "QB",
-    "team": "DAL",
     "owned": 94.0
   },
   {
@@ -336,11 +329,18 @@
     "owned": 93.9
   },
   {
-    "id": 4686361,
-    "name": "Cam Little",
-    "pos": "K",
-    "team": "JAX",
-    "owned": 93.8
+    "id": 2577417,
+    "name": "Dak Prescott",
+    "pos": "QB",
+    "team": "DAL",
+    "owned": 93.9
+  },
+  {
+    "id": 4871023,
+    "name": "Carnell Tate",
+    "pos": "WR",
+    "team": "TEN",
+    "owned": 93.7
   },
   {
     "id": 3139477,
@@ -350,6 +350,20 @@
     "owned": 93.7
   },
   {
+    "id": 5083076,
+    "name": "Harold Fannin Jr.",
+    "pos": "TE",
+    "team": "CLE",
+    "owned": 93.6
+  },
+  {
+    "id": 4429096,
+    "name": "Blake Corum",
+    "pos": "RB",
+    "team": "LAR",
+    "owned": 93.5
+  },
+  {
     "id": 4427366,
     "name": "Breece Hall",
     "pos": "RB",
@@ -357,25 +371,32 @@
     "owned": 93.5
   },
   {
-    "id": 4871023,
-    "name": "Carnell Tate",
-    "pos": "WR",
-    "team": "TEN",
-    "owned": 93.4
+    "id": 4047365,
+    "name": "Josh Jacobs",
+    "pos": "RB",
+    "team": "GB",
+    "owned": 93.3
   },
   {
     "id": 4426388,
     "name": "Jameson Williams",
     "pos": "WR",
     "team": "DET",
-    "owned": 93.4
+    "owned": 93.3
   },
   {
-    "id": 5083076,
-    "name": "Harold Fannin Jr.",
-    "pos": "TE",
-    "team": "CLE",
-    "owned": 93.3
+    "id": 4686361,
+    "name": "Cam Little",
+    "pos": "K",
+    "team": "JAX",
+    "owned": 93.2
+  },
+  {
+    "id": 4036378,
+    "name": "Jordan Love",
+    "pos": "QB",
+    "team": "GB",
+    "owned": 93.1
   },
   {
     "id": 3915416,
@@ -383,13 +404,6 @@
     "pos": "WR",
     "team": "BUF",
     "owned": 93.0
-  },
-  {
-    "id": 4047365,
-    "name": "Josh Jacobs",
-    "pos": "RB",
-    "team": "GB",
-    "owned": 92.9
   },
   {
     "id": 16737,
@@ -403,90 +417,62 @@
     "name": "Luther Burden III",
     "pos": "WR",
     "team": "CHI",
-    "owned": 92.8
-  },
-  {
-    "id": 4429096,
-    "name": "Blake Corum",
-    "pos": "RB",
-    "team": "LAR",
-    "owned": 92.6
+    "owned": 92.7
   },
   {
     "id": 4426385,
     "name": "Zach Charbonnet",
     "pos": "RB",
     "team": "SEA",
-    "owned": 92.6
-  },
-  {
-    "id": 3046779,
-    "name": "Jared Goff",
-    "pos": "QB",
-    "team": "DET",
-    "owned": 92.6
+    "owned": 92.7
   },
   {
     "id": 4685382,
     "name": "Omarion Hampton",
     "pos": "RB",
     "team": "LAC",
-    "owned": 92.5
+    "owned": 92.3
   },
   {
     "id": 4426348,
     "name": "Jayden Daniels",
     "pos": "QB",
     "team": "WSH",
-    "owned": 92.3
+    "owned": 92.2
   },
   {
     "id": 4431611,
     "name": "Caleb Williams",
     "pos": "QB",
     "team": "CHI",
-    "owned": 92.2
-  },
-  {
-    "id": 4036133,
-    "name": "T.J. Hockenson",
-    "pos": "TE",
-    "team": "MIN",
     "owned": 92.1
-  },
-  {
-    "id": 4428331,
-    "name": "Rashee Rice",
-    "pos": "WR",
-    "team": "KC",
-    "owned": 92.1
-  },
-  {
-    "id": 4360310,
-    "name": "Trevor Lawrence",
-    "pos": "QB",
-    "team": "JAX",
-    "owned": 91.8
   },
   {
     "id": 4431459,
     "name": "Tyler Warren",
     "pos": "TE",
     "team": "IND",
-    "owned": 91.6
+    "owned": 92.0
   },
   {
-    "id": 4036378,
-    "name": "Jordan Love",
+    "id": 3046779,
+    "name": "Jared Goff",
     "pos": "QB",
-    "team": "GB",
-    "owned": 91.5
+    "team": "DET",
+    "owned": 91.7
   },
   {
-    "id": 4569173,
-    "name": "Rhamondre Stevenson",
-    "pos": "RB",
-    "team": "NE",
+    "id": 4036133,
+    "name": "T.J. Hockenson",
+    "pos": "TE",
+    "team": "MIN",
+    "owned": 91.7
+  },
+  {
+    "id": 4428331,
+    "name": "Rashee Rice",
+    "pos": "WR",
+    "team": "KC",
     "owned": 91.4
   },
   {
@@ -497,67 +483,74 @@
     "owned": 91.3
   },
   {
-    "id": 4685702,
-    "name": "Quinshon Judkins",
+    "id": 4569173,
+    "name": "Rhamondre Stevenson",
     "pos": "RB",
-    "team": "CLE",
-    "owned": 90.9
+    "team": "NE",
+    "owned": 91.1
   },
   {
     "id": 4567750,
     "name": "Emeka Egbuka",
     "pos": "WR",
     "team": "TB",
-    "owned": 90.7
-  },
-  {
-    "id": 4696981,
-    "name": "Cam Skattebo",
-    "pos": "RB",
-    "team": "NYG",
     "owned": 90.5
-  },
-  {
-    "id": -16016,
-    "name": "Vikings D/ST",
-    "pos": "D/ST",
-    "team": "MIN",
-    "owned": 90.4
   },
   {
     "id": 2971573,
     "name": "Ka'imi Fairbairn",
     "pos": "K",
     "team": "HOU",
+    "owned": 90.3
+  },
+  {
+    "id": 4360310,
+    "name": "Trevor Lawrence",
+    "pos": "QB",
+    "team": "JAX",
+    "owned": 90.3
+  },
+  {
+    "id": 4696981,
+    "name": "Cam Skattebo",
+    "pos": "RB",
+    "team": "NYG",
+    "owned": 90.2
+  },
+  {
+    "id": 4685702,
+    "name": "Quinshon Judkins",
+    "pos": "RB",
+    "team": "CLE",
     "owned": 90.0
+  },
+  {
+    "id": -16016,
+    "name": "Vikings D/ST",
+    "pos": "D/ST",
+    "team": "MIN",
+    "owned": 89.7
   },
   {
     "id": -16007,
     "name": "Broncos D/ST",
     "pos": "D/ST",
     "team": "DEN",
-    "owned": 89.0
+    "owned": 89.4
   },
   {
     "id": 16800,
     "name": "Davante Adams",
     "pos": "WR",
     "team": "LAR",
-    "owned": 88.8
+    "owned": 88.3
   },
   {
     "id": 4612826,
     "name": "Ladd McConkey",
     "pos": "WR",
     "team": "LAC",
-    "owned": 87.8
-  },
-  {
-    "id": 4432577,
-    "name": "C.J. Stroud",
-    "pos": "QB",
-    "team": "HOU",
-    "owned": 87.8
+    "owned": 87.9
   },
   {
     "id": 4239996,
@@ -571,419 +564,412 @@
     "name": "Stefon Diggs",
     "pos": "WR",
     "team": "WSH",
-    "owned": 87.6
+    "owned": 87.3
   },
   {
     "id": -16023,
     "name": "Steelers D/ST",
     "pos": "D/ST",
     "team": "PIT",
-    "owned": 86.3
+    "owned": 87.0
   },
   {
-    "id": 3917232,
-    "name": "Tyler Bass",
-    "pos": "K",
-    "team": "BUF",
-    "owned": 86.1
+    "id": 4432577,
+    "name": "C.J. Stroud",
+    "pos": "QB",
+    "team": "HOU",
+    "owned": 86.7
   },
   {
     "id": 4567104,
     "name": "Will Reichard",
     "pos": "K",
     "team": "MIN",
-    "owned": 86.0
+    "owned": 85.8
   },
   {
-    "id": 4047650,
-    "name": "DK Metcalf",
-    "pos": "WR",
-    "team": "PIT",
-    "owned": 84.0
-  },
-  {
-    "id": 3042519,
-    "name": "Aaron Jones Sr.",
-    "pos": "RB",
-    "team": "MIN",
-    "owned": 84.0
+    "id": 3917232,
+    "name": "Tyler Bass",
+    "pos": "K",
+    "team": "BUF",
+    "owned": 84.7
   },
   {
     "id": 3126486,
     "name": "Deebo Samuel Sr.",
     "pos": "WR",
     "team": "SF",
-    "owned": 84.0
-  },
-  {
-    "id": 4723086,
-    "name": "Colston Loveland",
-    "pos": "TE",
-    "team": "CHI",
-    "owned": 83.6
-  },
-  {
-    "id": 4711533,
-    "name": "Ollie Gordon II",
-    "pos": "RB",
-    "team": "MIA",
-    "owned": 83.6
-  },
-  {
-    "id": 3953687,
-    "name": "Brandon Aubrey",
-    "pos": "K",
-    "team": "DAL",
-    "owned": 83.5
+    "owned": 84.3
   },
   {
     "id": -16025,
     "name": "49ers D/ST",
     "pos": "D/ST",
     "team": "SF",
-    "owned": 82.6
+    "owned": 84.2
+  },
+  {
+    "id": 4047650,
+    "name": "DK Metcalf",
+    "pos": "WR",
+    "team": "PIT",
+    "owned": 84.1
+  },
+  {
+    "id": 3042519,
+    "name": "Aaron Jones Sr.",
+    "pos": "RB",
+    "team": "MIN",
+    "owned": 83.8
+  },
+  {
+    "id": 4711533,
+    "name": "Ollie Gordon II",
+    "pos": "RB",
+    "team": "MIA",
+    "owned": 83.4
+  },
+  {
+    "id": 3953687,
+    "name": "Brandon Aubrey",
+    "pos": "K",
+    "team": "DAL",
+    "owned": 83.3
   },
   {
     "id": 4695883,
     "name": "Jalen Coker",
     "pos": "WR",
     "team": "CAR",
-    "owned": 82.5
+    "owned": 82.9
+  },
+  {
+    "id": 4723086,
+    "name": "Colston Loveland",
+    "pos": "TE",
+    "team": "CHI",
+    "owned": 82.7
   },
   {
     "id": 3916433,
     "name": "Jakobi Meyers",
     "pos": "WR",
     "team": "JAX",
-    "owned": 81.6
-  },
-  {
-    "id": 4608686,
-    "name": "Kyle Monangai",
-    "pos": "RB",
-    "team": "CHI",
-    "owned": 81.1
+    "owned": 81.2
   },
   {
     "id": 4870808,
     "name": "Jeremiyah Love",
     "pos": "RB",
     "team": "ARI",
-    "owned": 80.8
+    "owned": 80.9
   },
   {
-    "id": 4372016,
-    "name": "Jaylen Waddle",
-    "pos": "WR",
-    "team": "DEN",
-    "owned": 80.0
+    "id": 4608686,
+    "name": "Kyle Monangai",
+    "pos": "RB",
+    "team": "CHI",
+    "owned": 80.5
   },
   {
     "id": 4870653,
     "name": "KC Concepcion",
     "pos": "WR",
     "team": "CLE",
-    "owned": 78.5
+    "owned": 79.7
   },
   {
-    "id": 4688813,
-    "name": "Josh Downs",
+    "id": 4372016,
+    "name": "Jaylen Waddle",
     "pos": "WR",
-    "team": "KC",
-    "owned": 77.5
-  },
-  {
-    "id": 4385690,
-    "name": "Dalton Kincaid",
-    "pos": "TE",
-    "team": "BUF",
-    "owned": 77.0
+    "team": "DEN",
+    "owned": 79.4
   },
   {
     "id": 4575131,
     "name": "Jacory Croskey-Merritt",
     "pos": "RB",
     "team": "WSH",
-    "owned": 76.9
-  },
-  {
-    "id": 4035685,
-    "name": "Mitch Wishnowsky",
-    "pos": "P",
-    "team": "NE",
-    "owned": 76.1
-  },
-  {
-    "id": 4685720,
-    "name": "Bryce Young",
-    "pos": "QB",
-    "team": "CAR",
-    "owned": 75.9
-  },
-  {
-    "id": 4035239,
-    "name": "Braden Mann",
-    "pos": "P",
-    "team": "PHI",
-    "owned": 75.8
-  },
-  {
-    "id": 4689936,
-    "name": "Jake Bates",
-    "pos": "K",
-    "team": "DET",
-    "owned": 75.1
-  },
-  {
-    "id": 3051397,
-    "name": "Cameron Johnston",
-    "pos": "P",
-    "team": "PIT",
-    "owned": 73.1
+    "owned": 78.2
   },
   {
     "id": -16012,
     "name": "Chiefs D/ST",
     "pos": "D/ST",
     "team": "KC",
-    "owned": 72.8
+    "owned": 77.8
+  },
+  {
+    "id": 4035685,
+    "name": "Mitch Wishnowsky",
+    "pos": "P",
+    "team": "NE",
+    "owned": 77.6
+  },
+  {
+    "id": 4688813,
+    "name": "Josh Downs",
+    "pos": "WR",
+    "team": "KC",
+    "owned": 76.9
+  },
+  {
+    "id": 4385690,
+    "name": "Dalton Kincaid",
+    "pos": "TE",
+    "team": "BUF",
+    "owned": 76.7
+  },
+  {
+    "id": 4035239,
+    "name": "Braden Mann",
+    "pos": "P",
+    "team": "PHI",
+    "owned": 76.7
+  },
+  {
+    "id": 4685720,
+    "name": "Bryce Young",
+    "pos": "QB",
+    "team": "CAR",
+    "owned": 76.4
   },
   {
     "id": 4373678,
     "name": "Khalil Shakir",
     "pos": "WR",
     "team": "BUF",
-    "owned": 72.7
-  },
-  {
-    "id": 4360248,
-    "name": "Kyle Pitts Sr.",
-    "pos": "TE",
-    "team": "ATL",
-    "owned": 72.5
-  },
-  {
-    "id": 4832955,
-    "name": "Emmett Johnson",
-    "pos": "RB",
-    "team": "KC",
-    "owned": 72.5
-  },
-  {
-    "id": 4260224,
-    "name": "Jordan Stout",
-    "pos": "P",
-    "team": "NYG",
-    "owned": 72.4
-  },
-  {
-    "id": -16034,
-    "name": "Texans D/ST",
-    "pos": "D/ST",
-    "team": "HOU",
-    "owned": 71.9
-  },
-  {
-    "id": 12483,
-    "name": "Matthew Stafford",
-    "pos": "QB",
-    "team": "LAR",
-    "owned": 71.3
-  },
-  {
-    "id": 4568490,
-    "name": "RJ Harvey",
-    "pos": "RB",
-    "team": "DEN",
-    "owned": 71.2
-  },
-  {
-    "id": 4039396,
-    "name": "Corey Bojorquez",
-    "pos": "P",
-    "team": "CLE",
-    "owned": 69.5
-  },
-  {
-    "id": 4589212,
-    "name": "Jeremy Crawshaw",
-    "pos": "P",
-    "team": "DEN",
-    "owned": 69.2
+    "owned": 73.4
   },
   {
     "id": 4571557,
     "name": "Spencer Shrader",
     "pos": "K",
     "team": "IND",
-    "owned": 68.8
+    "owned": 73.2
   },
   {
-    "id": 4426338,
-    "name": "Bo Nix",
-    "pos": "QB",
+    "id": 4689936,
+    "name": "Jake Bates",
+    "pos": "K",
+    "team": "DET",
+    "owned": 72.6
+  },
+  {
+    "id": 4568490,
+    "name": "RJ Harvey",
+    "pos": "RB",
     "team": "DEN",
-    "owned": 68.7
+    "owned": 72.2
   },
   {
-    "id": 3916387,
-    "name": "Lamar Jackson",
-    "pos": "QB",
-    "team": "BAL",
-    "owned": 67.9
-  },
-  {
-    "id": -16027,
-    "name": "Buccaneers D/ST",
-    "pos": "D/ST",
-    "team": "TB",
-    "owned": 66.8
-  },
-  {
-    "id": -16030,
-    "name": "Jaguars D/ST",
-    "pos": "D/ST",
-    "team": "JAX",
-    "owned": 66.7
-  },
-  {
-    "id": 14880,
-    "name": "Kirk Cousins",
-    "pos": "QB",
-    "team": "MIN",
-    "owned": 66.6
-  },
-  {
-    "id": 4832800,
-    "name": "Denzel Boston",
-    "pos": "WR",
-    "team": "CLE",
-    "owned": 66.4
-  },
-  {
-    "id": 4373626,
-    "name": "Tyler Allgeier",
-    "pos": "RB",
-    "team": "ARI",
-    "owned": 66.1
-  },
-  {
-    "id": 4429205,
-    "name": "Jordan Addison",
-    "pos": "WR",
-    "team": "MIN",
-    "owned": 64.8
-  },
-  {
-    "id": 4572680,
-    "name": "Tucker Kraft",
-    "pos": "TE",
-    "team": "GB",
-    "owned": 64.8
-  },
-  {
-    "id": 4429059,
-    "name": "Woody Marks",
-    "pos": "RB",
-    "team": "HOU",
-    "owned": 63.9
-  },
-  {
-    "id": 4360569,
-    "name": "Jordan Mason",
-    "pos": "RB",
-    "team": "MIN",
-    "owned": 63.6
-  },
-  {
-    "id": -16005,
-    "name": "Browns D/ST",
-    "pos": "D/ST",
-    "team": "CLE",
-    "owned": 63.3
-  },
-  {
-    "id": 4685247,
-    "name": "Braelon Allen",
-    "pos": "RB",
-    "team": "NYJ",
-    "owned": 63.0
-  },
-  {
-    "id": 4426515,
-    "name": "Puka Nacua",
-    "pos": "WR",
-    "team": "LAR",
-    "owned": 62.8
-  },
-  {
-    "id": 4047646,
-    "name": "A.J. Brown",
-    "pos": "WR",
-    "team": "NE",
-    "owned": 62.6
-  },
-  {
-    "id": -16014,
-    "name": "Rams D/ST",
-    "pos": "D/ST",
-    "team": "LAR",
-    "owned": 62.3
-  },
-  {
-    "id": -16003,
-    "name": "Bears D/ST",
-    "pos": "D/ST",
-    "team": "CHI",
-    "owned": 61.2
-  },
-  {
-    "id": 3124679,
-    "name": "Jason Sanders",
-    "pos": "K",
-    "team": "NYJ",
-    "owned": 60.8
-  },
-  {
-    "id": 4431452,
-    "name": "Drake Maye",
-    "pos": "QB",
-    "team": "NE",
-    "owned": 60.3
-  },
-  {
-    "id": 17372,
-    "name": "Chris Boswell",
-    "pos": "K",
+    "id": 3051397,
+    "name": "Cameron Johnston",
+    "pos": "P",
     "team": "PIT",
-    "owned": 60.2
+    "owned": 71.9
   },
   {
-    "id": 4360635,
-    "name": "Chig Okonkwo",
+    "id": 4260224,
+    "name": "Jordan Stout",
+    "pos": "P",
+    "team": "NYG",
+    "owned": 71.7
+  },
+  {
+    "id": 4360248,
+    "name": "Kyle Pitts Sr.",
     "pos": "TE",
-    "team": "WSH",
-    "owned": 59.5
+    "team": "ATL",
+    "owned": 71.5
   },
   {
     "id": 4430871,
     "name": "Sean Tucker",
     "pos": "RB",
     "team": "TB",
-    "owned": 59.4
+    "owned": 71.5
+  },
+  {
+    "id": -16034,
+    "name": "Texans D/ST",
+    "pos": "D/ST",
+    "team": "HOU",
+    "owned": 71.2
+  },
+  {
+    "id": 4426338,
+    "name": "Bo Nix",
+    "pos": "QB",
+    "team": "DEN",
+    "owned": 71.0
+  },
+  {
+    "id": 12483,
+    "name": "Matthew Stafford",
+    "pos": "QB",
+    "team": "LAR",
+    "owned": 70.9
+  },
+  {
+    "id": 3124679,
+    "name": "Jason Sanders",
+    "pos": "K",
+    "team": "NYJ",
+    "owned": 70.8
+  },
+  {
+    "id": -16027,
+    "name": "Buccaneers D/ST",
+    "pos": "D/ST",
+    "team": "TB",
+    "owned": 70.4
+  },
+  {
+    "id": 4832955,
+    "name": "Emmett Johnson",
+    "pos": "RB",
+    "team": "KC",
+    "owned": 69.8
+  },
+  {
+    "id": 4039396,
+    "name": "Corey Bojorquez",
+    "pos": "P",
+    "team": "CLE",
+    "owned": 68.5
+  },
+  {
+    "id": 4589212,
+    "name": "Jeremy Crawshaw",
+    "pos": "P",
+    "team": "DEN",
+    "owned": 68.2
+  },
+  {
+    "id": 3916387,
+    "name": "Lamar Jackson",
+    "pos": "QB",
+    "team": "BAL",
+    "owned": 67.1
+  },
+  {
+    "id": 4373626,
+    "name": "Tyler Allgeier",
+    "pos": "RB",
+    "team": "ARI",
+    "owned": 66.5
+  },
+  {
+    "id": 14880,
+    "name": "Kirk Cousins",
+    "pos": "QB",
+    "team": "MIN",
+    "owned": 65.3
+  },
+  {
+    "id": 4832800,
+    "name": "Denzel Boston",
+    "pos": "WR",
+    "team": "CLE",
+    "owned": 64.6
+  },
+  {
+    "id": -16030,
+    "name": "Jaguars D/ST",
+    "pos": "D/ST",
+    "team": "JAX",
+    "owned": 64.5
+  },
+  {
+    "id": 4429205,
+    "name": "Jordan Addison",
+    "pos": "WR",
+    "team": "MIN",
+    "owned": 64.5
+  },
+  {
+    "id": 4685247,
+    "name": "Braelon Allen",
+    "pos": "RB",
+    "team": "NYJ",
+    "owned": 64.1
+  },
+  {
+    "id": -16005,
+    "name": "Browns D/ST",
+    "pos": "D/ST",
+    "team": "CLE",
+    "owned": 63.2
+  },
+  {
+    "id": 4429059,
+    "name": "Woody Marks",
+    "pos": "RB",
+    "team": "HOU",
+    "owned": 62.9
+  },
+  {
+    "id": 4360569,
+    "name": "Jordan Mason",
+    "pos": "RB",
+    "team": "MIN",
+    "owned": 62.8
   },
   {
     "id": 4688380,
     "name": "Cam Ward",
     "pos": "QB",
     "team": "TEN",
-    "owned": 58.6
+    "owned": 61.8
+  },
+  {
+    "id": 4426515,
+    "name": "Puka Nacua",
+    "pos": "WR",
+    "team": "LAR",
+    "owned": 61.6
+  },
+  {
+    "id": -16014,
+    "name": "Rams D/ST",
+    "pos": "D/ST",
+    "team": "LAR",
+    "owned": 61.2
+  },
+  {
+    "id": 4600981,
+    "name": "Pat Bryant",
+    "pos": "WR",
+    "team": "DEN",
+    "owned": 61.0
+  },
+  {
+    "id": 4047646,
+    "name": "A.J. Brown",
+    "pos": "WR",
+    "team": "NE",
+    "owned": 60.3
   },
   {
     "id": 15928,
     "name": "Sam Martin",
     "pos": "P",
     "team": "CAR",
+    "owned": 58.8
+  },
+  {
+    "id": 4431452,
+    "name": "Drake Maye",
+    "pos": "QB",
+    "team": "NE",
+    "owned": 58.7
+  },
+  {
+    "id": 4360635,
+    "name": "Chig Okonkwo",
+    "pos": "TE",
+    "team": "WSH",
     "owned": 58.4
   },
   {
@@ -991,308 +977,322 @@
     "name": "Cameron Dicker",
     "pos": "K",
     "team": "LAC",
-    "owned": 58.1
+    "owned": 57.5
   },
   {
-    "id": 4600981,
-    "name": "Pat Bryant",
-    "pos": "WR",
-    "team": "DEN",
-    "owned": 56.8
-  },
-  {
-    "id": 3121023,
-    "name": "Dallas Goedert",
+    "id": 4572680,
+    "name": "Tucker Kraft",
     "pos": "TE",
-    "team": "PHI",
-    "owned": 56.5
+    "team": "GB",
+    "owned": 56.2
   },
   {
-    "id": 4576297,
-    "name": "AJ Barner",
-    "pos": "TE",
-    "team": "SEA",
-    "owned": 56.3
+    "id": -16003,
+    "name": "Bears D/ST",
+    "pos": "D/ST",
+    "team": "CHI",
+    "owned": 55.1
   },
   {
     "id": 4038815,
     "name": "Rico Dowdle",
     "pos": "RB",
     "team": "PIT",
-    "owned": 55.9
+    "owned": 55.1
   },
   {
-    "id": -16002,
-    "name": "Bills D/ST",
-    "pos": "D/ST",
-    "team": "BUF",
-    "owned": 54.2
-  },
-  {
-    "id": 16166,
-    "name": "Tress Way",
-    "pos": "P",
-    "team": "WSH",
-    "owned": 53.8
-  },
-  {
-    "id": 4035538,
-    "name": "David Montgomery",
-    "pos": "RB",
-    "team": "HOU",
-    "owned": 53.6
-  },
-  {
-    "id": 2473037,
-    "name": "Jason Myers",
-    "pos": "K",
-    "team": "SEA",
-    "owned": 53.4
-  },
-  {
-    "id": 4432708,
-    "name": "Marvin Harrison Jr.",
-    "pos": "WR",
-    "team": "HOU",
-    "owned": 53.2
-  },
-  {
-    "id": 3126368,
-    "name": "JK Scott",
-    "pos": "P",
-    "team": "LAC",
-    "owned": 53.1
-  },
-  {
-    "id": 3128429,
-    "name": "Courtland Sutton",
-    "pos": "WR",
-    "team": "DEN",
-    "owned": 52.5
-  },
-  {
-    "id": 3686689,
-    "name": "AJ Cole",
-    "pos": "P",
-    "team": "LV",
-    "owned": 52.4
-  },
-  {
-    "id": 5081397,
-    "name": "Dylan Sampson",
-    "pos": "RB",
-    "team": "CLE",
-    "owned": 49.3
-  },
-  {
-    "id": 4045180,
-    "name": "Blake Gillikin",
-    "pos": "P",
-    "team": "ARI",
-    "owned": 49.1
-  },
-  {
-    "id": 15818,
-    "name": "Keenan Allen",
-    "pos": "WR",
-    "team": "SF",
-    "owned": 48.8
-  },
-  {
-    "id": 4683062,
-    "name": "Xavier Worthy",
-    "pos": "WR",
-    "team": "KC",
-    "owned": 48.6
-  },
-  {
-    "id": 3046439,
-    "name": "Hunter Henry",
+    "id": 3121023,
+    "name": "Dallas Goedert",
     "pos": "TE",
-    "team": "NE",
-    "owned": 47.3
-  },
-  {
-    "id": 4880281,
-    "name": "Jordyn Tyson",
-    "pos": "WR",
-    "team": "NO",
-    "owned": 46.1
-  },
-  {
-    "id": -16009,
-    "name": "Packers D/ST",
-    "pos": "D/ST",
-    "team": "GB",
-    "owned": 45.8
-  },
-  {
-    "id": 3116365,
-    "name": "Mark Andrews",
-    "pos": "TE",
-    "team": "BAL",
-    "owned": 45.0
-  },
-  {
-    "id": 4243331,
-    "name": "Cade Otton",
-    "pos": "TE",
-    "team": "TB",
-    "owned": 44.6
-  },
-  {
-    "id": -16008,
-    "name": "Lions D/ST",
-    "pos": "D/ST",
-    "team": "DET",
-    "owned": 44.2
-  },
-  {
-    "id": 4241985,
-    "name": "J.K. Dobbins",
-    "pos": "RB",
-    "team": "JAX",
-    "owned": 44.2
-  },
-  {
-    "id": 5084956,
-    "name": "Ryan Eckley",
-    "pos": "P",
-    "team": "BAL",
-    "owned": 44.1
+    "team": "PHI",
+    "owned": 54.9
   },
   {
     "id": 4429084,
     "name": "Anthony Richardson Sr.",
     "pos": "QB",
     "team": "IND",
-    "owned": 43.5
+    "owned": 54.6
+  },
+  {
+    "id": 4576297,
+    "name": "AJ Barner",
+    "pos": "TE",
+    "team": "SEA",
+    "owned": 54.1
+  },
+  {
+    "id": 2473037,
+    "name": "Jason Myers",
+    "pos": "K",
+    "team": "SEA",
+    "owned": 53.0
+  },
+  {
+    "id": 3126368,
+    "name": "JK Scott",
+    "pos": "P",
+    "team": "LAC",
+    "owned": 52.9
+  },
+  {
+    "id": 16166,
+    "name": "Tress Way",
+    "pos": "P",
+    "team": "WSH",
+    "owned": 52.9
+  },
+  {
+    "id": 4432708,
+    "name": "Marvin Harrison Jr.",
+    "pos": "WR",
+    "team": "HOU",
+    "owned": 52.9
+  },
+  {
+    "id": 3686689,
+    "name": "AJ Cole",
+    "pos": "P",
+    "team": "LV",
+    "owned": 52.3
+  },
+  {
+    "id": 3128429,
+    "name": "Courtland Sutton",
+    "pos": "WR",
+    "team": "DEN",
+    "owned": 52.0
+  },
+  {
+    "id": -16002,
+    "name": "Bills D/ST",
+    "pos": "D/ST",
+    "team": "BUF",
+    "owned": 51.5
+  },
+  {
+    "id": 4035538,
+    "name": "David Montgomery",
+    "pos": "RB",
+    "team": "HOU",
+    "owned": 51.0
+  },
+  {
+    "id": -16009,
+    "name": "Packers D/ST",
+    "pos": "D/ST",
+    "team": "GB",
+    "owned": 50.7
+  },
+  {
+    "id": 4243331,
+    "name": "Cade Otton",
+    "pos": "TE",
+    "team": "TB",
+    "owned": 50.6
+  },
+  {
+    "id": 17372,
+    "name": "Chris Boswell",
+    "pos": "K",
+    "team": "PIT",
+    "owned": 50.6
+  },
+  {
+    "id": 5081397,
+    "name": "Dylan Sampson",
+    "pos": "RB",
+    "team": "CLE",
+    "owned": 50.0
+  },
+  {
+    "id": 5084956,
+    "name": "Ryan Eckley",
+    "pos": "P",
+    "team": "BAL",
+    "owned": 49.0
+  },
+  {
+    "id": 4045180,
+    "name": "Blake Gillikin",
+    "pos": "P",
+    "team": "ARI",
+    "owned": 48.8
+  },
+  {
+    "id": 15818,
+    "name": "Keenan Allen",
+    "pos": "WR",
+    "team": "SF",
+    "owned": 48.6
+  },
+  {
+    "id": 4683062,
+    "name": "Xavier Worthy",
+    "pos": "WR",
+    "team": "KC",
+    "owned": 47.8
+  },
+  {
+    "id": 3046439,
+    "name": "Hunter Henry",
+    "pos": "TE",
+    "team": "NE",
+    "owned": 46.9
   },
   {
     "id": 5081335,
     "name": "Drew Stevens",
     "pos": "K",
     "team": "WSH",
-    "owned": 42.9
+    "owned": 46.5
   },
   {
-    "id": 4430539,
-    "name": "Brenton Strange",
-    "pos": "TE",
+    "id": 4880281,
+    "name": "Jordyn Tyson",
+    "pos": "WR",
+    "team": "NO",
+    "owned": 44.8
+  },
+  {
+    "id": 4241985,
+    "name": "J.K. Dobbins",
+    "pos": "RB",
     "team": "JAX",
-    "owned": 42.2
+    "owned": 44.0
+  },
+  {
+    "id": 3116365,
+    "name": "Mark Andrews",
+    "pos": "TE",
+    "team": "BAL",
+    "owned": 44.0
+  },
+  {
+    "id": -16008,
+    "name": "Lions D/ST",
+    "pos": "D/ST",
+    "team": "DET",
+    "owned": 43.9
   },
   {
     "id": 4038441,
     "name": "Justice Hill",
     "pos": "RB",
     "team": "BAL",
-    "owned": 42.1
-  },
-  {
-    "id": 4870795,
-    "name": "Makai Lemon",
-    "pos": "WR",
-    "team": "PHI",
-    "owned": 41.8
+    "owned": 41.3
   },
   {
     "id": 4361411,
     "name": "Pat Freiermuth",
     "pos": "TE",
     "team": "PIT",
-    "owned": 40.6
+    "owned": 41.1
   },
   {
-    "id": 4366031,
-    "name": "Tank Dell",
+    "id": 4870795,
+    "name": "Makai Lemon",
     "pos": "WR",
-    "team": "HOU",
-    "owned": 40.5
-  },
-  {
-    "id": 3912547,
-    "name": "Sam Darnold",
-    "pos": "QB",
-    "team": "SEA",
-    "owned": 40.0
-  },
-  {
-    "id": 4371733,
-    "name": "Kenny Gainwell",
-    "pos": "RB",
-    "team": "TB",
-    "owned": 40.0
+    "team": "PHI",
+    "owned": 41.1
   },
   {
     "id": 4869645,
     "name": "Caleb Douglas",
     "pos": "WR",
     "team": "MIA",
-    "owned": 40.0
+    "owned": 40.7
   },
   {
-    "id": 4697815,
-    "name": "Rachaad White",
+    "id": 3912547,
+    "name": "Sam Darnold",
+    "pos": "QB",
+    "team": "SEA",
+    "owned": 40.5
+  },
+  {
+    "id": 4430539,
+    "name": "Brenton Strange",
+    "pos": "TE",
+    "team": "JAX",
+    "owned": 40.3
+  },
+  {
+    "id": 3052587,
+    "name": "Baker Mayfield",
+    "pos": "QB",
+    "team": "TB",
+    "owned": 39.7
+  },
+  {
+    "id": 4371733,
+    "name": "Kenny Gainwell",
     "pos": "RB",
-    "team": "WSH",
-    "owned": 39.6
+    "team": "TB",
+    "owned": 39.1
+  },
+  {
+    "id": 4366031,
+    "name": "Tank Dell",
+    "pos": "WR",
+    "team": "HOU",
+    "owned": 39.1
   },
   {
     "id": 4432710,
     "name": "TreVeyon Henderson",
     "pos": "RB",
     "team": "NE",
-    "owned": 39.3
+    "owned": 39.1
   },
   {
-    "id": 4837248,
-    "name": "Fernando Mendoza",
-    "pos": "QB",
-    "team": "LV",
-    "owned": 39.2
+    "id": 4697815,
+    "name": "Rachaad White",
+    "pos": "RB",
+    "team": "WSH",
+    "owned": 38.6
   },
   {
     "id": -16033,
     "name": "Ravens D/ST",
     "pos": "D/ST",
     "team": "BAL",
-    "owned": 38.4
-  },
-  {
-    "id": 4685512,
-    "name": "Jadarian Price",
-    "pos": "RB",
-    "team": "SEA",
-    "owned": 38.3
+    "owned": 38.2
   },
   {
     "id": 4597500,
     "name": "Adonai Mitchell",
     "pos": "WR",
     "team": "NYJ",
-    "owned": 38.0
+    "owned": 37.9
   },
   {
-    "id": -16021,
-    "name": "Eagles D/ST",
-    "pos": "D/ST",
-    "team": "PHI",
-    "owned": 38.0
-  },
-  {
-    "id": 3054850,
-    "name": "Alvin Kamara",
+    "id": 4685512,
+    "name": "Jadarian Price",
     "pos": "RB",
-    "team": "NO",
-    "owned": 37.8
+    "team": "SEA",
+    "owned": 37.2
   },
   {
     "id": 4428718,
     "name": "Tre Tucker",
     "pos": "WR",
     "team": "LV",
-    "owned": 37.6
+    "owned": 37.2
+  },
+  {
+    "id": 4601080,
+    "name": "Raheim Sanders",
+    "pos": "RB",
+    "team": "CLE",
+    "owned": 37.1
+  },
+  {
+    "id": 4837248,
+    "name": "Fernando Mendoza",
+    "pos": "QB",
+    "team": "LV",
+    "owned": 36.8
   },
   {
     "id": 4361432,
@@ -1302,52 +1302,45 @@
     "owned": 36.8
   },
   {
-    "id": 4427095,
-    "name": "DeMario Douglas",
-    "pos": "WR",
-    "team": "NE",
-    "owned": 36.6
+    "id": 3054850,
+    "name": "Alvin Kamara",
+    "pos": "RB",
+    "team": "NO",
+    "owned": 36.2
+  },
+  {
+    "id": -16021,
+    "name": "Eagles D/ST",
+    "pos": "D/ST",
+    "team": "PHI",
+    "owned": 35.8
   },
   {
     "id": 4569559,
     "name": "Devaughn Vele",
     "pos": "WR",
     "team": "NO",
-    "owned": 36.4
+    "owned": 35.6
   },
   {
-    "id": 5082424,
-    "name": "Dominic Zvada",
-    "pos": "K",
-    "team": "NYG",
-    "owned": 36.0
-  },
-  {
-    "id": 3052587,
-    "name": "Baker Mayfield",
-    "pos": "QB",
-    "team": "TB",
-    "owned": 35.7
-  },
-  {
-    "id": 4682648,
-    "name": "Malachi Fields",
+    "id": 4427095,
+    "name": "DeMario Douglas",
     "pos": "WR",
-    "team": "NYG",
-    "owned": 35.0
+    "team": "NE",
+    "owned": 35.2
   },
   {
     "id": 17427,
     "name": "Cairo Santos",
     "pos": "K",
     "team": "CHI",
-    "owned": 34.5
+    "owned": 34.4
   },
   {
-    "id": 4362619,
-    "name": "Chris Rodriguez Jr.",
-    "pos": "RB",
-    "team": "JAX",
+    "id": -16020,
+    "name": "Jets D/ST",
+    "pos": "D/ST",
+    "team": "NYJ",
     "owned": 33.4
   },
   {
@@ -1355,6 +1348,13 @@
     "name": "Justin Herbert",
     "pos": "QB",
     "team": "LAC",
+    "owned": 33.2
+  },
+  {
+    "id": 4682648,
+    "name": "Malachi Fields",
+    "pos": "WR",
+    "team": "NYG",
     "owned": 33.0
   },
   {
@@ -1362,140 +1362,133 @@
     "name": "Chris Godwin Jr.",
     "pos": "WR",
     "team": "TB",
-    "owned": 32.9
+    "owned": 32.8
   },
   {
     "id": 4360078,
     "name": "Alec Pierce",
     "pos": "WR",
     "team": "IND",
-    "owned": 32.7
-  },
-  {
-    "id": 3116164,
-    "name": "Mike Gesicki",
-    "pos": "TE",
-    "team": "CIN",
     "owned": 32.3
-  },
-  {
-    "id": -16004,
-    "name": "Bengals D/ST",
-    "pos": "D/ST",
-    "team": "CIN",
-    "owned": 31.9
-  },
-  {
-    "id": 4360689,
-    "name": "Tyler Shough",
-    "pos": "QB",
-    "team": "NO",
-    "owned": 31.7
-  },
-  {
-    "id": 4360698,
-    "name": "Joe Milton III",
-    "pos": "QB",
-    "team": "PHI",
-    "owned": 31.5
   },
   {
     "id": 4696044,
     "name": "Kaelon Black",
     "pos": "RB",
     "team": "SF",
-    "owned": 31.4
+    "owned": 31.6
   },
   {
-    "id": 3055899,
-    "name": "Harrison Butker",
-    "pos": "K",
-    "team": "KC",
-    "owned": 31.2
+    "id": -16004,
+    "name": "Bengals D/ST",
+    "pos": "D/ST",
+    "team": "CIN",
+    "owned": 31.3
+  },
+  {
+    "id": 3116164,
+    "name": "Mike Gesicki",
+    "pos": "TE",
+    "team": "CIN",
+    "owned": 31.0
+  },
+  {
+    "id": 4360689,
+    "name": "Tyler Shough",
+    "pos": "QB",
+    "team": "NO",
+    "owned": 30.4
   },
   {
     "id": 4432773,
     "name": "Brian Thomas Jr.",
     "pos": "WR",
     "team": "JAX",
-    "owned": 30.8
+    "owned": 30.3
   },
   {
     "id": 4034949,
     "name": "Eddy Pineiro",
     "pos": "K",
     "team": "SF",
-    "owned": 30.3
-  },
-  {
-    "id": 4360761,
-    "name": "Michael Wilson",
-    "pos": "WR",
-    "team": "ARI",
     "owned": 30.2
-  },
-  {
-    "id": 4912274,
-    "name": "Sione Vaki",
-    "pos": "RB",
-    "team": "DET",
-    "owned": 30.1
-  },
-  {
-    "id": 4569587,
-    "name": "Wan'Dale Robinson",
-    "pos": "WR",
-    "team": "TEN",
-    "owned": 29.5
-  },
-  {
-    "id": 4035687,
-    "name": "Michael Pittman Jr.",
-    "pos": "WR",
-    "team": "PIT",
-    "owned": 29.5
-  },
-  {
-    "id": 3150744,
-    "name": "Chase McLaughlin",
-    "pos": "K",
-    "team": "TB",
-    "owned": 29.5
   },
   {
     "id": 4887558,
     "name": "Emanuel Wilson",
     "pos": "RB",
     "team": "SEA",
-    "owned": 29.0
+    "owned": 29.9
   },
   {
-    "id": 4427982,
-    "name": "Austin McNamara",
-    "pos": "P",
-    "team": "NYJ",
-    "owned": 28.7
+    "id": 4360761,
+    "name": "Michael Wilson",
+    "pos": "WR",
+    "team": "ARI",
+    "owned": 29.8
+  },
+  {
+    "id": 4362619,
+    "name": "Chris Rodriguez Jr.",
+    "pos": "RB",
+    "team": "JAX",
+    "owned": 29.7
+  },
+  {
+    "id": 3055899,
+    "name": "Harrison Butker",
+    "pos": "K",
+    "team": "KC",
+    "owned": 29.6
   },
   {
     "id": 4432762,
     "name": "Shedeur Sanders",
     "pos": "QB",
     "team": "CLE",
-    "owned": 28.1
+    "owned": 29.6
   },
   {
-    "id": 3116389,
-    "name": "Samaje Perine",
-    "pos": "RB",
-    "team": "CIN",
-    "owned": 27.3
+    "id": 4569587,
+    "name": "Wan'Dale Robinson",
+    "pos": "WR",
+    "team": "TEN",
+    "owned": 29.1
   },
   {
-    "id": -16017,
-    "name": "Patriots D/ST",
+    "id": 4035687,
+    "name": "Michael Pittman Jr.",
+    "pos": "WR",
+    "team": "PIT",
+    "owned": 28.9
+  },
+  {
+    "id": 3150744,
+    "name": "Chase McLaughlin",
+    "pos": "K",
+    "team": "TB",
+    "owned": 28.6
+  },
+  {
+    "id": 4427982,
+    "name": "Austin McNamara",
+    "pos": "P",
+    "team": "NYJ",
+    "owned": 28.5
+  },
+  {
+    "id": -16028,
+    "name": "Commanders D/ST",
     "pos": "D/ST",
-    "team": "NE",
-    "owned": 27.0
+    "team": "WSH",
+    "owned": 28.0
+  },
+  {
+    "id": 4360698,
+    "name": "Joe Milton III",
+    "pos": "QB",
+    "team": "PHI",
+    "owned": 27.9
   },
   {
     "id": 3931395,
@@ -1505,74 +1498,81 @@
     "owned": 26.9
   },
   {
-    "id": 3117256,
-    "name": "Dalton Schultz",
-    "pos": "TE",
-    "team": "HOU",
+    "id": -16017,
+    "name": "Patriots D/ST",
+    "pos": "D/ST",
+    "team": "NE",
     "owned": 26.8
   },
   {
-    "id": -16020,
-    "name": "Jets D/ST",
-    "pos": "D/ST",
-    "team": "NYJ",
+    "id": 4710855,
+    "name": "Konata Mumpfield",
+    "pos": "WR",
+    "team": "LAR",
     "owned": 26.6
+  },
+  {
+    "id": 3116389,
+    "name": "Samaje Perine",
+    "pos": "RB",
+    "team": "CIN",
+    "owned": 26.2
   },
   {
     "id": 3121422,
     "name": "Terry McLaurin",
     "pos": "WR",
     "team": "WSH",
-    "owned": 26.5
+    "owned": 26.2
   },
   {
-    "id": 4433970,
-    "name": "J.J. McCarthy",
-    "pos": "QB",
+    "id": 5082424,
+    "name": "Dominic Zvada",
+    "pos": "K",
     "team": "NYG",
-    "owned": 26.1
+    "owned": 26.2
   },
   {
-    "id": 4242355,
-    "name": "Jake Ferguson",
+    "id": 3117256,
+    "name": "Dalton Schultz",
     "pos": "TE",
-    "team": "DAL",
-    "owned": 26.0
+    "team": "HOU",
+    "owned": 25.9
   },
   {
     "id": 3929851,
     "name": "Michael Dickson",
     "pos": "P",
     "team": "SEA",
-    "owned": 26.0
+    "owned": 25.8
+  },
+  {
+    "id": 4242355,
+    "name": "Jake Ferguson",
+    "pos": "TE",
+    "team": "DAL",
+    "owned": 25.7
   },
   {
     "id": 4686422,
     "name": "Xavier Hutchinson",
     "pos": "WR",
     "team": "HOU",
-    "owned": 25.9
+    "owned": 25.6
+  },
+  {
+    "id": 4433970,
+    "name": "J.J. McCarthy",
+    "pos": "QB",
+    "team": "NYG",
+    "owned": 25.4
   },
   {
     "id": 3915398,
     "name": "Tommy Townsend",
     "pos": "P",
     "team": "TEN",
-    "owned": 25.5
-  },
-  {
-    "id": -16028,
-    "name": "Commanders D/ST",
-    "pos": "D/ST",
-    "team": "WSH",
-    "owned": 25.4
-  },
-  {
-    "id": 4685261,
-    "name": "Germie Bernard",
-    "pos": "WR",
-    "team": "PIT",
-    "owned": 25.4
+    "owned": 25.0
   },
   {
     "id": 4678008,
@@ -1586,42 +1586,21 @@
     "name": "De'Von Achane",
     "pos": "RB",
     "team": "MIA",
-    "owned": 25.0
+    "owned": 24.8
   },
   {
-    "id": 4710855,
-    "name": "Konata Mumpfield",
+    "id": 4685261,
+    "name": "Germie Bernard",
     "pos": "WR",
-    "team": "LAR",
-    "owned": 24.7
+    "team": "PIT",
+    "owned": 24.6
   },
   {
-    "id": 4879194,
-    "name": "Josh Cameron",
-    "pos": "WR",
-    "team": "JAX",
-    "owned": 24.2
-  },
-  {
-    "id": 4361529,
-    "name": "Isiah Pacheco",
-    "pos": "RB",
-    "team": "DET",
-    "owned": 24.1
-  },
-  {
-    "id": 4361496,
-    "name": "Matt Araiza",
-    "pos": "P",
-    "team": "KC",
-    "owned": 23.9
-  },
-  {
-    "id": 2977680,
-    "name": "Bradley Pinion",
-    "pos": "P",
-    "team": "MIA",
-    "owned": 23.9
+    "id": 4360234,
+    "name": "Evan McPherson",
+    "pos": "K",
+    "team": "CIN",
+    "owned": 24.6
   },
   {
     "id": 3929645,
@@ -1631,94 +1610,101 @@
     "owned": 23.9
   },
   {
-    "id": 4360234,
-    "name": "Evan McPherson",
-    "pos": "K",
-    "team": "CIN",
-    "owned": 23.9
+    "id": 4429025,
+    "name": "Quentin Johnston",
+    "pos": "WR",
+    "team": "LAC",
+    "owned": 23.7
+  },
+  {
+    "id": 2977680,
+    "name": "Bradley Pinion",
+    "pos": "P",
+    "team": "MIA",
+    "owned": 23.5
   },
   {
     "id": 4040715,
     "name": "Jalen Hurts",
     "pos": "QB",
     "team": "PHI",
-    "owned": 23.5
+    "owned": 23.3
   },
   {
-    "id": 2577619,
-    "name": "Riley Dixon",
+    "id": 4361496,
+    "name": "Matt Araiza",
     "pos": "P",
-    "team": "TB",
-    "owned": 23.4
+    "team": "KC",
+    "owned": 22.9
   },
   {
     "id": 4723820,
     "name": "Omar Cooper Jr.",
     "pos": "WR",
     "team": "NYJ",
-    "owned": 23.3
-  },
-  {
-    "id": 4429025,
-    "name": "Quentin Johnston",
-    "pos": "WR",
-    "team": "LAC",
-    "owned": 23.1
-  },
-  {
-    "id": 4682745,
-    "name": "Jaylen Wright",
-    "pos": "RB",
-    "team": "MIA",
-    "owned": 22.9
+    "owned": 22.7
   },
   {
     "id": 5081432,
     "name": "Antonio Williams",
     "pos": "WR",
     "team": "WSH",
-    "owned": 22.3
+    "owned": 22.7
+  },
+  {
+    "id": 2577619,
+    "name": "Riley Dixon",
+    "pos": "P",
+    "team": "TB",
+    "owned": 22.7
+  },
+  {
+    "id": 4372780,
+    "name": "Tommy Tremble",
+    "pos": "TE",
+    "team": "CAR",
+    "owned": 22.6
+  },
+  {
+    "id": 4912274,
+    "name": "Sione Vaki",
+    "pos": "RB",
+    "team": "DET",
+    "owned": 22.2
   },
   {
     "id": 4685415,
     "name": "Travis Hunter",
     "pos": "WR",
     "team": "JAX",
-    "owned": 22.2
+    "owned": 22.0
+  },
+  {
+    "id": 4879194,
+    "name": "Josh Cameron",
+    "pos": "WR",
+    "team": "JAX",
+    "owned": 21.8
   },
   {
     "id": 4249087,
     "name": "Matt Gay",
     "pos": "K",
     "team": "LV",
-    "owned": 21.1
+    "owned": 21.8
   },
   {
-    "id": 2576925,
-    "name": "Darren Waller",
-    "pos": "TE",
-    "team": "CAR",
-    "owned": 20.8
-  },
-  {
-    "id": 4040761,
-    "name": "Devin Singletary",
+    "id": 4361529,
+    "name": "Isiah Pacheco",
     "pos": "RB",
-    "team": "NYG",
-    "owned": 20.7
+    "team": "DET",
+    "owned": 21.6
   },
   {
-    "id": 4608820,
-    "name": "Ryan Rehkow",
-    "pos": "P",
-    "team": "CIN",
-    "owned": 20.1
-  },
-  {
-    "id": 4429086,
-    "name": "Michael Mayer",
-    "pos": "TE",
-    "team": "LV",
+    "id": 4682745,
+    "name": "Jaylen Wright",
+    "pos": "RB",
+    "team": "MIA",
     "owned": 20.1
   },
   {
@@ -1726,20 +1712,27 @@
     "name": "MarShawn Lloyd",
     "pos": "RB",
     "team": "GB",
-    "owned": 20.1
+    "owned": 19.7
+  },
+  {
+    "id": 4429086,
+    "name": "Michael Mayer",
+    "pos": "TE",
+    "team": "LV",
+    "owned": 19.5
+  },
+  {
+    "id": 4608820,
+    "name": "Ryan Rehkow",
+    "pos": "P",
+    "team": "CIN",
+    "owned": 19.4
   },
   {
     "id": 5083754,
     "name": "Ryan Flournoy",
     "pos": "WR",
     "team": "DAL",
-    "owned": 19.9
-  },
-  {
-    "id": 3917315,
-    "name": "Kyler Murray",
-    "pos": "QB",
-    "team": "MIN",
     "owned": 19.3
   },
   {
@@ -1747,42 +1740,63 @@
     "name": "Ryan Wright",
     "pos": "P",
     "team": "NO",
-    "owned": 19.1
+    "owned": 18.9
   },
   {
-    "id": 4248789,
-    "name": "Daniel Whelan",
-    "pos": "P",
-    "team": "GB",
-    "owned": 19.1
+    "id": 4040761,
+    "name": "Devin Singletary",
+    "pos": "RB",
+    "team": "NYG",
+    "owned": 18.9
+  },
+  {
+    "id": 3917315,
+    "name": "Kyler Murray",
+    "pos": "QB",
+    "team": "MIN",
+    "owned": 18.7
   },
   {
     "id": 4689114,
     "name": "Jaxson Dart",
     "pos": "QB",
     "team": "NYG",
-    "owned": 18.8
+    "owned": 18.7
   },
   {
-    "id": -16029,
-    "name": "Panthers D/ST",
-    "pos": "D/ST",
-    "team": "CAR",
+    "id": 4248789,
+    "name": "Daniel Whelan",
+    "pos": "P",
+    "team": "GB",
     "owned": 18.6
   },
   {
-    "id": 4570033,
-    "name": "Kai Kroeger",
-    "pos": "P",
-    "team": "HOU",
-    "owned": 17.1
+    "id": 2576925,
+    "name": "Darren Waller",
+    "pos": "TE",
+    "team": "CAR",
+    "owned": 18.4
   },
   {
     "id": 3115480,
     "name": "Logan Cooke",
     "pos": "P",
     "team": "JAX",
-    "owned": 16.9
+    "owned": 17.6
+  },
+  {
+    "id": 5220680,
+    "name": "Ted Hurst III",
+    "pos": "WR",
+    "team": "TB",
+    "owned": 17.5
+  },
+  {
+    "id": 4570033,
+    "name": "Kai Kroeger",
+    "pos": "P",
+    "team": "HOU",
+    "owned": 17.2
   },
   {
     "id": 4710714,
@@ -1792,214 +1806,207 @@
     "owned": 16.6
   },
   {
-    "id": 4362249,
-    "name": "Jayden Reed",
-    "pos": "WR",
-    "team": "GB",
-    "owned": 15.5
-  },
-  {
-    "id": 4032473,
-    "name": "Rashid Shaheed",
-    "pos": "WR",
-    "team": "SEA",
-    "owned": 15.5
-  },
-  {
-    "id": 5220680,
-    "name": "Ted Hurst III",
-    "pos": "WR",
-    "team": "TB",
-    "owned": 15.3
-  },
-  {
-    "id": 3068267,
-    "name": "Austin Ekeler",
-    "pos": "RB",
-    "team": "WSH",
-    "owned": 15.2
-  },
-  {
     "id": 15864,
     "name": "Geno Smith",
     "pos": "QB",
     "team": "NYJ",
-    "owned": 14.9
-  },
-  {
-    "id": 4574716,
-    "name": "Harrison Mevis",
-    "pos": "K",
-    "team": "None",
-    "owned": 14.7
+    "owned": 16.4
   },
   {
     "id": 3916370,
     "name": "Jack Fox",
     "pos": "P",
     "team": "DET",
-    "owned": 14.6
+    "owned": 16.3
+  },
+  {
+    "id": 4362249,
+    "name": "Jayden Reed",
+    "pos": "WR",
+    "team": "GB",
+    "owned": 15.4
+  },
+  {
+    "id": 4032473,
+    "name": "Rashid Shaheed",
+    "pos": "WR",
+    "team": "SEA",
+    "owned": 15.3
+  },
+  {
+    "id": -16029,
+    "name": "Panthers D/ST",
+    "pos": "D/ST",
+    "team": "CAR",
+    "owned": 15.2
+  },
+  {
+    "id": 3068267,
+    "name": "Austin Ekeler",
+    "pos": "RB",
+    "team": "WSH",
+    "owned": 15.1
   },
   {
     "id": -16019,
     "name": "Giants D/ST",
     "pos": "D/ST",
     "team": "NYG",
-    "owned": 14.4
+    "owned": 14.5
+  },
+  {
+    "id": 4574716,
+    "name": "Harrison Mevis",
+    "pos": "K",
+    "team": "None",
+    "owned": 14.5
   },
   {
     "id": 4697745,
     "name": "Tyler Loop",
     "pos": "K",
     "team": "BAL",
-    "owned": 14.3
-  },
-  {
-    "id": 4360438,
-    "name": "Brandon Aiyuk",
-    "pos": "WR",
-    "team": "None",
-    "owned": 14.2
-  },
-  {
-    "id": 4569682,
-    "name": "Audric Estime",
-    "pos": "RB",
-    "team": "NO",
-    "owned": 13.9
-  },
-  {
-    "id": 4428557,
-    "name": "Tyjae Spears",
-    "pos": "RB",
-    "team": "TEN",
-    "owned": 13.9
+    "owned": 14.0
   },
   {
     "id": 4799994,
     "name": "Brett Thorson",
     "pos": "P",
     "team": "MIN",
-    "owned": 13.8
-  },
-  {
-    "id": 2991662,
-    "name": "Mack Hollins",
-    "pos": "WR",
-    "team": "NE",
-    "owned": 13.8
-  },
-  {
-    "id": -16013,
-    "name": "Raiders D/ST",
-    "pos": "D/ST",
-    "team": "LV",
-    "owned": 13.1
-  },
-  {
-    "id": 2985659,
-    "name": "Wil Lutz",
-    "pos": "K",
-    "team": "DEN",
-    "owned": 13.1
-  },
-  {
-    "id": 2977187,
-    "name": "Cooper Kupp",
-    "pos": "WR",
-    "team": "SEA",
-    "owned": 12.9
-  },
-  {
-    "id": 4686658,
-    "name": "Mike Washington Jr.",
-    "pos": "RB",
-    "team": "LV",
-    "owned": 12.7
-  },
-  {
-    "id": 5083315,
-    "name": "Kenyon Sadiq",
-    "pos": "TE",
-    "team": "NYJ",
-    "owned": 12.5
-  },
-  {
-    "id": -16024,
-    "name": "Chargers D/ST",
-    "pos": "D/ST",
-    "team": "LAC",
-    "owned": 12.2
-  },
-  {
-    "id": 4241474,
-    "name": "Brian Robinson Jr.",
-    "pos": "RB",
-    "team": "ATL",
-    "owned": 12.2
-  },
-  {
-    "id": 4601080,
-    "name": "Raheim Sanders",
-    "pos": "RB",
-    "team": "CLE",
-    "owned": 12.1
+    "owned": 13.9
   },
   {
     "id": 2573401,
     "name": "Tyler Higbee",
     "pos": "TE",
     "team": "LAR",
-    "owned": 12.0
+    "owned": 13.8
   },
   {
-    "id": 4876013,
-    "name": "Jack Browning",
-    "pos": "P",
-    "team": "MIA",
-    "owned": 11.8
-  },
-  {
-    "id": 4569603,
-    "name": "Malik Washington",
-    "pos": "WR",
-    "team": "MIA",
-    "owned": 11.7
-  },
-  {
-    "id": 4596334,
-    "name": "Keaton Mitchell",
+    "id": 4428557,
+    "name": "Tyjae Spears",
     "pos": "RB",
-    "team": "LAC",
-    "owned": 11.5
+    "team": "TEN",
+    "owned": 13.7
   },
   {
-    "id": 4241463,
-    "name": "Jerry Jeudy",
+    "id": 2985659,
+    "name": "Wil Lutz",
+    "pos": "K",
+    "team": "DEN",
+    "owned": 13.4
+  },
+  {
+    "id": 2991662,
+    "name": "Mack Hollins",
     "pos": "WR",
-    "team": "CLE",
-    "owned": 11.4
+    "team": "NE",
+    "owned": 13.3
   },
   {
     "id": 4699354,
     "name": "Harrison Wallace III",
     "pos": "WR",
     "team": "ARI",
-    "owned": 11.3
+    "owned": 13.2
+  },
+  {
+    "id": 4569682,
+    "name": "Audric Estime",
+    "pos": "RB",
+    "team": "NO",
+    "owned": 12.9
+  },
+  {
+    "id": 2977187,
+    "name": "Cooper Kupp",
+    "pos": "WR",
+    "team": "SEA",
+    "owned": 12.7
+  },
+  {
+    "id": 4869461,
+    "name": "Trey Smack",
+    "pos": "K",
+    "team": "GB",
+    "owned": 12.7
+  },
+  {
+    "id": 4360438,
+    "name": "Brandon Aiyuk",
+    "pos": "WR",
+    "team": "None",
+    "owned": 12.5
+  },
+  {
+    "id": 4686658,
+    "name": "Mike Washington Jr.",
+    "pos": "RB",
+    "team": "LV",
+    "owned": 12.4
+  },
+  {
+    "id": 5083315,
+    "name": "Kenyon Sadiq",
+    "pos": "TE",
+    "team": "NYJ",
+    "owned": 12.4
+  },
+  {
+    "id": 15683,
+    "name": "Justin Tucker",
+    "pos": "K",
+    "team": "KC",
+    "owned": 12.2
+  },
+  {
+    "id": -16024,
+    "name": "Chargers D/ST",
+    "pos": "D/ST",
+    "team": "LAC",
+    "owned": 12.1
+  },
+  {
+    "id": 4241474,
+    "name": "Brian Robinson Jr.",
+    "pos": "RB",
+    "team": "ATL",
+    "owned": 11.9
+  },
+  {
+    "id": 4876013,
+    "name": "Jack Browning",
+    "pos": "P",
+    "team": "MIA",
+    "owned": 11.4
+  },
+  {
+    "id": 4596334,
+    "name": "Keaton Mitchell",
+    "pos": "RB",
+    "team": "LAC",
+    "owned": 11.2
+  },
+  {
+    "id": 4569603,
+    "name": "Malik Washington",
+    "pos": "WR",
+    "team": "MIA",
+    "owned": 11.2
+  },
+  {
+    "id": 4241463,
+    "name": "Jerry Jeudy",
+    "pos": "WR",
+    "team": "CLE",
+    "owned": 11.1
   },
   {
     "id": 4258620,
     "name": "Andre Szmyt",
     "pos": "K",
     "team": "CLE",
-    "owned": 10.8
-  },
-  {
-    "id": 4883647,
-    "name": "Elic Ayomanor",
-    "pos": "WR",
-    "team": "TEN",
-    "owned": 10.3
+    "owned": 10.9
   },
   {
     "id": 3914922,
@@ -2013,139 +2020,125 @@
     "name": "Keon Coleman",
     "pos": "WR",
     "team": "BUF",
-    "owned": 10.2
+    "owned": 10.0
   },
   {
-    "id": 15683,
-    "name": "Justin Tucker",
-    "pos": "K",
-    "team": "KC",
-    "owned": 9.6
-  },
-  {
-    "id": 3122840,
-    "name": "Deshaun Watson",
-    "pos": "QB",
-    "team": "CLE",
-    "owned": 8.9
-  },
-  {
-    "id": 2578570,
-    "name": "Jacoby Brissett",
-    "pos": "QB",
-    "team": "BAL",
-    "owned": 8.9
-  },
-  {
-    "id": 4372780,
-    "name": "Tommy Tremble",
-    "pos": "TE",
-    "team": "CAR",
-    "owned": 8.7
-  },
-  {
-    "id": 4869461,
-    "name": "Trey Smack",
-    "pos": "K",
-    "team": "GB",
-    "owned": 8.7
-  },
-  {
-    "id": 4431431,
-    "name": "Corey Kiner",
-    "pos": "RB",
-    "team": "NE",
-    "owned": 8.4
-  },
-  {
-    "id": 8439,
-    "name": "Aaron Rodgers",
-    "pos": "QB",
-    "team": "None",
-    "owned": 8.1
-  },
-  {
-    "id": 4428850,
-    "name": "Dontayvion Wicks",
+    "id": 4883647,
+    "name": "Elic Ayomanor",
     "pos": "WR",
-    "team": "PHI",
-    "owned": 7.8
-  },
-  {
-    "id": 4686889,
-    "name": "Tory Taylor",
-    "pos": "P",
-    "team": "CHI",
-    "owned": 7.7
-  },
-  {
-    "id": 4363538,
-    "name": "Chad Ryland",
-    "pos": "K",
-    "team": "ARI",
-    "owned": 7.5
-  },
-  {
-    "id": 2576336,
-    "name": "Ameer Abdullah",
-    "pos": "RB",
-    "team": "JAX",
-    "owned": 7.5
-  },
-  {
-    "id": 4242557,
-    "name": "Colby Parkinson",
-    "pos": "TE",
-    "team": "LAR",
-    "owned": 6.9
-  },
-  {
-    "id": -16006,
-    "name": "Cowboys D/ST",
-    "pos": "D/ST",
-    "team": "DAL",
-    "owned": 6.8
-  },
-  {
-    "id": 12701,
-    "name": "Thomas Morstead",
-    "pos": "P",
     "team": "TEN",
-    "owned": 6.7
+    "owned": 9.9
   },
   {
-    "id": 3917792,
-    "name": "Daniel Jones",
-    "pos": "QB",
-    "team": "ATL",
-    "owned": 6.7
-  },
-  {
-    "id": 4430834,
-    "name": "Jalen McMillan",
-    "pos": "WR",
-    "team": "TB",
-    "owned": 6.5
-  },
-  {
-    "id": 4715355,
-    "name": "Darius Cooper",
-    "pos": "WR",
-    "team": "PHI",
-    "owned": 6.2
-  },
-  {
-    "id": 4570037,
-    "name": "Terrance Ferguson",
-    "pos": "TE",
-    "team": "LAR",
-    "owned": 6.2
+    "id": -16013,
+    "name": "Raiders D/ST",
+    "pos": "D/ST",
+    "team": "LV",
+    "owned": 9.6
   },
   {
     "id": 4568024,
     "name": "Josh Williams",
     "pos": "RB",
     "team": "TB",
+    "owned": 9.1
+  },
+  {
+    "id": 2578570,
+    "name": "Jacoby Brissett",
+    "pos": "QB",
+    "team": "BAL",
+    "owned": 8.8
+  },
+  {
+    "id": 3122840,
+    "name": "Deshaun Watson",
+    "pos": "QB",
+    "team": "CLE",
+    "owned": 8.4
+  },
+  {
+    "id": 4431431,
+    "name": "Corey Kiner",
+    "pos": "RB",
+    "team": "NE",
+    "owned": 7.9
+  },
+  {
+    "id": 4686889,
+    "name": "Tory Taylor",
+    "pos": "P",
+    "team": "CHI",
+    "owned": 7.8
+  },
+  {
+    "id": 4428850,
+    "name": "Dontayvion Wicks",
+    "pos": "WR",
+    "team": "PHI",
+    "owned": 7.7
+  },
+  {
+    "id": 8439,
+    "name": "Aaron Rodgers",
+    "pos": "QB",
+    "team": "None",
+    "owned": 7.6
+  },
+  {
+    "id": 4363538,
+    "name": "Chad Ryland",
+    "pos": "K",
+    "team": "ARI",
+    "owned": 7.4
+  },
+  {
+    "id": 4242557,
+    "name": "Colby Parkinson",
+    "pos": "TE",
+    "team": "LAR",
+    "owned": 7.0
+  },
+  {
+    "id": 12701,
+    "name": "Thomas Morstead",
+    "pos": "P",
+    "team": "TEN",
+    "owned": 6.6
+  },
+  {
+    "id": 2576336,
+    "name": "Ameer Abdullah",
+    "pos": "RB",
+    "team": "JAX",
+    "owned": 6.6
+  },
+  {
+    "id": -16006,
+    "name": "Cowboys D/ST",
+    "pos": "D/ST",
+    "team": "DAL",
+    "owned": 6.6
+  },
+  {
+    "id": 3917792,
+    "name": "Daniel Jones",
+    "pos": "QB",
+    "team": "ATL",
+    "owned": 6.5
+  },
+  {
+    "id": 4430834,
+    "name": "Jalen McMillan",
+    "pos": "WR",
+    "team": "TB",
+    "owned": 6.4
+  },
+  {
+    "id": 4570037,
+    "name": "Terrance Ferguson",
+    "pos": "TE",
+    "team": "LAR",
     "owned": 6.1
   },
   {
@@ -2153,7 +2146,14 @@
     "name": "Treylon Burks",
     "pos": "WR",
     "team": "WSH",
-    "owned": 6.1
+    "owned": 5.8
+  },
+  {
+    "id": 4715355,
+    "name": "Darius Cooper",
+    "pos": "WR",
+    "team": "PHI",
+    "owned": 5.8
   },
   {
     "id": 14950,
@@ -2167,13 +2167,6 @@
     "name": "Rashod Bateman",
     "pos": "WR",
     "team": "BAL",
-    "owned": 5.6
-  },
-  {
-    "id": 4367209,
-    "name": "Greg Dulcich",
-    "pos": "TE",
-    "team": "MIA",
     "owned": 5.5
   },
   {
@@ -2188,20 +2181,13 @@
     "name": "Corliss Waitman",
     "pos": "P",
     "team": "SF",
-    "owned": 5.3
+    "owned": 5.2
   },
   {
     "id": 4682758,
     "name": "Tommy Doman Jr.",
     "pos": "P",
     "team": "BUF",
-    "owned": 5.3
-  },
-  {
-    "id": 4360423,
-    "name": "Michael Penix Jr.",
-    "pos": "QB",
-    "team": "ATL",
     "owned": 5.2
   },
   {
@@ -2212,81 +2198,95 @@
     "owned": 5.2
   },
   {
+    "id": 2973405,
+    "name": "Kalif Raymond",
+    "pos": "WR",
+    "team": "CHI",
+    "owned": 5.1
+  },
+  {
+    "id": 4367209,
+    "name": "Greg Dulcich",
+    "pos": "TE",
+    "team": "MIA",
+    "owned": 5.0
+  },
+  {
+    "id": 4360423,
+    "name": "Michael Penix Jr.",
+    "pos": "QB",
+    "team": "ATL",
+    "owned": 5.0
+  },
+  {
     "id": 3050478,
     "name": "Jake Elliott",
     "pos": "K",
     "team": "PHI",
-    "owned": 5.2
+    "owned": 4.9
   },
   {
     "id": -16011,
     "name": "Colts D/ST",
     "pos": "D/ST",
     "team": "IND",
-    "owned": 5.1
-  },
-  {
-    "id": 4831959,
-    "name": "Eli Raridon",
-    "pos": "TE",
-    "team": "NE",
-    "owned": 5.1
-  },
-  {
-    "id": 2973405,
-    "name": "Kalif Raymond",
-    "pos": "WR",
-    "team": "CHI",
-    "owned": 5.0
+    "owned": 4.9
   },
   {
     "id": 4568263,
     "name": "Ryan Fitzgerald",
     "pos": "K",
     "team": "CAR",
-    "owned": 4.9
+    "owned": 4.8
+  },
+  {
+    "id": 4831959,
+    "name": "Eli Raridon",
+    "pos": "TE",
+    "team": "NE",
+    "owned": 4.6
   },
   {
     "id": 4686468,
     "name": "Seth McGowan",
     "pos": "RB",
     "team": "IND",
-    "owned": 4.8
+    "owned": 4.5
   },
   {
     "id": 4360238,
     "name": "Dameon Pierce",
     "pos": "RB",
     "team": "PHI",
-    "owned": 4.6
+    "owned": 4.5
+  },
+  {
+    "id": 16339,
+    "name": "Brandon McManus",
+    "pos": "K",
+    "team": "LAR",
+    "owned": 4.4
+  },
+  {
+    "id": 4427728,
+    "name": "Bam Knight",
+    "pos": "RB",
+    "team": "ARI",
+    "owned": 4.2
   },
   {
     "id": 3124084,
     "name": "Joey Slye",
     "pos": "K",
     "team": "TEN",
-    "owned": 4.4
+    "owned": 4.2
   },
   {
     "id": 4429013,
     "name": "Tank Bigsby",
     "pos": "RB",
     "team": "PHI",
-    "owned": 4.3
-  },
-  {
-    "id": 4430802,
-    "name": "Darnell Washington",
-    "pos": "TE",
-    "team": "PIT",
-    "owned": 4.2
-  },
-  {
-    "id": 4360516,
-    "name": "Tyrone Tracy Jr.",
-    "pos": "RB",
-    "team": "NYG",
-    "owned": 4.2
+    "owned": 4.1
   },
   {
     "id": 3925357,
@@ -2296,52 +2296,66 @@
     "owned": 4.1
   },
   {
+    "id": 4430802,
+    "name": "Darnell Washington",
+    "pos": "TE",
+    "team": "PIT",
+    "owned": 4.0
+  },
+  {
+    "id": 4360516,
+    "name": "Tyrone Tracy Jr.",
+    "pos": "RB",
+    "team": "NYG",
+    "owned": 4.0
+  },
+  {
+    "id": -16018,
+    "name": "Saints D/ST",
+    "pos": "D/ST",
+    "team": "NO",
+    "owned": 3.7
+  },
+  {
     "id": 3116406,
     "name": "Tyreek Hill",
     "pos": "WR",
     "team": "None",
-    "owned": 4.0
-  },
-  {
-    "id": 4685504,
-    "name": "Sam Roush",
-    "pos": "TE",
-    "team": "CHI",
-    "owned": 3.8
+    "owned": 3.7
   },
   {
     "id": 4870847,
     "name": "Ja'Kobi Lane",
     "pos": "WR",
     "team": "BAL",
-    "owned": 3.7
-  },
-  {
-    "id": 5125875,
-    "name": "Ethan Evans",
-    "pos": "P",
-    "team": "LAR",
-    "owned": 3.7
-  },
-  {
-    "id": 4427728,
-    "name": "Bam Knight",
-    "pos": "RB",
-    "team": "ARI",
-    "owned": 3.7
-  },
-  {
-    "id": 4599739,
-    "name": "Kendre Miller",
-    "pos": "RB",
-    "team": "DAL",
-    "owned": 3.5
+    "owned": 3.6
   },
   {
     "id": 4808766,
     "name": "Mason Taylor",
     "pos": "TE",
     "team": "NYJ",
+    "owned": 3.6
+  },
+  {
+    "id": 5125875,
+    "name": "Ethan Evans",
+    "pos": "P",
+    "team": "LAR",
+    "owned": 3.5
+  },
+  {
+    "id": 4685504,
+    "name": "Sam Roush",
+    "pos": "TE",
+    "team": "CHI",
+    "owned": 3.5
+  },
+  {
+    "id": 4599739,
+    "name": "Kendre Miller",
+    "pos": "RB",
+    "team": "DAL",
     "owned": 3.4
   },
   {
@@ -2352,53 +2366,46 @@
     "owned": 3.4
   },
   {
-    "id": -16018,
-    "name": "Saints D/ST",
-    "pos": "D/ST",
-    "team": "NO",
-    "owned": 3.3
-  },
-  {
     "id": 4360797,
     "name": "Tutu Atwell",
     "pos": "WR",
     "team": "LAR",
-    "owned": 3.3
+    "owned": 3.2
   },
   {
     "id": 4429022,
     "name": "Kayshon Boutte",
     "pos": "WR",
     "team": "HOU",
-    "owned": 3.2
+    "owned": 3.1
   },
   {
     "id": 4431492,
     "name": "Roman Wilson",
     "pos": "WR",
     "team": "PIT",
-    "owned": 3.1
+    "owned": 3.0
   },
   {
     "id": 3915411,
     "name": "Ty Johnson",
     "pos": "RB",
     "team": "BUF",
-    "owned": 2.9
+    "owned": 2.8
   },
   {
-    "id": 4240391,
-    "name": "Tommy DeVito",
+    "id": 4426339,
+    "name": "Spencer Rattler",
     "pos": "QB",
-    "team": "NE",
-    "owned": 2.8
+    "team": "NO",
+    "owned": 2.7
   },
   {
     "id": 3924327,
     "name": "Drew Lock",
     "pos": "QB",
     "team": "SEA",
-    "owned": 2.8
+    "owned": 2.7
   },
   {
     "id": 4586312,
@@ -2408,24 +2415,24 @@
     "owned": 2.7
   },
   {
-    "id": 4431545,
-    "name": "Will Shipley",
-    "pos": "RB",
-    "team": "PHI",
-    "owned": 2.7
-  },
-  {
     "id": 4686612,
     "name": "Tre' Harris",
     "pos": "WR",
     "team": "LAC",
-    "owned": 2.7
+    "owned": 2.6
   },
   {
-    "id": 4819231,
-    "name": "Kaleb Johnson",
+    "id": 4240391,
+    "name": "Tommy DeVito",
+    "pos": "QB",
+    "team": "NE",
+    "owned": 2.6
+  },
+  {
+    "id": 4431545,
+    "name": "Will Shipley",
     "pos": "RB",
-    "team": "GB",
+    "team": "PHI",
     "owned": 2.6
   },
   {
@@ -2433,13 +2440,20 @@
     "name": "Dawson Knox",
     "pos": "TE",
     "team": "BUF",
-    "owned": 2.6
+    "owned": 2.5
   },
   {
-    "id": 16339,
-    "name": "Brandon McManus",
-    "pos": "K",
+    "id": 4240545,
+    "name": "Bryce Baringer",
+    "pos": "P",
     "team": "LAR",
+    "owned": 2.5
+  },
+  {
+    "id": 4819231,
+    "name": "Kaleb Johnson",
+    "pos": "RB",
+    "team": "GB",
     "owned": 2.5
   },
   {
@@ -2454,27 +2468,6 @@
     "name": "Mac Jones",
     "pos": "QB",
     "team": "SF",
-    "owned": 2.4
-  },
-  {
-    "id": 4240545,
-    "name": "Bryce Baringer",
-    "pos": "P",
-    "team": "LAR",
-    "owned": 2.4
-  },
-  {
-    "id": 4431268,
-    "name": "Chimere Dike",
-    "pos": "WR",
-    "team": "TEN",
-    "owned": 2.4
-  },
-  {
-    "id": 4368003,
-    "name": "Andrei Iosivas",
-    "pos": "WR",
-    "team": "CIN",
     "owned": 2.3
   },
   {
@@ -2489,14 +2482,7 @@
     "name": "Evan Engram",
     "pos": "TE",
     "team": "DEN",
-    "owned": 2.3
-  },
-  {
-    "id": 4362478,
-    "name": "Emari Demercado",
-    "pos": "RB",
-    "team": "HOU",
-    "owned": 2.3
+    "owned": 2.2
   },
   {
     "id": 4429501,
@@ -2506,10 +2492,10 @@
     "owned": 2.2
   },
   {
-    "id": 4426339,
-    "name": "Spencer Rattler",
-    "pos": "QB",
-    "team": "NO",
+    "id": 4431268,
+    "name": "Chimere Dike",
+    "pos": "WR",
+    "team": "TEN",
     "owned": 2.2
   },
   {
@@ -2517,20 +2503,41 @@
     "name": "Gunnar Helm",
     "pos": "TE",
     "team": "TEN",
+    "owned": 2.2
+  },
+  {
+    "id": 4362478,
+    "name": "Emari Demercado",
+    "pos": "RB",
+    "team": "HOU",
     "owned": 2.1
   },
   {
-    "id": 3116385,
-    "name": "Joe Mixon",
+    "id": 4368003,
+    "name": "Andrei Iosivas",
+    "pos": "WR",
+    "team": "CIN",
+    "owned": 2.1
+  },
+  {
+    "id": 4685246,
+    "name": "Kaytron Allen",
     "pos": "RB",
-    "team": "None",
+    "team": "MIA",
+    "owned": 2.1
+  },
+  {
+    "id": 4429939,
+    "name": "Jawhar Jordan",
+    "pos": "RB",
+    "team": "HOU",
     "owned": 2.0
   },
   {
-    "id": 3886598,
-    "name": "Jauan Jennings",
-    "pos": "WR",
-    "team": "None",
+    "id": 3123052,
+    "name": "Michael Badgley",
+    "pos": "K",
+    "team": "PIT",
     "owned": 1.9
   },
   {
@@ -2548,6 +2555,13 @@
     "owned": 1.9
   },
   {
+    "id": 3886598,
+    "name": "Jauan Jennings",
+    "pos": "WR",
+    "team": "None",
+    "owned": 1.9
+  },
+  {
     "id": -16010,
     "name": "Titans D/ST",
     "pos": "D/ST",
@@ -2555,17 +2569,10 @@
     "owned": 1.9
   },
   {
-    "id": 3045147,
-    "name": "James Conner",
+    "id": 3116385,
+    "name": "Joe Mixon",
     "pos": "RB",
-    "team": "ARI",
-    "owned": 1.8
-  },
-  {
-    "id": -16022,
-    "name": "Cardinals D/ST",
-    "pos": "D/ST",
-    "team": "ARI",
+    "team": "None",
     "owned": 1.8
   },
   {
@@ -2576,17 +2583,31 @@
     "owned": 1.8
   },
   {
+    "id": 3045147,
+    "name": "James Conner",
+    "pos": "RB",
+    "team": "ARI",
+    "owned": 1.8
+  },
+  {
+    "id": 4428512,
+    "name": "Kedon Slovis",
+    "pos": "QB",
+    "team": "ARI",
+    "owned": 1.7
+  },
+  {
+    "id": -16022,
+    "name": "Cardinals D/ST",
+    "pos": "D/ST",
+    "team": "ARI",
+    "owned": 1.7
+  },
+  {
     "id": 4384852,
     "name": "Dohnte Meyers",
     "pos": "WR",
     "team": "CIN",
-    "owned": 1.6
-  },
-  {
-    "id": 4603186,
-    "name": "Jack Bech",
-    "pos": "WR",
-    "team": "LV",
     "owned": 1.6
   },
   {
@@ -2597,38 +2618,31 @@
     "owned": 1.6
   },
   {
-    "id": 4429939,
-    "name": "Jawhar Jordan",
-    "pos": "RB",
-    "team": "HOU",
-    "owned": 1.6
-  },
-  {
     "id": 4877706,
     "name": "Jayden Higgins",
     "pos": "WR",
     "team": "HOU",
-    "owned": 1.6
+    "owned": 1.5
+  },
+  {
+    "id": 4603186,
+    "name": "Jack Bech",
+    "pos": "WR",
+    "team": "LV",
+    "owned": 1.5
   },
   {
     "id": -16001,
     "name": "Falcons D/ST",
     "pos": "D/ST",
     "team": "ATL",
-    "owned": 1.5
+    "owned": 1.4
   },
   {
     "id": 4429835,
     "name": "George Holani",
     "pos": "RB",
     "team": "SEA",
-    "owned": 1.4
-  },
-  {
-    "id": 15153,
-    "name": "Johnny Hekker",
-    "pos": "P",
-    "team": "None",
     "owned": 1.4
   },
   {
@@ -2639,10 +2653,10 @@
     "owned": 1.4
   },
   {
-    "id": 4428512,
-    "name": "Kedon Slovis",
-    "pos": "QB",
-    "team": "ARI",
+    "id": 15153,
+    "name": "Johnny Hekker",
+    "pos": "P",
+    "team": "None",
     "owned": 1.4
   },
   {
@@ -2653,17 +2667,17 @@
     "owned": 1.3
   },
   {
-    "id": 4608810,
-    "name": "Tez Johnson",
-    "pos": "WR",
-    "team": "TB",
-    "owned": 1.3
-  },
-  {
     "id": 4430656,
     "name": "Myles Price",
     "pos": "WR",
     "team": "MIN",
+    "owned": 1.3
+  },
+  {
+    "id": 4608810,
+    "name": "Tez Johnson",
+    "pos": "WR",
+    "team": "TB",
     "owned": 1.3
   },
   {
@@ -2688,11 +2702,18 @@
     "owned": 1.1
   },
   {
-    "id": 4685246,
-    "name": "Kaytron Allen",
-    "pos": "RB",
-    "team": "MIA",
-    "owned": 1.1
+    "id": 4569923,
+    "name": "Andy Borregales",
+    "pos": "K",
+    "team": "NE",
+    "owned": 1.0
+  },
+  {
+    "id": 4869132,
+    "name": "Reggie Virgil",
+    "pos": "WR",
+    "team": "ARI",
+    "owned": 1.0
   },
   {
     "id": 4869961,
@@ -2723,13 +2744,6 @@
     "owned": 1.0
   },
   {
-    "id": 4040655,
-    "name": "Darnell Mooney",
-    "pos": "WR",
-    "team": "NYG",
-    "owned": 1.0
-  },
-  {
     "id": 4870612,
     "name": "Zachariah Branch",
     "pos": "WR",
@@ -2744,24 +2758,38 @@
     "owned": 1.0
   },
   {
-    "id": 4569923,
-    "name": "Andy Borregales",
-    "pos": "K",
-    "team": "NE",
+    "id": 3054212,
+    "name": "Jonnu Smith",
+    "pos": "TE",
+    "team": "GB",
     "owned": 1.0
   },
   {
-    "id": 4431353,
-    "name": "Xavier Restrepo",
+    "id": 4040655,
+    "name": "Darnell Mooney",
     "pos": "WR",
-    "team": "TEN",
-    "owned": 1.0
+    "team": "NYG",
+    "owned": 0.9
   },
   {
     "id": 3895856,
     "name": "Christian Kirk",
     "pos": "WR",
     "team": "SF",
+    "owned": 0.9
+  },
+  {
+    "id": 4431353,
+    "name": "Xavier Restrepo",
+    "pos": "WR",
+    "team": "TEN",
+    "owned": 0.9
+  },
+  {
+    "id": 14012,
+    "name": "Andy Dalton",
+    "pos": "QB",
+    "team": "ATL",
     "owned": 0.9
   },
   {
@@ -2783,41 +2811,13 @@
     "name": "Pierre Strong Jr.",
     "pos": "RB",
     "team": "None",
-    "owned": 0.9
+    "owned": 0.8
   },
   {
     "id": 4241555,
     "name": "Elijah Mitchell",
     "pos": "RB",
     "team": "None",
-    "owned": 0.9
-  },
-  {
-    "id": 4869132,
-    "name": "Reggie Virgil",
-    "pos": "WR",
-    "team": "ARI",
-    "owned": 0.8
-  },
-  {
-    "id": 4433971,
-    "name": "Kyle McCord",
-    "pos": "QB",
-    "team": "MIA",
-    "owned": 0.8
-  },
-  {
-    "id": 14012,
-    "name": "Andy Dalton",
-    "pos": "QB",
-    "team": "ATL",
-    "owned": 0.8
-  },
-  {
-    "id": 3054212,
-    "name": "Jonnu Smith",
-    "pos": "TE",
-    "team": "GB",
     "owned": 0.8
   },
   {
@@ -2825,13 +2825,20 @@
     "name": "Marcus Mariota",
     "pos": "QB",
     "team": "WSH",
-    "owned": 0.8
+    "owned": 0.7
   },
   {
     "id": 4695404,
     "name": "Isaiah Davis",
     "pos": "RB",
     "team": "NYJ",
+    "owned": 0.7
+  },
+  {
+    "id": 4433971,
+    "name": "Kyle McCord",
+    "pos": "QB",
+    "team": "MIA",
     "owned": 0.7
   },
   {
@@ -2856,11 +2863,25 @@
     "owned": 0.7
   },
   {
+    "id": 4429684,
+    "name": "Anthony Gould",
+    "pos": "WR",
+    "team": "IND",
+    "owned": 0.7
+  },
+  {
     "id": 4912218,
     "name": "Cyrus Allen",
     "pos": "WR",
     "team": "KC",
     "owned": 0.7
+  },
+  {
+    "id": 3051889,
+    "name": "Laquon Treadwell",
+    "pos": "WR",
+    "team": "IND",
+    "owned": 0.6
   },
   {
     "id": 4686248,
@@ -2877,10 +2898,17 @@
     "owned": 0.6
   },
   {
-    "id": 3051889,
-    "name": "Laquon Treadwell",
+    "id": 3051909,
+    "name": "Daniel Carlson",
+    "pos": "K",
+    "team": "MIA",
+    "owned": 0.6
+  },
+  {
+    "id": 4431466,
+    "name": "Jordan Watkins",
     "pos": "WR",
-    "team": "IND",
+    "team": "SF",
     "owned": 0.6
   },
   {
@@ -2891,10 +2919,10 @@
     "owned": 0.6
   },
   {
-    "id": 3051909,
-    "name": "Daniel Carlson",
-    "pos": "K",
-    "team": "MIA",
+    "id": 4383429,
+    "name": "Jacob Saylors",
+    "pos": "RB",
+    "team": "DET",
     "owned": 0.6
   },
   {
@@ -2902,14 +2930,14 @@
     "name": "Charlie Smyth",
     "pos": "K",
     "team": "NO",
-    "owned": 0.6
+    "owned": 0.5
   },
   {
-    "id": 4431466,
-    "name": "Jordan Watkins",
+    "id": 4686472,
+    "name": "Marvin Mims Jr.",
     "pos": "WR",
-    "team": "SF",
-    "owned": 0.6
+    "team": "DEN",
+    "owned": 0.5
   },
   {
     "id": 4685555,
@@ -2926,24 +2954,10 @@
     "owned": 0.5
   },
   {
-    "id": 4686472,
-    "name": "Marvin Mims Jr.",
-    "pos": "WR",
-    "team": "DEN",
-    "owned": 0.5
-  },
-  {
     "id": 4259619,
     "name": "Blake Grupe",
     "pos": "K",
     "team": "LAR",
-    "owned": 0.5
-  },
-  {
-    "id": 4429684,
-    "name": "Anthony Gould",
-    "pos": "WR",
-    "team": "IND",
     "owned": 0.5
   },
   {
@@ -2954,17 +2968,17 @@
     "owned": 0.5
   },
   {
-    "id": 4708049,
-    "name": "Gavin Bartholomew",
-    "pos": "TE",
-    "team": "MIN",
+    "id": 4889929,
+    "name": "Quinn Ewers",
+    "pos": "QB",
+    "team": "JAX",
     "owned": 0.5
   },
   {
-    "id": 4571597,
-    "name": "Matthew Hayball",
-    "pos": "P",
-    "team": "None",
+    "id": 4685397,
+    "name": "Jordan James",
+    "pos": "RB",
+    "team": "SF",
     "owned": 0.4
   },
   {
@@ -2975,17 +2989,10 @@
     "owned": 0.4
   },
   {
-    "id": 4685397,
-    "name": "Jordan James",
-    "pos": "RB",
-    "team": "SF",
-    "owned": 0.4
-  },
-  {
-    "id": 4694237,
-    "name": "Max Hurleman",
-    "pos": "WR",
-    "team": "PIT",
+    "id": 4708049,
+    "name": "Gavin Bartholomew",
+    "pos": "TE",
+    "team": "MIN",
     "owned": 0.4
   },
   {
@@ -3010,6 +3017,20 @@
     "owned": 0.4
   },
   {
+    "id": 4571597,
+    "name": "Matthew Hayball",
+    "pos": "P",
+    "team": "None",
+    "owned": 0.4
+  },
+  {
+    "id": 4694237,
+    "name": "Max Hurleman",
+    "pos": "WR",
+    "team": "PIT",
+    "owned": 0.4
+  },
+  {
     "id": 4596472,
     "name": "Jalon Daniels",
     "pos": "QB",
@@ -3017,37 +3038,9 @@
     "owned": 0.4
   },
   {
-    "id": 4613202,
-    "name": "Kyle Williams",
-    "pos": "WR",
-    "team": "NE",
-    "owned": 0.4
-  },
-  {
     "id": 4035671,
     "name": "Tyler Huntley",
     "pos": "QB",
-    "team": "BAL",
-    "owned": 0.4
-  },
-  {
-    "id": 16863,
-    "name": "Pat O'Donnell",
-    "pos": "P",
-    "team": "None",
-    "owned": 0.4
-  },
-  {
-    "id": 4243315,
-    "name": "Salvon Ahmed",
-    "pos": "RB",
-    "team": "CHI",
-    "owned": 0.4
-  },
-  {
-    "id": 4243371,
-    "name": "Riley Patterson",
-    "pos": "K",
     "team": "BAL",
     "owned": 0.4
   },
@@ -3059,10 +3052,10 @@
     "owned": 0.4
   },
   {
-    "id": 17475,
-    "name": "Michael Palardy",
-    "pos": "P",
-    "team": "None",
+    "id": 4613202,
+    "name": "Kyle Williams",
+    "pos": "WR",
+    "team": "NE",
     "owned": 0.4
   },
   {
@@ -3073,36 +3066,64 @@
     "owned": 0.4
   },
   {
+    "id": 16863,
+    "name": "Pat O'Donnell",
+    "pos": "P",
+    "team": "None",
+    "owned": 0.4
+  },
+  {
+    "id": 17475,
+    "name": "Michael Palardy",
+    "pos": "P",
+    "team": "None",
+    "owned": 0.4
+  },
+  {
     "id": 4880048,
     "name": "James Burnip",
     "pos": "P",
     "team": "None",
-    "owned": 0.4
+    "owned": 0.3
+  },
+  {
+    "id": 4243371,
+    "name": "Riley Patterson",
+    "pos": "K",
+    "team": "WSH",
+    "owned": 0.3
   },
   {
     "id": 4722893,
     "name": "Jaleel McLaughlin",
     "pos": "RB",
-    "team": "LAC",
-    "owned": 0.4
-  },
-  {
-    "id": 3043237,
-    "name": "Matt Haack",
-    "pos": "P",
     "team": "None",
     "owned": 0.3
   },
   {
-    "id": 4367567,
-    "name": "Julius Chestnut",
+    "id": 4566158,
+    "name": "Ben Sauls",
+    "pos": "K",
+    "team": "NYG",
+    "owned": 0.3
+  },
+  {
+    "id": 4243315,
+    "name": "Salvon Ahmed",
     "pos": "RB",
-    "team": "TEN",
+    "team": "CHI",
     "owned": 0.3
   },
   {
     "id": 3936185,
     "name": "Jamie Gillan",
+    "pos": "P",
+    "team": "None",
+    "owned": 0.3
+  },
+  {
+    "id": 3043237,
+    "name": "Matt Haack",
     "pos": "P",
     "team": "None",
     "owned": 0.3
@@ -3115,10 +3136,10 @@
     "owned": 0.3
   },
   {
-    "id": 4383429,
-    "name": "Jacob Saylors",
-    "pos": "RB",
-    "team": "DET",
+    "id": 4256051,
+    "name": "Ryan Stonehouse",
+    "pos": "P",
+    "team": "None",
     "owned": 0.3
   },
   {
@@ -3129,10 +3150,10 @@
     "owned": 0.3
   },
   {
-    "id": 4256051,
-    "name": "Ryan Stonehouse",
-    "pos": "P",
-    "team": "None",
+    "id": 4367567,
+    "name": "Julius Chestnut",
+    "pos": "RB",
+    "team": "TEN",
     "owned": 0.3
   },
   {
@@ -3147,13 +3168,6 @@
     "name": "Tua Tagovailoa",
     "pos": "QB",
     "team": "None",
-    "owned": 0.3
-  },
-  {
-    "id": 4429676,
-    "name": "Tyler Goodson",
-    "pos": "RB",
-    "team": "DAL",
     "owned": 0.3
   },
   {
@@ -3178,10 +3192,10 @@
     "owned": 0.3
   },
   {
-    "id": 4249417,
-    "name": "Jalen Tolbert",
-    "pos": "WR",
-    "team": "MIA",
+    "id": 4240472,
+    "name": "Noah Gray",
+    "pos": "TE",
+    "team": "KC",
     "owned": 0.3
   },
   {
@@ -3192,10 +3206,17 @@
     "owned": 0.3
   },
   {
-    "id": 4431280,
-    "name": "Troy Franklin",
+    "id": 4429676,
+    "name": "Tyler Goodson",
+    "pos": "RB",
+    "team": "DAL",
+    "owned": 0.3
+  },
+  {
+    "id": 4249417,
+    "name": "Jalen Tolbert",
     "pos": "WR",
-    "team": "DEN",
+    "team": "MIA",
     "owned": 0.3
   },
   {
@@ -3213,16 +3234,16 @@
     "owned": 0.3
   },
   {
-    "id": 4242433,
-    "name": "Joshua Palmer",
+    "id": 4431280,
+    "name": "Troy Franklin",
     "pos": "WR",
-    "team": "BUF",
+    "team": "DEN",
     "owned": 0.2
   },
   {
-    "id": 4240472,
-    "name": "Noah Gray",
-    "pos": "TE",
+    "id": 4362887,
+    "name": "Justin Fields",
+    "pos": "QB",
     "team": "KC",
     "owned": 0.2
   },
@@ -3234,10 +3255,10 @@
     "owned": 0.2
   },
   {
-    "id": 4362887,
-    "name": "Justin Fields",
-    "pos": "QB",
-    "team": "KC",
+    "id": 4242433,
+    "name": "Joshua Palmer",
+    "pos": "WR",
+    "team": "BUF",
     "owned": 0.2
   },
   {
@@ -3269,6 +3290,13 @@
     "owned": 0.2
   },
   {
+    "id": 4685522,
+    "name": "Ty Simpson",
+    "pos": "QB",
+    "team": "LAR",
+    "owned": 0.2
+  },
+  {
     "id": 4426948,
     "name": "Luke McCaffrey",
     "pos": "WR",
@@ -3283,10 +3311,10 @@
     "owned": 0.2
   },
   {
-    "id": 4685522,
-    "name": "Ty Simpson",
-    "pos": "QB",
-    "team": "LAR",
+    "id": 4258197,
+    "name": "Brad Robbins",
+    "pos": "P",
+    "team": "None",
     "owned": 0.2
   },
   {
@@ -3311,6 +3339,27 @@
     "owned": 0.2
   },
   {
+    "id": 4683153,
+    "name": "Skyler Bell",
+    "pos": "WR",
+    "team": "BUF",
+    "owned": 0.2
+  },
+  {
+    "id": 4433959,
+    "name": "Ben Yurosek",
+    "pos": "TE",
+    "team": "MIN",
+    "owned": 0.2
+  },
+  {
+    "id": 4240128,
+    "name": "Trenton Gill",
+    "pos": "P",
+    "team": "None",
+    "owned": 0.2
+  },
+  {
     "id": 4685279,
     "name": "Jaydon Blue",
     "pos": "RB",
@@ -3322,55 +3371,6 @@
     "name": "Jalen Royals",
     "pos": "WR",
     "team": "KC",
-    "owned": 0.2
-  },
-  {
-    "id": 4683153,
-    "name": "Skyler Bell",
-    "pos": "WR",
-    "team": "BUF",
-    "owned": 0.2
-  },
-  {
-    "id": 4605951,
-    "name": "CJ Daniels",
-    "pos": "WR",
-    "team": "LAR",
-    "owned": 0.2
-  },
-  {
-    "id": 4565185,
-    "name": "Tai Felton",
-    "pos": "WR",
-    "team": "MIN",
-    "owned": 0.2
-  },
-  {
-    "id": 4698597,
-    "name": "Barion Brown",
-    "pos": "WR",
-    "team": "NO",
-    "owned": 0.2
-  },
-  {
-    "id": 4258197,
-    "name": "Brad Robbins",
-    "pos": "P",
-    "team": "None",
-    "owned": 0.2
-  },
-  {
-    "id": 4061956,
-    "name": "Ashton Dulin",
-    "pos": "WR",
-    "team": "IND",
-    "owned": 0.2
-  },
-  {
-    "id": 4035886,
-    "name": "Khalil Herbert",
-    "pos": "RB",
-    "team": "ATL",
     "owned": 0.2
   },
   {
@@ -3388,17 +3388,38 @@
     "owned": 0.2
   },
   {
-    "id": 4240128,
-    "name": "Trenton Gill",
-    "pos": "P",
-    "team": "None",
+    "id": 4605951,
+    "name": "CJ Daniels",
+    "pos": "WR",
+    "team": "LAR",
     "owned": 0.2
   },
   {
-    "id": 4683243,
-    "name": "Mitchell Evans",
-    "pos": "TE",
-    "team": "CAR",
+    "id": 4698597,
+    "name": "Barion Brown",
+    "pos": "WR",
+    "team": "NO",
+    "owned": 0.2
+  },
+  {
+    "id": 4035886,
+    "name": "Khalil Herbert",
+    "pos": "RB",
+    "team": "ATL",
+    "owned": 0.2
+  },
+  {
+    "id": 4565185,
+    "name": "Tai Felton",
+    "pos": "WR",
+    "team": "MIN",
+    "owned": 0.2
+  },
+  {
+    "id": 4061956,
+    "name": "Ashton Dulin",
+    "pos": "WR",
+    "team": "IND",
     "owned": 0.2
   },
   {
@@ -3409,17 +3430,10 @@
     "owned": 0.2
   },
   {
-    "id": 4874509,
-    "name": "DJ Giddens",
-    "pos": "RB",
-    "team": "IND",
-    "owned": 0.2
-  },
-  {
-    "id": 4566158,
-    "name": "Ben Sauls",
-    "pos": "K",
-    "team": "NYG",
+    "id": 4683243,
+    "name": "Mitchell Evans",
+    "pos": "TE",
+    "team": "CAR",
     "owned": 0.2
   },
   {
@@ -3444,17 +3458,17 @@
     "owned": 0.2
   },
   {
-    "id": 4879276,
-    "name": "Bryce Lance",
-    "pos": "WR",
-    "team": "NO",
+    "id": 4874509,
+    "name": "DJ Giddens",
+    "pos": "RB",
+    "team": "IND",
     "owned": 0.2
   },
   {
     "id": 3916945,
     "name": "Darius Slayton",
     "pos": "WR",
-    "team": "None",
+    "team": "MIN",
     "owned": 0.2
   },
   {
@@ -3496,7 +3510,7 @@
     "id": 4039050,
     "name": "Devin Duvernay",
     "pos": "WR",
-    "team": "None",
+    "team": "BAL",
     "owned": 0.1
   },
   {
@@ -3511,6 +3525,13 @@
     "name": "Tyler Badie",
     "pos": "RB",
     "team": "DEN",
+    "owned": 0.1
+  },
+  {
+    "id": 4879276,
+    "name": "Bryce Lance",
+    "pos": "WR",
+    "team": "NO",
     "owned": 0.1
   },
   {
@@ -3549,13 +3570,6 @@
     "owned": 0.1
   },
   {
-    "id": 4696882,
-    "name": "Devontez Walker",
-    "pos": "WR",
-    "team": "BAL",
-    "owned": 0.1
-  },
-  {
     "id": 4035537,
     "name": "Kene Nwangwu",
     "pos": "RB",
@@ -3567,20 +3581,6 @@
     "name": "Theo Johnson",
     "pos": "TE",
     "team": "NYG",
-    "owned": 0.1
-  },
-  {
-    "id": 4429202,
-    "name": "Israel Abanikanda",
-    "pos": "RB",
-    "team": "DAL",
-    "owned": 0.1
-  },
-  {
-    "id": 3917914,
-    "name": "Olamide Zaccheaus",
-    "pos": "WR",
-    "team": "ATL",
     "owned": 0.1
   },
   {
@@ -3598,10 +3598,17 @@
     "owned": 0.1
   },
   {
-    "id": 4690013,
-    "name": "Rasheen Ali",
+    "id": 4429202,
+    "name": "Israel Abanikanda",
     "pos": "RB",
-    "team": "BAL",
+    "team": "DAL",
+    "owned": 0.1
+  },
+  {
+    "id": 3917914,
+    "name": "Olamide Zaccheaus",
+    "pos": "WR",
+    "team": "ATL",
     "owned": 0.1
   },
   {
@@ -3612,17 +3619,10 @@
     "owned": 0.1
   },
   {
-    "id": 11394,
-    "name": "Josh Johnson",
-    "pos": "QB",
-    "team": "ARI",
-    "owned": 0.1
-  },
-  {
-    "id": 4361577,
-    "name": "Dyami Brown",
+    "id": 4696882,
+    "name": "Devontez Walker",
     "pos": "WR",
-    "team": "WSH",
+    "team": "BAL",
     "owned": 0.1
   },
   {
@@ -3644,6 +3644,13 @@
     "name": "Ronnie Rivers",
     "pos": "RB",
     "team": "LAR",
+    "owned": 0.1
+  },
+  {
+    "id": 4690013,
+    "name": "Rasheen Ali",
+    "pos": "RB",
+    "team": "BAL",
     "owned": 0.1
   },
   {
@@ -3682,10 +3689,17 @@
     "owned": 0.1
   },
   {
-    "id": 4889929,
-    "name": "Quinn Ewers",
+    "id": 11394,
+    "name": "Josh Johnson",
     "pos": "QB",
-    "team": "JAX",
+    "team": "ARI",
+    "owned": 0.1
+  },
+  {
+    "id": 4361577,
+    "name": "Dyami Brown",
+    "pos": "WR",
+    "team": "WSH",
     "owned": 0.1
   },
   {
@@ -3696,10 +3710,10 @@
     "owned": 0.1
   },
   {
-    "id": 4808759,
-    "name": "Camden Brown",
+    "id": 4372716,
+    "name": "Nikko Remigio",
     "pos": "WR",
-    "team": "DAL",
+    "team": "HOU",
     "owned": 0.1
   },
   {
@@ -3738,6 +3752,13 @@
     "owned": 0.1
   },
   {
+    "id": 4833029,
+    "name": "Max Klare",
+    "pos": "TE",
+    "team": "LAR",
+    "owned": 0.1
+  },
+  {
     "id": 5085189,
     "name": "Jack Endries",
     "pos": "TE",
@@ -3752,6 +3773,13 @@
     "owned": 0.1
   },
   {
+    "id": 4808759,
+    "name": "Camden Brown",
+    "pos": "WR",
+    "team": "DAL",
+    "owned": 0.1
+  },
+  {
     "id": 4567096,
     "name": "John Metchie III",
     "pos": "WR",
@@ -3763,13 +3791,6 @@
     "name": "Erick All Jr.",
     "pos": "TE",
     "team": "CIN",
-    "owned": 0.1
-  },
-  {
-    "id": 4372716,
-    "name": "Nikko Remigio",
-    "pos": "WR",
-    "team": "HOU",
     "owned": 0.1
   },
   {
@@ -3808,45 +3829,17 @@
     "owned": 0.1
   },
   {
-    "id": 4709392,
-    "name": "Anthony Tyus III",
-    "pos": "RB",
-    "team": "CAR",
-    "owned": 0.1
-  },
-  {
-    "id": 5092508,
-    "name": "Colbie Young",
-    "pos": "WR",
-    "team": "CIN",
-    "owned": 0.1
-  },
-  {
-    "id": 4833029,
-    "name": "Max Klare",
+    "id": 4876132,
+    "name": "Josh Cuevas",
     "pos": "TE",
-    "team": "LAR",
-    "owned": 0.1
-  },
-  {
-    "id": 3948283,
-    "name": "Stephen Carlson",
-    "pos": "TE",
-    "team": "CHI",
-    "owned": 0.1
-  },
-  {
-    "id": 3059915,
-    "name": "Kareem Hunt",
-    "pos": "RB",
-    "team": "None",
+    "team": "BAL",
     "owned": 0.1
   },
   {
     "id": 4039057,
     "name": "Lil'Jordan Humphrey",
     "pos": "WR",
-    "team": "None",
+    "team": "DEN",
     "owned": 0.1
   },
   {
@@ -3871,10 +3864,17 @@
     "owned": 0.1
   },
   {
-    "id": 4429020,
-    "name": "DJ Uiagalelei",
-    "pos": "QB",
-    "team": "LAC",
+    "id": 4709392,
+    "name": "Anthony Tyus III",
+    "pos": "RB",
+    "team": "CAR",
+    "owned": 0.1
+  },
+  {
+    "id": 5092508,
+    "name": "Colbie Young",
+    "pos": "WR",
+    "team": "CIN",
     "owned": 0.1
   },
   {
@@ -3906,10 +3906,10 @@
     "owned": 0.1
   },
   {
-    "id": 4876132,
-    "name": "Josh Cuevas",
-    "pos": "TE",
-    "team": "BAL",
+    "id": 4386544,
+    "name": "Xavier Smith",
+    "pos": "WR",
+    "team": "LAR",
     "owned": 0.1
   },
   {
@@ -3955,6 +3955,13 @@
     "owned": 0.1
   },
   {
+    "id": 3059915,
+    "name": "Kareem Hunt",
+    "pos": "RB",
+    "team": "None",
+    "owned": 0.1
+  },
+  {
     "id": 4573699,
     "name": "Jackson Hawes",
     "pos": "TE",
@@ -3966,6 +3973,20 @@
     "name": "Cody White",
     "pos": "WR",
     "team": "MIN",
+    "owned": 0.1
+  },
+  {
+    "id": 4428532,
+    "name": "Ainias Smith",
+    "pos": "WR",
+    "team": "CAR",
+    "owned": 0.1
+  },
+  {
+    "id": 4429020,
+    "name": "DJ Uiagalelei",
+    "pos": "QB",
+    "team": "LAC",
     "owned": 0.1
   },
   {
@@ -3983,6 +4004,13 @@
     "owned": 0.1
   },
   {
+    "id": 4570738,
+    "name": "Ke'Shawn Williams",
+    "pos": "WR",
+    "team": "ARI",
+    "owned": 0.1
+  },
+  {
     "id": 3892775,
     "name": "Jarrett Stidham",
     "pos": "QB",
@@ -3997,10 +4025,10 @@
     "owned": 0.1
   },
   {
-    "id": 4386544,
-    "name": "Xavier Smith",
-    "pos": "WR",
-    "team": "LAR",
+    "id": 3948283,
+    "name": "Stephen Carlson",
+    "pos": "TE",
+    "team": "CHI",
     "owned": 0.1
   },
   {
@@ -4008,13 +4036,6 @@
     "name": "Josh Oliver",
     "pos": "TE",
     "team": "MIN",
-    "owned": 0.1
-  },
-  {
-    "id": 4429582,
-    "name": "Joe Fagnano",
-    "pos": "QB",
-    "team": "BAL",
     "owned": 0.1
   },
   {
@@ -4029,6 +4050,13 @@
     "name": "Greg Desrosiers Jr.",
     "pos": "RB",
     "team": "LAC",
+    "owned": 0.1
+  },
+  {
+    "id": 4241424,
+    "name": "Tylan Wallace",
+    "pos": "WR",
+    "team": "CLE",
     "owned": 0.1
   },
   {
@@ -4102,10 +4130,10 @@
     "owned": 0.1
   },
   {
-    "id": 4570738,
-    "name": "Ke'Shawn Williams",
-    "pos": "WR",
-    "team": "ARI",
+    "id": 3116593,
+    "name": "Dalvin Cook",
+    "pos": "RB",
+    "team": "None",
     "owned": 0.1
   },
   {
@@ -4134,6 +4162,13 @@
     "name": "Will Kacmarek",
     "pos": "TE",
     "team": "MIA",
+    "owned": 0.1
+  },
+  {
+    "id": 4429582,
+    "name": "Joe Fagnano",
+    "pos": "QB",
+    "team": "BAL",
     "owned": 0.1
   },
   {
@@ -4183,13 +4218,6 @@
     "name": "Eric Saubert",
     "pos": "TE",
     "team": "SEA",
-    "owned": 0.1
-  },
-  {
-    "id": 4241424,
-    "name": "Tylan Wallace",
-    "pos": "WR",
-    "team": "CLE",
     "owned": 0.1
   },
   {
@@ -4246,6 +4274,20 @@
     "name": "Connor Heyward",
     "pos": "RB",
     "team": "LV",
+    "owned": 0.1
+  },
+  {
+    "id": 4383440,
+    "name": "Nate Adkins",
+    "pos": "TE",
+    "team": "DEN",
+    "owned": 0.1
+  },
+  {
+    "id": 2468609,
+    "name": "Taysom Hill",
+    "pos": "TE",
+    "team": "None",
     "owned": 0.1
   },
   {
@@ -4312,10 +4354,17 @@
     "owned": 0.0
   },
   {
-    "id": 3116593,
-    "name": "Dalvin Cook",
-    "pos": "RB",
-    "team": "None",
+    "id": 4431346,
+    "name": "Mark Redman",
+    "pos": "TE",
+    "team": "GB",
+    "owned": 0.0
+  },
+  {
+    "id": 4431465,
+    "name": "Behren Morton",
+    "pos": "QB",
+    "team": "NE",
     "owned": 0.0
   },
   {
@@ -4365,6 +4414,13 @@
     "name": "Calvin Austin III",
     "pos": "WR",
     "team": "NYG",
+    "owned": 0.0
+  },
+  {
+    "id": 5097554,
+    "name": "Kameron Johnson",
+    "pos": "WR",
+    "team": "TB",
     "owned": 0.0
   },
   {
@@ -4428,34 +4484,6 @@
     "name": "Trey Lance",
     "pos": "QB",
     "team": "LAC",
-    "owned": 0.0
-  },
-  {
-    "id": 4383440,
-    "name": "Nate Adkins",
-    "pos": "TE",
-    "team": "DEN",
-    "owned": 0.0
-  },
-  {
-    "id": 4428532,
-    "name": "Ainias Smith",
-    "pos": "WR",
-    "team": "CAR",
-    "owned": 0.0
-  },
-  {
-    "id": 4426496,
-    "name": "Cade Stover",
-    "pos": "TE",
-    "team": "HOU",
-    "owned": 0.0
-  },
-  {
-    "id": 2468609,
-    "name": "Taysom Hill",
-    "pos": "TE",
-    "team": "None",
     "owned": 0.0
   },
   {
@@ -4536,24 +4564,10 @@
     "owned": 0.0
   },
   {
-    "id": 4431346,
-    "name": "Mark Redman",
-    "pos": "TE",
-    "team": "GB",
-    "owned": 0.0
-  },
-  {
     "id": 4257188,
     "name": "Charlie Jones",
     "pos": "WR",
     "team": "None",
-    "owned": 0.0
-  },
-  {
-    "id": 4431465,
-    "name": "Behren Morton",
-    "pos": "QB",
-    "team": "NE",
     "owned": 0.0
   },
   {
@@ -4620,38 +4634,10 @@
     "owned": 0.0
   },
   {
-    "id": 4421446,
-    "name": "Craig Reynolds",
-    "pos": "RB",
-    "team": "None",
-    "owned": 0.0
-  },
-  {
-    "id": 5097554,
-    "name": "Kameron Johnson",
-    "pos": "WR",
-    "team": "TB",
-    "owned": 0.0
-  },
-  {
     "id": 2531358,
     "name": "Chris Manhertz",
     "pos": "TE",
     "team": "NYG",
-    "owned": 0.0
-  },
-  {
-    "id": 4433959,
-    "name": "Ben Yurosek",
-    "pos": "TE",
-    "team": "MIN",
-    "owned": 0.0
-  },
-  {
-    "id": 4573398,
-    "name": "Max Brosmer",
-    "pos": "QB",
-    "team": "MIN",
     "owned": 0.0
   },
   {
@@ -4708,6 +4694,13 @@
     "name": "Andrew Armstrong",
     "pos": "WR",
     "team": "KC",
+    "owned": 0.0
+  },
+  {
+    "id": 4426496,
+    "name": "Cade Stover",
+    "pos": "TE",
+    "team": "HOU",
     "owned": 0.0
   },
   {
@@ -4921,6 +4914,13 @@
     "owned": 0.0
   },
   {
+    "id": 4685540,
+    "name": "Carsen Ryan",
+    "pos": "TE",
+    "team": "CLE",
+    "owned": 0.0
+  },
+  {
     "id": 4429466,
     "name": "Drake Dabney",
     "pos": "TE",
@@ -4949,9 +4949,9 @@
     "owned": 0.0
   },
   {
-    "id": 3123052,
-    "name": "Michael Badgley",
-    "pos": "K",
+    "id": 4421446,
+    "name": "Craig Reynolds",
+    "pos": "RB",
     "team": "None",
     "owned": 0.0
   },
@@ -4960,6 +4960,13 @@
     "name": "Robert Tonyan",
     "pos": "TE",
     "team": "PIT",
+    "owned": 0.0
+  },
+  {
+    "id": 4241374,
+    "name": "Grant Calcaterra",
+    "pos": "TE",
+    "team": "PHI",
     "owned": 0.0
   },
   {
@@ -5012,6 +5019,13 @@
     "owned": 0.0
   },
   {
+    "id": 4573398,
+    "name": "Max Brosmer",
+    "pos": "QB",
+    "team": "MIN",
+    "owned": 0.0
+  },
+  {
     "id": 12460,
     "name": "Graham Gano",
     "pos": "K",
@@ -5029,7 +5043,7 @@
     "id": 4212909,
     "name": "David Moore",
     "pos": "WR",
-    "team": "None",
+    "team": "CAR",
     "owned": 0.0
   },
   {
@@ -5072,6 +5086,13 @@
     "name": "Jalen Reagor",
     "pos": "WR",
     "team": "MIA",
+    "owned": 0.0
+  },
+  {
+    "id": 4424106,
+    "name": "Gunner Olszewski",
+    "pos": "WR",
+    "team": "NYG",
     "owned": 0.0
   },
   {
@@ -5128,13 +5149,6 @@
     "name": "Aidan O'Connell",
     "pos": "QB",
     "team": "LV",
-    "owned": 0.0
-  },
-  {
-    "id": 4430388,
-    "name": "DeWayne McBride",
-    "pos": "RB",
-    "team": "None",
     "owned": 0.0
   },
   {
@@ -5372,7 +5386,7 @@
     "id": 4431210,
     "name": "Beaux Collins",
     "pos": "WR",
-    "team": "ATL",
+    "team": "None",
     "owned": 0.0
   },
   {
@@ -5386,7 +5400,7 @@
     "id": 4685110,
     "name": "Anthony Smith",
     "pos": "WR",
-    "team": "None",
+    "team": "DAL",
     "owned": 0.0
   },
   {
@@ -5488,13 +5502,6 @@
     "owned": 0.0
   },
   {
-    "id": 4372063,
-    "name": "Ronnie Bell",
-    "pos": "WR",
-    "team": "None",
-    "owned": 0.0
-  },
-  {
     "id": 4372070,
     "name": "Ben VanSumeren",
     "pos": "RB",
@@ -5554,14 +5561,7 @@
     "id": 4683308,
     "name": "Tanner Arkin",
     "pos": "TE",
-    "team": "None",
-    "owned": 0.0
-  },
-  {
-    "id": 4243004,
-    "name": "Jordan Mims",
-    "pos": "RB",
-    "team": "None",
+    "team": "GB",
     "owned": 0.0
   },
   {
@@ -5583,13 +5583,6 @@
     "name": "Robbie Ouzts",
     "pos": "RB",
     "team": "SEA",
-    "owned": 0.0
-  },
-  {
-    "id": 4685540,
-    "name": "Carsen Ryan",
-    "pos": "TE",
-    "team": "CLE",
     "owned": 0.0
   },
   {
@@ -5645,7 +5638,7 @@
     "id": 4036335,
     "name": "Cedrick Wilson Jr.",
     "pos": "WR",
-    "team": "None",
+    "team": "DET",
     "owned": 0.0
   },
   {
@@ -5673,13 +5666,6 @@
     "id": 3886818,
     "name": "Myles Gaskin",
     "pos": "RB",
-    "team": "None",
-    "owned": 0.0
-  },
-  {
-    "id": 16140,
-    "name": "Ryan Griffin",
-    "pos": "QB",
     "team": "None",
     "owned": 0.0
   },
@@ -5782,10 +5768,10 @@
     "owned": 0.0
   },
   {
-    "id": 4241374,
-    "name": "Grant Calcaterra",
-    "pos": "TE",
-    "team": "PHI",
+    "id": 4046676,
+    "name": "Tony Jones Jr.",
+    "pos": "RB",
+    "team": "None",
     "owned": 0.0
   },
   {
@@ -5859,6 +5845,13 @@
     "owned": 0.0
   },
   {
+    "id": 4243537,
+    "name": "Gabe Davis",
+    "pos": "WR",
+    "team": "None",
+    "owned": 0.0
+  },
+  {
     "id": 4360290,
     "name": "Brayden Willis",
     "pos": "TE",
@@ -5908,13 +5901,6 @@
     "owned": 0.0
   },
   {
-    "id": 4249616,
-    "name": "Owen Wright",
-    "pos": "RB",
-    "team": "None",
-    "owned": 0.0
-  },
-  {
     "id": 4249624,
     "name": "Nick Muse",
     "pos": "TE",
@@ -5931,13 +5917,6 @@
   {
     "id": 4372526,
     "name": "Deneric Prince",
-    "pos": "RB",
-    "team": "None",
-    "owned": 0.0
-  },
-  {
-    "id": 4567095,
-    "name": "Keilan Robinson",
     "pos": "RB",
     "team": "None",
     "owned": 0.0
@@ -5974,6 +5953,13 @@
     "id": 4427985,
     "name": "Bub Means",
     "pos": "WR",
+    "team": "None",
+    "owned": 0.0
+  },
+  {
+    "id": 4362452,
+    "name": "Jaret Patterson",
+    "pos": "RB",
     "team": "None",
     "owned": 0.0
   },
@@ -6083,13 +6069,6 @@
     "owned": 0.0
   },
   {
-    "id": 2978109,
-    "name": "Zach Pascal",
-    "pos": "WR",
-    "team": "None",
-    "owned": 0.0
-  },
-  {
     "id": 5208436,
     "name": "Louis Rees-Zammit",
     "pos": "RB",
@@ -6181,6 +6160,13 @@
     "owned": 0.0
   },
   {
+    "id": 3115394,
+    "name": "DJ Chark",
+    "pos": "WR",
+    "team": "None",
+    "owned": 0.0
+  },
+  {
     "id": 4045163,
     "name": "Miles Sanders",
     "pos": "RB",
@@ -6265,13 +6251,6 @@
     "owned": 0.0
   },
   {
-    "id": 4424106,
-    "name": "Gunner Olszewski",
-    "pos": "WR",
-    "team": "NYG",
-    "owned": 0.0
-  },
-  {
     "id": 2574808,
     "name": "Robbie Chosen",
     "pos": "WR",
@@ -6344,6 +6323,13 @@
   {
     "id": 4039274,
     "name": "Jonathan Ward",
+    "pos": "RB",
+    "team": "None",
+    "owned": 0.0
+  },
+  {
+    "id": 4430388,
+    "name": "DeWayne McBride",
     "pos": "RB",
     "team": "None",
     "owned": 0.0
@@ -6475,6 +6461,13 @@
     "owned": 0.0
   },
   {
+    "id": 3918639,
+    "name": "Gerald Everett",
+    "pos": "TE",
+    "team": "None",
+    "owned": 0.0
+  },
+  {
     "id": 5159802,
     "name": "Dallen Bentley",
     "pos": "TE",
@@ -6491,13 +6484,6 @@
   {
     "id": 4428678,
     "name": "Jamari Thrash",
-    "pos": "WR",
-    "team": "None",
-    "owned": 0.0
-  },
-  {
-    "id": 4379405,
-    "name": "Jaylen Johnson",
     "pos": "WR",
     "team": "None",
     "owned": 0.0
@@ -6639,7 +6625,7 @@
     "id": 4877203,
     "name": "Gage Larvadain",
     "pos": "WR",
-    "team": "BAL",
+    "team": "None",
     "owned": 0.0
   },
   {
@@ -6811,9 +6797,23 @@
     "owned": 0.0
   },
   {
+    "id": 4426990,
+    "name": "Jalen Moreno-Cropper",
+    "pos": "WR",
+    "team": "NO",
+    "owned": 0.0
+  },
+  {
     "id": 4685039,
     "name": "Michael Pratt",
     "pos": "QB",
+    "team": "None",
+    "owned": 0.0
+  },
+  {
+    "id": 4685035,
+    "name": "Zach Evans",
+    "pos": "RB",
     "team": "None",
     "owned": 0.0
   },
@@ -6863,13 +6863,6 @@
     "id": 4361417,
     "name": "Zack Kuntz",
     "pos": "TE",
-    "team": "None",
-    "owned": 0.0
-  },
-  {
-    "id": 4429001,
-    "name": "Jase McClellan",
-    "pos": "RB",
     "team": "None",
     "owned": 0.0
   },
@@ -7028,6 +7021,13 @@
     "owned": 0
   },
   {
+    "id": 4372063,
+    "name": "Ronnie Bell",
+    "pos": "WR",
+    "team": "None",
+    "owned": 0
+  },
+  {
     "id": 3929637,
     "name": "Dan Chisena",
     "pos": "WR",
@@ -7084,6 +7084,13 @@
     "owned": 0
   },
   {
+    "id": 4243004,
+    "name": "Jordan Mims",
+    "pos": "RB",
+    "team": "None",
+    "owned": 0
+  },
+  {
     "id": 4036275,
     "name": "Sean McKeon",
     "pos": "TE",
@@ -7115,6 +7122,13 @@
     "id": 3886809,
     "name": "Andre Baccellia",
     "pos": "WR",
+    "team": "None",
+    "owned": 0
+  },
+  {
+    "id": 16140,
+    "name": "Ryan Griffin",
+    "pos": "QB",
     "team": "None",
     "owned": 0
   },
@@ -7175,13 +7189,6 @@
     "owned": 0
   },
   {
-    "id": 4046676,
-    "name": "Tony Jones Jr.",
-    "pos": "RB",
-    "team": "None",
-    "owned": 0
-  },
-  {
     "id": 4036431,
     "name": "Darrynton Evans",
     "pos": "RB",
@@ -7234,7 +7241,7 @@
     "id": 4362186,
     "name": "Erik Ezukanma",
     "pos": "WR",
-    "team": "None",
+    "team": "PHI",
     "owned": 0
   },
   {
@@ -7242,13 +7249,6 @@
     "name": "Harrison Bryant",
     "pos": "TE",
     "team": "IND",
-    "owned": 0
-  },
-  {
-    "id": 4243537,
-    "name": "Gabe Davis",
-    "pos": "WR",
-    "team": "None",
     "owned": 0
   },
   {
@@ -7273,9 +7273,23 @@
     "owned": 0
   },
   {
+    "id": 4249616,
+    "name": "Owen Wright",
+    "pos": "RB",
+    "team": "None",
+    "owned": 0
+  },
+  {
     "id": 3917960,
     "name": "Steven Sims",
     "pos": "WR",
+    "team": "None",
+    "owned": 0
+  },
+  {
+    "id": 4567095,
+    "name": "Keilan Robinson",
+    "pos": "RB",
     "team": "None",
     "owned": 0
   },
@@ -7297,13 +7311,6 @@
     "id": 4689988,
     "name": "Jason Brownlee",
     "pos": "WR",
-    "team": "None",
-    "owned": 0
-  },
-  {
-    "id": 4362452,
-    "name": "Jaret Patterson",
-    "pos": "RB",
     "team": "None",
     "owned": 0
   },
@@ -7346,6 +7353,13 @@
     "id": 4608362,
     "name": "Shane Zylstra",
     "pos": "TE",
+    "team": "None",
+    "owned": 0
+  },
+  {
+    "id": 2978109,
+    "name": "Zach Pascal",
+    "pos": "WR",
     "team": "None",
     "owned": 0
   },
@@ -7401,13 +7415,6 @@
   {
     "id": 4372758,
     "name": "Kevin Austin Jr.",
-    "pos": "WR",
-    "team": "None",
-    "owned": 0
-  },
-  {
-    "id": 3115394,
-    "name": "DJ Chark",
     "pos": "WR",
     "team": "None",
     "owned": 0
@@ -7528,7 +7535,7 @@
     "id": 4379401,
     "name": "John FitzPatrick",
     "pos": "TE",
-    "team": "KC",
+    "team": "None",
     "owned": 0
   },
   {
@@ -7581,13 +7588,6 @@
     "owned": 0
   },
   {
-    "id": 3918639,
-    "name": "Gerald Everett",
-    "pos": "TE",
-    "team": "None",
-    "owned": 0
-  },
-  {
     "id": 5153650,
     "name": "Davon Booth",
     "pos": "RB",
@@ -7598,6 +7598,13 @@
     "id": 3916564,
     "name": "Tyree Jackson",
     "pos": "TE",
+    "team": "None",
+    "owned": 0
+  },
+  {
+    "id": 4379405,
+    "name": "Jaylen Johnson",
+    "pos": "WR",
     "team": "None",
     "owned": 0
   },
@@ -7728,20 +7735,6 @@
     "owned": 0
   },
   {
-    "id": 4426990,
-    "name": "Jalen Moreno-Cropper",
-    "pos": "WR",
-    "team": "NO",
-    "owned": 0
-  },
-  {
-    "id": 4685035,
-    "name": "Zach Evans",
-    "pos": "RB",
-    "team": "None",
-    "owned": 0
-  },
-  {
     "id": 4248822,
     "name": "Montrell Washington",
     "pos": "WR",
@@ -7766,6 +7759,13 @@
     "id": 3931391,
     "name": "Trenton Irwin",
     "pos": "WR",
+    "team": "None",
+    "owned": 0
+  },
+  {
+    "id": 4429001,
+    "name": "Jase McClellan",
+    "pos": "RB",
     "team": "None",
     "owned": 0
   },
