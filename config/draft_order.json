@@ -1,0 +1,86 @@
+{
+ "draft_year": 2027,
+ "generated_at": "2026-12-21T19:30:19-05:00",
+ "as_of": "2026-12-21T09:46:32-05:00",
+ "week": 15,
+ "reg_weeks": 15,
+ "games_left": 5,
+ "sims": 20000,
+ "teams": 10,
+ "record_slots": [
+  {
+   "slot": 1,
+   "odds": [
+    {
+     "id": "team5",
+     "p": 1.0
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "odds": [
+    {
+     "id": "team7",
+     "p": 1.0
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "odds": [
+    {
+     "id": "team1",
+     "p": 1.0
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "odds": [
+    {
+     "id": "team3",
+     "p": 1.0
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "odds": [
+    {
+     "id": "team4",
+     "p": 0.9527
+    },
+    {
+     "id": "team10",
+     "p": 0.0473
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "odds": [
+    {
+     "id": "team10",
+     "p": 0.9527
+    },
+    {
+     "id": "team2",
+     "p": 0.0473
+    }
+   ]
+  }
+ ],
+ "field": {
+  "in": [
+   "team6",
+   "team8",
+   "team9"
+  ],
+  "maybe": [
+   "team2",
+   "team4"
+  ]
+ },
+ "seeds": null
+}

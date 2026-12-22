@@ -2,6 +2,7 @@
 Inject live league data into the trade form and write docs/index.html.
 
 Usage:  python scripts/build_form.py
+        python scripts/draft_order.py first, to update the draft order at the top of the pick board
         python scripts/build_form.py --photos    also download any missing trade block headshots
 
 The Jack's trade block tab reads config/forsale.json: ESPN player ids and asking prices, in the order
@@ -62,6 +63,9 @@ def main() -> None:
     cfg = json.loads((ROOT / "config" / "site.json").read_text())
     managers = json.loads((ROOT / "config" / "managers.json").read_text())
     players = json.loads((ROOT / "config" / "players.json").read_text())
+    # scripts/draft_order.py writes it; without it the pick board leaves the draft order out.
+    order_file = ROOT / "config" / "draft_order.json"
+    draft_order = json.loads(order_file.read_text()) if order_file.exists() else None
 
     season = cfg["season"]
     pick_years = [season + n for n in range(1, cfg["pick_years_out"] + 1)]
@@ -83,6 +87,7 @@ def main() -> None:
         "__REG_WEEKS__": str(cfg["regular_season_weeks"]),
         "__MAX_WEEK__": str(cfg["max_week"]),
         "__FORSALE_JSON__": json.dumps(for_sale(players), separators=(",", ":")),
+        "__DRAFT_ORDER_JSON__": json.dumps(draft_order, separators=(",", ":")),
     }
     for token, value in subs.items():
         if token not in html:
@@ -101,6 +106,8 @@ def main() -> None:
     print(f"  players    : {len(slim)}")
     print(f"  pick years : {pick_years} x rounds 1-{cfg['rookie_draft_rounds']}")
     print(f"  weeks      : regular season 1-{cfg['regular_season_weeks']}, playoffs to {cfg['max_week']}")
+    print(f"  draft order: " + (f"{draft_order['draft_year']}, odds as of {draft_order['as_of']}" if draft_order
+                                   else "none (run scripts/draft_order.py)"))
     print(f"  endpoint   : {cfg.get('endpoint') or 'NOT SET — form runs in copy-only mode'}")
 
 
