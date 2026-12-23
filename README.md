@@ -18,7 +18,13 @@ The odds come from the roster value lab's season forecast (`FantasyWork/roster-v
 The third tab, **Jack's trade block**, is a guy in a trench coat. What's in the coat comes from `config/forsale.json`
 (ESPN player ids and asking prices, plus the punter in the pocket lint); rebuild with `python3 scripts/build_form.py --photos` after changing it.
 
-The fourth tab, **Commish**, opens with the commissioner password. It lists every filed trade with **Edit**, which loads the trade back into
+A condition can be a stat or standings result, settled from ESPN's numbers, or something that just happens
+(a player declares for the draft, retires), which the commissioner marks with one click. Each answer either
+lets the trade stand, **undoes the whole trade**, or moves extra picks or FAAB. FAAB is traded by the season
+(e.g. "$10 of 2027 FAAB"). ESPN can't trade it, so the pick board's **FAAB owed** table is what the
+commissioner applies when each season's budgets reset.
+
+The fourth tab, **Commish**, opens with the commissioner password. It lists every filed trade with **It happened** / **It didn't** on any undecided condition, **Edit**, which loads the trade back into
 the form to correct, and **Delete**. Every correction is logged with the version it replaced, and
 any of them can be put back from the log.
 

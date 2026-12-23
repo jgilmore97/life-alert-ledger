@@ -9,6 +9,7 @@
  *   DELETE /trade/:id              take a trade off the record (commissioner password)
  *   GET    /commish/log            every correction            (commissioner password)
  *   POST   /commish/restore/:cid   put back what one replaced  (commissioner password)
+ *   POST   /commish/resolve/:id    settle a condition, or reopen it (commissioner password)
  *
  * Anyone can read the trades; nothing changes them without a password. Both passwords
  * are checked HERE, on every request that needs one. The form asks for a password at the
@@ -21,6 +22,7 @@ const JSON_HEADERS = { "Content-Type": "application/json" };
 const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
 const TRADE_PATH = new RegExp(`^/trade/(${UUID})$`);
 const RESTORE_PATH = new RegExp(`^/commish/restore/(${UUID})$`);
+const RESOLVE_PATH = new RegExp(`^/commish/resolve/(${UUID})$`);
 
 function cors(env, origin) {
   const allowed = (env.ALLOWED_ORIGINS || "*").split(",").map(s => s.trim());
@@ -58,11 +60,18 @@ function validate(r) {
   if (!r.side_a || !r.side_b) return "Both sides are required.";
   if (!r.side_a.manager_id || !r.side_b.manager_id) return "Both managers are required.";
   if (r.side_a.manager_id === r.side_b.manager_id) return "A manager cannot trade with themselves.";
-  const assets = s => (s.players || []).length + (s.picks || []).length;
-  if (assets(r.side_a) + assets(r.side_b) === 0) return "A trade needs at least one player or pick.";
+  const faabOk = list => (list || []).every(f =>
+    Number.isInteger(Number(f.year)) && Number.isInteger(Number(f.amount)) && Number(f.amount) > 0 && Number(f.amount) <= 10000);
+  if (![r.side_a, r.side_b].every(s => faabOk(s.faab))) return "FAAB is a whole-dollar amount for a season.";
+  const assets = s => (s.players || []).length + (s.picks || []).length + (s.faab || []).length;
+  if (assets(r.side_a) + assets(r.side_b) === 0) return "A trade needs at least one player, pick or FAAB.";
   if (r.conditional) {
     if (!r.condition || !String(r.condition.text || "").trim()) return "A conditional trade needs its condition written out.";
-    if (!(r.scenarios || []).some(s => (s.picks || []).length)) return "At least one scenario must move a pick.";
+    const scenarios = r.scenarios || [];
+    if (!scenarios.every(s => faabOk(s.faab))) return "FAAB is a whole-dollar amount for a season.";
+    if (!scenarios.some(s => s.reverse || (s.picks || []).length || (s.faab || []).length)) {
+      return "A condition has to change something: undo the trade, or move a pick or FAAB, for at least one answer.";
+    }
   }
   if (JSON.stringify(r).length > 100000) return "That record is implausibly large.";
   return null;
@@ -195,6 +204,30 @@ async function commish(request, env, url, headers) {
       env.LEDGER.prepare(`DELETE FROM trades WHERE id = ?`).bind(id),
       log.stmt,
     ]);
+    return reply({ ok: true, id, correction: log.id }, 200, headers);
+  }
+
+  // Settling a condition: the commissioner says which branch happened. It's logged like any
+  // correction, so it can be undone from the log (or reopened with branch: null).
+  const resolveMatch = url.pathname.match(RESOLVE_PATH);
+  if (request.method === "POST" && resolveMatch) {
+    const id = resolveMatch[1];
+    const body = await request.json().catch(() => ({}));
+    const branch = body.branch ?? null;
+    if (branch !== null && branch !== "if_true" && branch !== "if_false") {
+      return reply({ error: "branch must be if_true, if_false, or null to reopen." }, 400, headers);
+    }
+    const before = await snapshot(env, id);
+    if (!before) return reply({ error: "No trade with that id." }, 404, headers);
+    if (!before.record.conditional) return reply({ error: "That trade has no condition to settle." }, 400, headers);
+
+    const after = branch
+      ? { record: before.record, status: "resolved",
+          resolution: { branch, met: branch === "if_true", by: "commissioner", at: new Date().toISOString(),
+                        note: String(body.note || "").slice(0, 500) || null } }
+      : { record: before.record, status: "pending_condition", resolution: null };
+    const log = logCorrection(env, { tradeId: id, action: branch ? "resolve" : "reopen", note: body.note, before, after });
+    await env.LEDGER.batch([writeRow(env, after), log.stmt]);
     return reply({ ok: true, id, correction: log.id }, 200, headers);
   }
 

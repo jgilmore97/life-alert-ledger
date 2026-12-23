@@ -107,6 +107,21 @@ their own words, and some wrote the `if_true` label as the branch where the cond
 The form no longer asks — the branches are structural — but records filed under the old form
 still exist, and the agent flags an inverted label rather than settling it backwards.
 
+## Conditions nobody measures
+
+Some conditions aren't about a stat line at all: *"Jeremiah Smith declares for the 2027 NFL
+draft"*, *"he retires before next season"*. The form files these as `condition.kind = "event"`
+(stats and standings conditions are `"performance"`; older records without a kind are too).
+An event condition has no week window and never goes to the model. `needs_interpreting()` in
+`interpret.py` filters them out. Instead the commissioner clicks **It happened** or **It didn't**
+on the Commish tab, which calls `POST /commish/resolve/:id` and writes the same
+`resolution.branch` a settlement run would. It's logged like any correction, and **Reopen** takes
+it back. `decide_by` is the date the answer should be public, for display only.
+
+A branch can also undo the whole trade (`reverse: true`). The record still lists every pick and
+FAAB dollar that goes back, and the players too, so nothing downstream has to invert the trade.
+Players aren't tracked on the board; the commissioner moves them back in ESPN.
+
 ## The stats layer
 
 ESPN detail that shapes everything: `kona_player_info` returns weekly stat splits only for the
@@ -158,7 +173,7 @@ team. So does the pool: *"top 20 RB"* must stay RB and not widen into the flex p
 
 ## Not built yet
 
-`settle.py` — read `status = 'pending_condition'` from the ledger, run each through interpret →
+`settle.py` — read `status = 'pending_condition'` from the ledger (performance conditions only), run each through interpret →
 evaluate → explain, write `resolution_json` back. The form's pick board reads
 `resolution.branch` (`"if_true"` / `"if_false"`) — or `resolution.met` — to know which picks moved,
 so the settlement record must carry one of them alongside the explanation. Waiting on real filed trades and a finished
