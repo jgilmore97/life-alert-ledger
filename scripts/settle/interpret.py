@@ -156,7 +156,8 @@ def _brief(record: dict, league: dict | None = None) -> str:
 
     lines.append("")
     for s in record.get("scenarios", []):
-        picks = ", ".join(f"{p['year']} round {p['round']}" for p in s.get("picks", [])) or "nothing"
+        picks = ("the whole trade is undone" if s.get("reverse") else
+                 ", ".join(f"{p['year']} round {p['round']}" for p in s.get("picks", [])) or "nothing")
         # Labels only exist on records filed before the form dropped them. When
         # they're absent the branch is defined structurally and can't be inverted.
         label = s.get("label")
@@ -165,9 +166,17 @@ def _brief(record: dict, league: dict | None = None) -> str:
     return "\n".join(lines)
 
 
+def needs_interpreting(record: dict) -> bool:
+    """Only stats/standings conditions go through the model. An `event` condition ("declares
+    for the draft") has nothing to measure; the commissioner settles it from the Commish tab.
+    Records filed before conditions had a kind are all stats/standings ones."""
+    cond = record.get("condition") or {}
+    return bool(record.get("conditional")) and cond.get("kind", "performance") == "performance"
+
+
 def interpret(record: dict, client: anthropic.Anthropic | None = None,
               model: str = MODEL, league: dict | None = None) -> Interpretation:
-    """One conditional trade record -> one Interpretation."""
+    """One conditional trade record -> one Interpretation. Check needs_interpreting first."""
     client = client or anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
     response = client.messages.parse(
         model=model,

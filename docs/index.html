@@ -187,7 +187,7 @@
     color:var(--ink); text-transform:uppercase;
   }
   .fld-label .lc { font-family:var(--body); font-weight:600; text-transform:none; letter-spacing:0; }
-  select, input[type="text"], input[type="password"], textarea {
+  select, input[type="text"], input[type="password"], input[type="number"], input[type="date"], textarea {
     font-family:var(--body); font-size:15.5px; font-weight:500; color:var(--ink);
     background:var(--surface); border:2.5px solid var(--edge); border-radius:0;
     padding:9px 10px; width:100%;
@@ -241,6 +241,16 @@
 
   .pick-row { display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:7px; align-items:end; }
   .pick-row select { padding:8px 6px; font-size:14.5px; }
+  .faab-row { display:grid; grid-template-columns:1fr 1fr auto; gap:7px; align-items:end; }
+  .faab-row.dir { grid-template-columns:1fr 1fr 1fr auto; }
+  .faab-row select, .faab-row input { padding:8px 6px; font-size:14.5px; }
+  .money { position:relative; }
+  .money::before {
+    content:"$"; position:absolute; left:9px; top:50%; transform:translateY(-50%);
+    font-family:var(--mono); font-weight:700; pointer-events:none;
+  }
+  .money input { padding-left:21px; }
+  @media (max-width:560px) { .branch .pick-row, .faab-row.dir { grid-template-columns:1fr 1fr; } }
 
   /* ---------- buttons ---------- */
   .btn-add, .btn, .preset {
@@ -345,6 +355,47 @@
   }
   .branch-hit  .branch-tag::before { transform:rotate(-20deg); }
   .branch-miss .branch-tag::before { transform:rotate(20deg); }
+
+  /* step headers inside the condition: A, what you're waiting on; B, what it changes */
+  .step-h {
+    display:flex; align-items:center; gap:11px; line-height:1.15;
+    font-family:var(--block); font-weight:400; font-size:21px; letter-spacing:.05em; text-transform:uppercase;
+  }
+  .step-n {
+    font-family:var(--mono); font-weight:700; font-size:14px; letter-spacing:0; line-height:1;
+    background:var(--gold); color:var(--on-gold); border:2px solid var(--edge); padding:3px 7px 2px;
+  }
+
+  /* how a condition gets decided: two big choices */
+  .kind-pick { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:560px) { .kind-pick { grid-template-columns:1fr; } }
+  .kind {
+    display:flex; flex-direction:column; gap:4px; text-align:left; cursor:pointer; padding:11px 13px;
+    font:inherit; color:var(--ink); background:var(--surface); border:3px solid var(--edge); border-radius:0;
+  }
+  .kind:hover { background:var(--surface-2); }
+  .kind b { font-family:var(--block); font-weight:400; font-size:17px; letter-spacing:.06em; text-transform:uppercase; }
+  .kind span { font-size:14px; line-height:1.4; color:var(--muted); }
+  .kind[aria-checked="true"] { background:var(--accent); color:var(--on-accent); box-shadow:var(--hard-sm); }
+  .kind[aria-checked="true"] span { color:var(--on-accent); opacity:.9; }
+
+  /* what each answer does to the trade */
+  .outcomes { display:flex; flex-direction:column; gap:8px; margin:0; padding:0; border:0; }
+  .outcome {
+    display:grid; grid-template-columns:auto 1fr; gap:1px 10px; align-items:start; cursor:pointer;
+    padding:9px 11px; background:var(--surface); border:2.5px solid var(--edge);
+  }
+  .outcome input { grid-row:span 2; margin:3px 0 0; width:18px; height:18px; accent-color:var(--hot); }
+  .outcome b { font-family:var(--block); font-weight:400; font-size:16px; letter-spacing:.06em; text-transform:uppercase; }
+  .outcome span { font-size:13.5px; line-height:1.35; color:var(--muted); }
+  .outcome:has(input:checked) { background:var(--gold); color:var(--on-gold); box-shadow:var(--hard-sm); }
+  .outcome:has(input:checked) span { color:var(--on-gold); opacity:.85; }
+  .undo-list {
+    margin:0; padding:9px 11px; font-family:var(--mono); font-size:13.5px; font-weight:700; line-height:1.5;
+    white-space:pre-wrap; background:var(--surface-2); border:2.5px dashed var(--edge);
+  }
+  .more { display:flex; flex-direction:column; gap:14px; }
+  .stack { display:flex; flex-direction:column; gap:15px; }
 
   /* ---------- the printout: greenbar with sprocket holes ---------- */
   .preview {
@@ -611,13 +662,29 @@
   .do-note b { color:var(--ink); }
   @media (max-width:1000px) { .do-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
 
+  /* ---------- FAAB owed, under the board ---------- */
+  .faab-board { margin-top:34px; }
+  .faab-board .sec-head h2::before { content:"$"; }
+  .fcell {
+    display:flex; flex-direction:column; align-items:flex-start; gap:4px; padding:11px 12px 12px;
+    border-left:3px solid var(--edge); font-family:var(--mono); font-size:15px; font-weight:700;
+  }
+  .fcell .yr-tag { display:none; }
+  .fcell .up { color:var(--good); }
+  .fcell .down { color:var(--hot); }
+  .fcell .zero { color:var(--muted); font-weight:400; }
+  .fcell .pend {
+    max-width:100%; font-size:12.5px; padding:1px 6px; color:var(--ink);
+    background:var(--cond-soft); border:2px dashed var(--edge);
+  }
+
   @media (max-width:760px) {
     .brow { grid-template-columns:1fr; }
     .brow.head { display:none; }
     .brow:nth-child(2) { border-top:none; }
     .bmgr { border-bottom:3px solid var(--edge); }
-    .bcell { border-left:none; padding:8px 12px 12px; }
-    .bcell .yr-tag {
+    .bcell, .fcell { border-left:none; padding:8px 12px 12px; }
+    .bcell .yr-tag, .fcell .yr-tag {
       display:block; width:100%; font-family:var(--block); font-size:15px; letter-spacing:.1em;
     }
   }
@@ -730,12 +797,12 @@
   <section>
     <div class="sec-head">
       <h2>The trade</h2><div class="rule"></div>
-      <span class="hint">Assets that move either way</span>
+      <span class="hint">What changes hands now</span>
     </div>
     <p class="howto scope-note">
-      List only the players and picks that change hands regardless of the condition. A pick that
-      depends on the condition goes under <strong>Conditions</strong> instead. Listing the same pick
-      in both places makes it unclear whether it moves once or twice.
+      Everything that changes hands <strong>now</strong>. If part of the deal waits on something that
+      hasn't happened yet (a stat line, a draft declaration, a reversal if it falls through), set
+      that up in <strong>Conditions</strong> below.
     </p>
     <div class="sides">
       <div class="side">
@@ -762,6 +829,15 @@
             <button type="button" class="btn-add" id="pkAddA">Add</button>
           </div>
           <div class="chips" id="pkChipsA"></div>
+        </div>
+        <div class="fld">
+          <span class="fld-label">FAAB <span class="lc">(a season's waiver budget)</span></span>
+          <div class="faab-row">
+            <select id="fbYearA" aria-label="FAAB season"></select>
+            <div class="money"><input type="number" id="fbAmtA" min="1" step="1" inputmode="numeric" placeholder="Amount" aria-label="FAAB dollars"></div>
+            <button type="button" class="btn-add" id="fbAddA">Add</button>
+          </div>
+          <div class="chips" id="fbChipsA"></div>
         </div>
       </div>
 
@@ -790,6 +866,15 @@
           </div>
           <div class="chips" id="pkChipsB"></div>
         </div>
+        <div class="fld">
+          <span class="fld-label">FAAB <span class="lc">(a season's waiver budget)</span></span>
+          <div class="faab-row">
+            <select id="fbYearB" aria-label="FAAB season"></select>
+            <div class="money"><input type="number" id="fbAmtB" min="1" step="1" inputmode="numeric" placeholder="Amount" aria-label="FAAB dollars"></div>
+            <button type="button" class="btn-add" id="fbAddB">Add</button>
+          </div>
+          <div class="chips" id="fbChipsB"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -798,144 +883,222 @@
   <section>
     <div class="sec-head">
       <h2>Conditions</h2><div class="rule"></div>
-      <span class="hint">Assets that move only on a result</span>
+      <span class="hint">Only if part of the deal waits on something</span>
     </div>
 
     <label class="cond-toggle">
       <input type="checkbox" id="condOn">
       <span>
-        <span class="t">This trade has a condition</span><br>
-        <span class="d">Use this when a pick depends on a result that isn't known yet. List every
-          pick that depends on the condition below, not in the section above.</span>
+        <span class="t">Part of this deal depends on something that hasn't happened yet</span><br>
+        <span class="d">The trade above happens now. Below, say what you're waiting on and what
+          changes once the answer is known.</span>
       </span>
     </label>
 
     <div id="condBody" hidden>
       <div class="cond-card">
-        <label class="fld">
-          <span class="fld-label">What's the condition?</span>
-          <textarea id="condText" placeholder="e.g. &quot;if Ashton Jeanty finishes as a top 10 RB&quot;"></textarea>
-        </label>
-        <p class="howto">
-          Describe the trade and the condition in plain, non-ambiguous language here. The boxes
-          below pin down which weeks it's measured over and which picks move each way.
-        </p>
-
-        <div class="phrasing-card">
-          <div class="guide-label">Usage guide</div>
-          <div class="subhead">Conditioning on player performance</div>
-          <p class="howto">
-            Follow the patterns below when the condition depends on a player's performance. Use the
-            player's ESPN display name.
-          </p>
-          <ul class="phrasing">
-            <li class="say"><span class="mark">say</span>
-              <span><q>top 20 RB</q> <span class="why">— a number and a pool</span></span></li>
-            <li class="avoid"><span class="mark">not</span>
-              <span><q>an RB2</q> <span class="why">— ambiguous and easy to confuse</span></span></li>
-            <li class="say"><span class="mark">say</span>
-              <span><q>top 2 RB</q> <span class="why">— if you mean the second-best back, say the number</span></span></li>
-            <li class="avoid"><span class="mark">not</span>
-              <span><q>the RB2</q> <span class="why">— ambiguous and easy to confuse</span></span></li>
-            <li class="say"><span class="mark">say</span>
-              <span><q>1,000 rushing yards</q>, <q>1,500 yards from scrimmage</q>, <q>plays 14 games</q>
-              <span class="why">— all countable</span></span></li>
-            <li class="avoid"><span class="mark">not</span>
-              <span><q>has a big year</q>, <q>stays healthy</q> <span class="why">— nothing to measure</span></span></li>
-            <li class="say"><span class="mark">say</span>
-              <span><q>top 20 flex</q>, <q>top 30 superflex</q>
-              <span class="why">— flex ranks RB/WR/TE together, superflex adds QBs; both work</span></span></li>
-          </ul>
-
-          <div class="subhead">Conditioning on manager performance</div>
-          <p class="howto">
-            Follow the patterns below when the condition depends on a manager's season. Use the
-            manager's first name.
-          </p>
-          <ul class="phrasing">
-            <li class="say"><span class="mark">say</span>
-              <span><q>Derek makes the playoffs</q>, <q>Maggie wins the championship</q>,
-              <q>Jack gets a top 2 seed</q>, <q>Veronica wins at least 9 games</q>,
-              <q>Kilian finishes last</q></span></li>
-          </ul>
-          <p class="howto">
-            Every condition must be settleable with a number of some kind.
-          </p>
-        </div>
-
+        <div class="step-h"><span class="step-n">A</span>What are you waiting on?</div>
         <div class="fld">
-          <span class="fld-label">Player the condition depends on <span class="lc">(optional)</span></span>
-          <p class="howto">Leave this blank if the condition depends on a manager's season rather
-            than a player's performance.</p>
-          <div class="combo">
-            <input type="text" id="plInC" placeholder="Optional — used to settle the condition automatically" autocomplete="off"
-                   role="combobox" aria-expanded="false" aria-controls="plListC">
-            <div class="combo-list" id="plListC" role="listbox" hidden></div>
+          <span class="fld-label">How does it get decided?</span>
+          <div class="kind-pick" role="radiogroup" aria-label="How the condition gets decided">
+            <button type="button" class="kind" role="radio" aria-checked="false" data-kind="performance">
+              <b>A stat or the standings</b>
+              <span>Points, yards, a positional rank, a playoff finish. Settled from ESPN's numbers after the season.</span>
+            </button>
+            <button type="button" class="kind" role="radio" aria-checked="false" data-kind="event">
+              <b>Something that happens</b>
+              <span>A player declares for the draft, retires, signs somewhere. The commissioner marks it once it's public.</span>
+            </button>
           </div>
-          <div class="chips" id="plChipsC"></div>
         </div>
 
-        <div class="subhead">How it gets measured</div>
-        <p class="howto">
-          Scoring is the league's full PPR. Every condition is settled once the playoffs are over —
-          the only thing to set here is which weeks of scoring the settlement reads.
-        </p>
-        <div class="presets">
-          <button type="button" class="preset" data-from="1" data-to="15">Regular season</button>
-          <button type="button" class="preset" data-from="1" data-to="17">Regular season and playoffs</button>
-        </div>
-        <div class="three">
+        <div id="condWhat" hidden>
           <label class="fld">
-            <span class="fld-label">From week</span>
-            <select id="wkFrom" aria-label="First week that counts"></select>
-          </label>
-          <label class="fld">
-            <span class="fld-label">Through week</span>
-            <select id="wkTo" aria-label="Last week that counts"></select>
-          </label>
-          <label class="fld">
-            <span class="fld-label">Ranked by</span>
-            <select id="condRank">
-              <option value="total">Total points</option>
-              <option value="ppg">Points per game</option>
-            </select>
+            <span class="fld-label">The condition, as a yes-or-no</span>
+            <textarea id="condText"></textarea>
           </label>
         </div>
-        <div class="window-read bad" id="wkRead" hidden></div>
+
+        <div id="perfBits" hidden>
+          <div class="stack">
+          <div class="phrasing-card">
+            <div class="guide-label">Usage guide</div>
+            <div class="subhead">Conditioning on player performance</div>
+            <p class="howto">
+              Follow the patterns below when the condition depends on a player's performance. Use the
+              player's ESPN display name.
+            </p>
+            <ul class="phrasing">
+              <li class="say"><span class="mark">say</span>
+                <span><q>top 20 RB</q> <span class="why">— a number and a pool</span></span></li>
+              <li class="avoid"><span class="mark">not</span>
+                <span><q>an RB2</q> <span class="why">— ambiguous and easy to confuse</span></span></li>
+              <li class="say"><span class="mark">say</span>
+                <span><q>top 2 RB</q> <span class="why">— if you mean the second-best back, say the number</span></span></li>
+              <li class="avoid"><span class="mark">not</span>
+                <span><q>the RB2</q> <span class="why">— ambiguous and easy to confuse</span></span></li>
+              <li class="say"><span class="mark">say</span>
+                <span><q>1,000 rushing yards</q>, <q>1,500 yards from scrimmage</q>, <q>plays 14 games</q>
+                <span class="why">— all countable</span></span></li>
+              <li class="avoid"><span class="mark">not</span>
+                <span><q>has a big year</q>, <q>stays healthy</q> <span class="why">— nothing to measure</span></span></li>
+              <li class="say"><span class="mark">say</span>
+                <span><q>top 20 flex</q>, <q>top 30 superflex</q>
+                <span class="why">— flex ranks RB/WR/TE together, superflex adds QBs; both work</span></span></li>
+            </ul>
+
+            <div class="subhead">Conditioning on manager performance</div>
+            <p class="howto">
+              Follow the patterns below when the condition depends on a manager's season. Use the
+              manager's first name.
+            </p>
+            <ul class="phrasing">
+              <li class="say"><span class="mark">say</span>
+                <span><q>Derek makes the playoffs</q>, <q>Maggie wins the championship</q>,
+                <q>Jack gets a top 2 seed</q>, <q>Veronica wins at least 9 games</q>,
+                <q>Kilian finishes last</q></span></li>
+            </ul>
+            <p class="howto">
+              Every condition must be settleable with a number of some kind.
+            </p>
+          </div>
+
+          <div class="fld">
+            <span class="fld-label">Player the condition depends on <span class="lc">(optional)</span></span>
+            <p class="howto">Leave this blank if the condition depends on a manager's season rather
+              than a player's performance.</p>
+            <div class="combo">
+              <input type="text" id="plInC" placeholder="Optional — used to settle the condition automatically" autocomplete="off"
+                     role="combobox" aria-expanded="false" aria-controls="plListC">
+              <div class="combo-list" id="plListC" role="listbox" hidden></div>
+            </div>
+            <div class="chips" id="plChipsC"></div>
+          </div>
+
+          <div class="subhead">How it gets measured</div>
+          <p class="howto">
+            Scoring is the league's full PPR. Every condition is settled once the playoffs are over —
+            the only thing to set here is which weeks of scoring the settlement reads.
+          </p>
+          <div class="presets">
+            <button type="button" class="preset" data-from="1" data-to="15">Regular season</button>
+            <button type="button" class="preset" data-from="1" data-to="17">Regular season and playoffs</button>
+          </div>
+          <div class="three">
+            <label class="fld">
+              <span class="fld-label">From week</span>
+              <select id="wkFrom" aria-label="First week that counts"></select>
+            </label>
+            <label class="fld">
+              <span class="fld-label">Through week</span>
+              <select id="wkTo" aria-label="Last week that counts"></select>
+            </label>
+            <label class="fld">
+              <span class="fld-label">Ranked by</span>
+              <select id="condRank">
+                <option value="total">Total points</option>
+                <option value="ppg">Points per game</option>
+              </select>
+            </label>
+          </div>
+          <div class="window-read bad" id="wkRead" hidden></div>
+          </div>
+        </div>
+
+        <div id="eventBits" hidden>
+          <div class="stack">
+            <p class="howto">
+              Write it so anyone could check the answer: <strong>"declares for the 2027 NFL draft"</strong>,
+              not "comes out"; <strong>"retires before the 2027 season"</strong>, not "hangs it up".
+              Nobody measures it, so there's no week range. When the answer is public, the commissioner
+              marks it on the Commish tab and the pick board follows.
+            </p>
+            <label class="fld" style="max-width:280px">
+              <span class="fld-label">Known by <span class="lc">(optional)</span></span>
+              <input type="date" id="condBy">
+            </label>
+            <p class="howto" style="margin-top:-6px">The day the answer should be public, like a declaration deadline.</p>
+          </div>
+        </div>
       </div>
 
-      <div class="subhead">Which picks move</div>
-      <p class="howto">
-        Add every pick that depends on the condition. Leave a branch empty if no pick moves in
-        that case.
-      </p>
-      <div class="branches">
+      <div class="cond-card">
+        <div class="step-h"><span class="step-n">B</span>What happens once it's known?</div>
+        <p class="howto">
+          The trade above has already happened. For each answer, say whether it stands, gets undone,
+          or something more changes hands.
+        </p>
+        <div class="branches">
         <div class="branch branch-hit">
-          <div class="branch-tag">If the condition is met</div>
-          <div class="fld">
-            <span class="fld-label">Picks that move</span>
-            <div class="pick-row">
-              <select id="s1Year" aria-label="Pick year"></select>
-              <select id="s1Round" aria-label="Pick round"></select>
-              <select id="s1Dir" aria-label="Direction"></select>
-              <button type="button" class="btn-add" id="s1Add">Add</button>
+          <div class="branch-tag">If it happens</div>
+          <fieldset class="outcomes">
+            <legend class="fld-label" style="padding:0;margin-bottom:6px">What happens to the trade</legend>
+            <label class="outcome"><input type="radio" name="out1" value="stand" checked>
+              <b>It stands</b><span>Nothing else changes hands.</span></label>
+            <label class="outcome"><input type="radio" name="out1" value="undo">
+              <b>Undo the whole trade</b><span>Everything above goes back where it came from.</span></label>
+            <label class="outcome"><input type="radio" name="out1" value="more">
+              <b>More changes hands</b><span>Extra picks or FAAB move, on top of the trade above.</span></label>
+          </fieldset>
+          <pre class="undo-list" id="s1Undo" hidden></pre>
+          <div class="more" id="s1More" hidden>
+            <div class="fld">
+              <span class="fld-label">Picks</span>
+              <div class="pick-row">
+                <select id="s1Year" aria-label="Pick year"></select>
+                <select id="s1Round" aria-label="Pick round"></select>
+                <select id="s1Dir" aria-label="Direction"></select>
+                <button type="button" class="btn-add" id="s1Add">Add</button>
+              </div>
+              <div class="chips" id="s1Chips"></div>
             </div>
-            <div class="chips" id="s1Chips"></div>
+            <div class="fld">
+              <span class="fld-label">FAAB</span>
+              <div class="faab-row dir">
+                <select id="s1FYear" aria-label="FAAB season"></select>
+                <div class="money"><input type="number" id="s1FAmt" min="1" step="1" inputmode="numeric" placeholder="Amount" aria-label="FAAB dollars"></div>
+                <select id="s1FDir" aria-label="Direction"></select>
+                <button type="button" class="btn-add" id="s1FAdd">Add</button>
+              </div>
+              <div class="chips" id="s1FChips"></div>
+            </div>
           </div>
         </div>
-
         <div class="branch branch-miss">
-          <div class="branch-tag">If the condition is not met</div>
-          <div class="fld">
-            <span class="fld-label">Picks that move</span>
-            <div class="pick-row">
-              <select id="s2Year" aria-label="Pick year"></select>
-              <select id="s2Round" aria-label="Pick round"></select>
-              <select id="s2Dir" aria-label="Direction"></select>
-              <button type="button" class="btn-add" id="s2Add">Add</button>
+          <div class="branch-tag">If it doesn't</div>
+          <fieldset class="outcomes">
+            <legend class="fld-label" style="padding:0;margin-bottom:6px">What happens to the trade</legend>
+            <label class="outcome"><input type="radio" name="out2" value="stand" checked>
+              <b>It stands</b><span>Nothing else changes hands.</span></label>
+            <label class="outcome"><input type="radio" name="out2" value="undo">
+              <b>Undo the whole trade</b><span>Everything above goes back where it came from.</span></label>
+            <label class="outcome"><input type="radio" name="out2" value="more">
+              <b>More changes hands</b><span>Extra picks or FAAB move, on top of the trade above.</span></label>
+          </fieldset>
+          <pre class="undo-list" id="s2Undo" hidden></pre>
+          <div class="more" id="s2More" hidden>
+            <div class="fld">
+              <span class="fld-label">Picks</span>
+              <div class="pick-row">
+                <select id="s2Year" aria-label="Pick year"></select>
+                <select id="s2Round" aria-label="Pick round"></select>
+                <select id="s2Dir" aria-label="Direction"></select>
+                <button type="button" class="btn-add" id="s2Add">Add</button>
+              </div>
+              <div class="chips" id="s2Chips"></div>
             </div>
-            <div class="chips" id="s2Chips"></div>
+            <div class="fld">
+              <span class="fld-label">FAAB</span>
+              <div class="faab-row dir">
+                <select id="s2FYear" aria-label="FAAB season"></select>
+                <div class="money"><input type="number" id="s2FAmt" min="1" step="1" inputmode="numeric" placeholder="Amount" aria-label="FAAB dollars"></div>
+                <select id="s2FDir" aria-label="Direction"></select>
+                <button type="button" class="btn-add" id="s2FAdd">Add</button>
+              </div>
+              <div class="chips" id="s2FChips"></div>
+            </div>
           </div>
+        </div>
         </div>
       </div>
     </div>
@@ -994,6 +1157,18 @@
       <label><input type="checkbox" id="showOut" checked> Show traded away</label>
     </div>
     <div class="board" id="board"></div>
+    <section class="faab-board" id="faabBoard" hidden>
+      <div class="sec-head">
+        <h2>FAAB owed</h2><div class="rule"></div>
+        <span class="hint">ESPN can't trade it, so it's set by hand</span>
+      </div>
+      <p class="howto scope-note">
+        What each manager's waiver budget goes up or down by, from traded FAAB. The commissioner
+        applies it in ESPN when that season's budgets reset. Dashed amounts ride on a condition
+        that hasn't been decided yet.
+      </p>
+      <div class="board" id="faabGrid"></div>
+    </section>
   </div>
 
   <!-- ============ Jack's trade block ============ -->
@@ -1052,6 +1227,8 @@
           <span class="hint" id="commishCount"></span>
         </div>
         <p class="howto scope-note">
+          A trade waiting on a condition gets <strong>It happened</strong> and <strong>It didn't</strong>:
+          one click settles it, and the pick board and FAAB owed follow. <strong>Reopen</strong> undoes that.
           <strong>Edit</strong> loads a trade into the form, where you can change anything about it.
           <strong>Delete</strong> takes it off the record and the pick board. Every change is logged
           below with the version it replaced, and can be put back. Either one asks for the
@@ -1097,15 +1274,32 @@
   const SCORING_TEXT = "full PPR";
   const RANK_TEXT = { total: "total points", ppg: "points per game" };
 
+  /* FAAB is a season's waiver budget. ESPN can't trade it, so the ledger is the record of
+     who owes whom, and the commissioner applies it when that season's budgets are set. */
+  const FAAB_YEARS = [SEASON].concat(PICK_YEARS);
+  const money = n => "$" + Number(n).toLocaleString();
+  const faabLabel = f => `${money(f.amount)} of ${f.year} FAAB`;
+  const wholeDollars = v => { const n = Number(v); return Number.isInteger(n) && n > 0 && n <= 10000 ? n : 0; };
+  const fmtDay = d => d
+    ? new Date(d + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })
+    : "";
+
+  /* A branch of a condition is one of three things: the trade stands, the whole trade is
+     undone, or more changes hands on top of it. */
+  const blankScenarios = () => [ { mode: "stand", picks: [], faab: [] }, { mode: "stand", picks: [], faab: [] } ];
+  const BRANCH_HEAD = ["If it happens", "If it doesn't"];
+
   const state = {
-    a: { manager: "", players: [], picks: [] },
-    b: { manager: "", players: [], picks: [] },
+    a: { manager: "", players: [], picks: [], faab: [] },
+    b: { manager: "", players: [], picks: [], faab: [] },
     conditional: false,
     condition: {
+      kind: null,                        // "performance" (stats/standings) or "event" (the commissioner marks it)
       text: "", subject: null,
-      rank: "total", from_week: 1, to_week: REG_WEEKS
+      rank: "total", from_week: 1, to_week: REG_WEEKS,
+      decide_by: ""
     },
-    scenarios: [ { picks: [] }, { picks: [] } ],
+    scenarios: blankScenarios(),
     filedBy: ""
   };
 
@@ -1133,6 +1327,10 @@
   fillManagers($("filedBy"), "Choose…");
   ["pkYearA","pkYearB","s1Year","s2Year"].forEach(id => fillOptions($(id), PICK_YEARS));
   ["pkRoundA","pkRoundB","s1Round","s2Round"].forEach(id => fillOptions($(id), ROUNDS, r => ord(r) + " rd"));
+  ["fbYearA","fbYearB","s1FYear","s2FYear"].forEach(id => {
+    fillOptions($(id), FAAB_YEARS, y => y + " FAAB");
+    $(id).value = String(FAAB_YEARS.includes(SEASON + 1) ? SEASON + 1 : SEASON);
+  });
 
   const WEEKS = Array.from({ length: MAX_WEEK }, (_, i) => i + 1);
   const weekLabel = w => "Week " + w + (w > REG_WEEKS ? " (playoffs)" : "");
@@ -1151,7 +1349,7 @@
       });
       sel.value = (keep && ACTIVE.some(m => m.id === keep)) ? keep : (state[side].manager || ACTIVE[0].id);
     });
-    ["s1Dir", "s2Dir"].forEach(id => {
+    ["s1Dir", "s2Dir", "s1FDir", "s2FDir"].forEach(id => {
       const sel = $(id), keep = sel.value;
       sel.innerHTML = "";
       const pairs = [];
@@ -1256,9 +1454,27 @@
       });
       redraw();
     });
+    $("fbAdd" + S).addEventListener("click", () => {
+      if (!state[side].manager) { flash("Pick the manager on this side first.", true); return; }
+      const amount = wholeDollars($("fbAmt" + S).value);
+      if (!amount) { flash("FAAB is a whole-dollar amount, like 25.", true); $("fbAmt" + S).focus(); return; }
+      const year = Number($("fbYear" + S).value);
+      const have = state[side].faab.find(f => f.year === year);
+      if (have) have.amount += amount; else state[side].faab.push({ year, amount });
+      $("fbAmt" + S).value = "";
+      redraw();
+    });
+    $("fbAmt" + S).addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("fbAdd" + S).click(); } });
   });
 
   combobox("plInC", "plListC", p => { state.condition.subject = p; redraw(); });
+
+  document.querySelectorAll(".kind").forEach(btn => btn.addEventListener("click", () => {
+    state.condition.kind = btn.dataset.kind;
+    redraw();
+    $("condText").focus();
+  }));
+  $("condBy").addEventListener("change", e => { state.condition.decide_by = e.target.value; redraw(); });
 
   $("condOn").addEventListener("change", e => {
     state.conditional = e.target.checked;
@@ -1283,6 +1499,9 @@
 
   [0, 1].forEach(i => {
     const n = i + 1;
+    document.querySelectorAll(`input[name="out${n}"]`).forEach(r => r.addEventListener("change", () => {
+      if (r.checked) { state.scenarios[i].mode = r.value; redraw(); }
+    }));
     $("s" + n + "Add").addEventListener("click", () => {
       const dir = $("s" + n + "Dir").value;
       if (!dir) { flash("Pick both managers first.", true); return; }
@@ -1292,6 +1511,16 @@
         round: Number($("s" + n + "Round").value),
         from, to, via: from, owner: from
       });
+      redraw();
+    });
+    $("s" + n + "FAdd").addEventListener("click", () => {
+      const dir = $("s" + n + "FDir").value;
+      if (!dir) { flash("Pick both managers first.", true); return; }
+      const amount = wholeDollars($("s" + n + "FAmt").value);
+      if (!amount) { flash("FAAB is a whole-dollar amount, like 25.", true); $("s" + n + "FAmt").focus(); return; }
+      const [from, to] = dir.split(">");
+      state.scenarios[i].faab.push({ year: Number($("s" + n + "FYear").value), amount, from, to });
+      $("s" + n + "FAmt").value = "";
       redraw();
     });
   });
@@ -1308,17 +1537,59 @@
     return { bad: false, text: `Weeks ${f}–${t}` };
   }
 
-  /* ---------- preview ---------- */
+  /* ---------- what each branch moves ---------- */
+  function assetBits(s) {
+    return s.players.map(p => `${p.name} (${p.pos})`)
+      .concat(s.picks.map(pickLabel), (s.faab || []).map(faabLabel));
+  }
   function assetPhrase(side) {
-    const s = state[side];
-    const bits = s.players.map(p => `${p.name} (${p.pos})`).concat(s.picks.map(pickLabel));
+    const bits = assetBits(state[side]);
     return bits.length ? bits.join(", ") : null;
   }
+
+  /** Undoing the trade is the trade above, run backwards: every player, pick and dollar
+      goes home. Written out in full on the record, so nothing downstream has to invert it. */
+  function undoMoves() {
+    const back = (side, from, to) => ({
+      players: state[side].players.map(p => ({ ...p, from, to })),
+      picks: state[side].picks.map(p => ({ year: p.year, round: p.round, from, to, via: p.via, owner: from })),
+      faab: state[side].faab.map(f => ({ year: f.year, amount: f.amount, from, to }))
+    });
+    const A = state.a.manager, B = state.b.manager;
+    const x = back("a", B, A), y = back("b", A, B);
+    return { players: x.players.concat(y.players), picks: x.picks.concat(y.picks), faab: x.faab.concat(y.faab) };
+  }
+  function scenarioMoves(i) {
+    const s = state.scenarios[i];
+    if (s.mode === "undo") return undoMoves();
+    if (s.mode === "more") return { players: [], picks: s.picks, faab: s.faab };
+    return { players: [], picks: [], faab: [] };
+  }
+  const moveText = m => m.picks.map(p => `${p.year} ${ord(p.round)} ${shortName(p.from)} → ${shortName(p.to)}`)
+    .concat(m.faab.map(f => `${faabLabel(f)} ${shortName(f.from)} → ${shortName(f.to)}`));
+
+  function undoLines() {
+    return ["a", "b"].map(side => {
+      const what = assetPhrase(side);
+      return what ? `${shortName(state[side].manager)} gets back ${what}` : null;
+    }).filter(Boolean);
+  }
+  function outcomeLines(i) {
+    const s = state.scenarios[i];
+    if (s.mode === "undo") return ["the whole trade is undone"].concat(undoLines().map(l => "    " + l));
+    if (s.mode === "more") {
+      const m = moveText(scenarioMoves(i));
+      return [m.length ? "the trade stands, and also:" : "(nothing added yet)"].concat(m.map(l => "    " + l));
+    }
+    return ["the trade stands"];
+  }
+
+  /* ---------- preview ---------- */
   function buildPreview() {
     const A = state.a.manager, B = state.b.manager;
     if (!A || !B) return { ok: false, text: "Choose a manager on each side to see the trade written out." };
     const aGives = assetPhrase("a"), bGives = assetPhrase("b");
-    if (!aGives && !bGives) return { ok: false, text: "Add at least one player or pick to either side." };
+    if (!aGives && !bGives) return { ok: false, text: "Add at least one player, pick or FAAB to either side." };
 
     const lines = [];
     lines.push(`${shortName(A)} sends  →  ${shortName(B)}`);
@@ -1329,16 +1600,18 @@
     if (state.conditional) {
       const c = state.condition;
       lines.push("");
-      lines.push("CONDITIONAL");
-      lines.push(`    Condition: ${c.text.trim() || "(not written yet)"}`);
-      if (c.subject) lines.push(`    Hinges on: ${c.subject.name} (${c.subject.pos}, ${c.subject.team})`);
-      lines.push(`    Measured:  ${windowText().text}, by ${RANK_TEXT[c.rank]}, ${SCORING_TEXT}`);
-      state.scenarios.forEach((s, i) => {
-        const head = i === 0 ? "If met:     " : "If not:     ";
-        const picks = s.picks.length
-          ? s.picks.map(p => `${p.year} ${ord(p.round)} ${shortName(p.from)} → ${shortName(p.to)}`).join("; ")
-          : "no picks move";
-        lines.push(`    ${head}${picks}`);
+      lines.push("WAITING ON");
+      lines.push(`    ${c.text.trim() || "(not written yet)"}`);
+      if (c.kind === "event") {
+        lines.push(`    The commissioner marks it once it's public` + (c.decide_by ? `, expected by ${fmtDay(c.decide_by)}` : ""));
+      } else if (c.kind === "performance") {
+        if (c.subject) lines.push(`    Hinges on ${c.subject.name} (${c.subject.pos}, ${c.subject.team})`);
+        lines.push(`    Measured over ${windowText().text}, by ${RANK_TEXT[c.rank]}, ${SCORING_TEXT}`);
+      }
+      [0, 1].forEach(i => {
+        const [first, ...rest] = outcomeLines(i);
+        lines.push(`${BRANCH_HEAD[i]}: ${first}`);
+        rest.forEach(l => lines.push(l));
       });
     }
     return { ok: true, text: lines.join("\n") };
@@ -1346,10 +1619,12 @@
 
   /** A pick riding on the condition must appear in the condition only. Same
       year, same round, same original owner in both places means it was entered
-      twice — and then nobody can tell if it moves once or twice. */
+      twice — and then nobody can tell if it moves once or twice. An undone trade
+      lists the same picks on purpose, so it's exempt. */
   function doubleListedPick() {
     const settled = state.a.picks.concat(state.b.picks);
     for (const sc of state.scenarios) {
+      if (sc.mode !== "more") continue;
       for (const p of sc.picks) {
         if (settled.some(t => t.year === p.year && t.round === p.round && t.via === p.via)) {
           return pickLabel(p);
@@ -1361,16 +1636,27 @@
 
   function validate() {
     if (!state.a.manager || !state.b.manager) return "Both managers are required.";
-    if (!assetPhrase("a") && !assetPhrase("b")) return "Add at least one player or pick.";
+    if (!assetPhrase("a") && !assetPhrase("b")) return "Add at least one player, pick or FAAB.";
     if (state.conditional) {
-      if (!state.condition.text.trim()) return "Write out the condition.";
-      if (state.condition.from_week > state.condition.to_week) return "The week range runs backwards.";
-      if (!state.scenarios.some(s => s.picks.length)) return "Add at least one pick to one of the two branches.";
+      const c = state.condition;
+      if (!c.kind) return "Choose how the condition gets decided.";
+      if (!c.text.trim()) return "Write out the condition.";
+      if (c.kind === "performance" && c.from_week > c.to_week) return "The week range runs backwards.";
+      const modes = state.scenarios.map(s => s.mode);
+      if (modes.every(m => m === "stand")) return "Choose what changes for at least one answer — as it stands, the condition does nothing.";
+      if (modes.every(m => m === "undo")) return "The trade is undone either way, so it isn't a trade. Change one of the answers.";
+      const empty = state.scenarios.findIndex(s => s.mode === "more" && !s.picks.length && !s.faab.length);
+      if (empty >= 0) return `Add what changes hands ${BRANCH_HEAD[empty].toLowerCase()}, or pick a different outcome.`;
       const doubled = doubleListedPick();
-      if (doubled) return `The ${doubled} is listed both in the trade and under the condition — a conditional pick belongs only under the condition.`;
+      if (doubled) return `The ${doubled} is in the trade and also in an extra move — a pick that rides on the condition belongs only under the condition.`;
     }
     return null;
   }
+
+  const CONDITION_PLACEHOLDER = {
+    performance: "e.g. \"Ashton Jeanty finishes as a top 10 RB\"",
+    event: "e.g. \"Travis Kelce retires before the 2027 season\"",
+  };
 
   function redraw() {
     refreshViaSelects();
@@ -1380,13 +1666,32 @@
                   i => state[side].players.splice(i, 1), false);
       renderChips($("pkChips" + S), state[side].picks, pickLabel,
                   i => state[side].picks.splice(i, 1), true);
+      renderChips($("fbChips" + S), state[side].faab, faabLabel,
+                  i => state[side].faab.splice(i, 1), true);
     });
     renderChips($("plChipsC"), state.condition.subject ? [state.condition.subject] : [],
                 p => `${p.name} · ${p.pos}`, () => { state.condition.subject = null; }, false);
+
+    const kind = state.condition.kind;
+    document.querySelectorAll(".kind").forEach(b => b.setAttribute("aria-checked", String(b.dataset.kind === kind)));
+    $("condWhat").hidden = !kind;
+    $("perfBits").hidden = kind !== "performance";
+    $("eventBits").hidden = kind !== "event";
+    $("condText").placeholder = CONDITION_PLACEHOLDER[kind] || "";
+
+    const undo = undoLines();
     [0, 1].forEach(i => {
-      renderChips($("s" + (i + 1) + "Chips"), state.scenarios[i].picks,
+      const n = i + 1, sc = state.scenarios[i];
+      document.querySelectorAll(`input[name="out${n}"]`).forEach(r => { r.checked = r.value === sc.mode; });
+      $("s" + n + "Undo").hidden = sc.mode !== "undo";
+      $("s" + n + "Undo").textContent = undo.length ? undo.join("\n") : "Fill in the trade above first.";
+      $("s" + n + "More").hidden = sc.mode !== "more";
+      renderChips($("s" + n + "Chips"), sc.picks,
                   p => `${p.year} ${ord(p.round)} · ${shortName(p.from)}→${shortName(p.to)}`,
-                  k => state.scenarios[i].picks.splice(k, 1), true);
+                  k => sc.picks.splice(k, 1), true);
+      renderChips($("s" + n + "FChips"), sc.faab,
+                  f => `${faabLabel(f)} · ${shortName(f.from)}→${shortName(f.to)}`,
+                  k => sc.faab.splice(k, 1), true);
     });
 
     const w = windowText();
@@ -1410,33 +1715,47 @@
   }
 
   /* ---------- record ---------- */
-  function record() {
+  function conditionRecord() {
     const c = state.condition;
+    if (c.kind === "event") {
+      return { kind: "event", text: c.text.trim(), decide_by: c.decide_by || null, settle_when: "commissioner_call" };
+    }
+    return {
+      kind: "performance",
+      text: c.text.trim(),
+      subject_player: c.subject,
+      scoring: SCORING,
+      rank_by: c.rank,
+      from_week: c.from_week,
+      to_week: c.to_week,
+      window_text: windowText().text
+    };
+  }
+
+  /** Each branch carries the moves it makes, written out in full, whatever the outcome. An
+      undone trade also says so (`reverse`) and lists the players, which ESPN moves by hand. */
+  function scenarioRecord(i) {
+    const m = scenarioMoves(i);
+    const out = { branch: i === 0 ? "if_true" : "if_false", picks: m.picks, faab: m.faab };
+    if (state.scenarios[i].mode === "undo") { out.reverse = true; out.players = m.players; }
+    return out;
+  }
+
+  function record() {
     return {
       season: SEASON,
       filed_by: state.filedBy ? byId(state.filedBy).name : null,
       side_a: {
         manager_id: state.a.manager, manager: byId(state.a.manager).name,
-        players: state.a.players, picks: state.a.picks
+        players: state.a.players, picks: state.a.picks, faab: state.a.faab
       },
       side_b: {
         manager_id: state.b.manager, manager: byId(state.b.manager).name,
-        players: state.b.players, picks: state.b.picks
+        players: state.b.players, picks: state.b.picks, faab: state.b.faab
       },
       conditional: state.conditional,
-      condition: state.conditional ? {
-        text: c.text.trim(),
-        subject_player: c.subject,
-        scoring: SCORING,
-        rank_by: c.rank,
-        from_week: c.from_week,
-        to_week: c.to_week,
-        window_text: windowText().text
-      } : null,
-      scenarios: state.conditional ? state.scenarios.map((s, i) => ({
-        branch: i === 0 ? "if_true" : "if_false",
-        picks: s.picks
-      })) : []
+      condition: state.conditional ? conditionRecord() : null,
+      scenarios: state.conditional ? [0, 1].map(scenarioRecord) : []
     };
   }
 
@@ -1467,7 +1786,7 @@
 
   function sideText(s) {
     const bits = (s.players || []).map(p => `${p.name} (${p.pos})`)
-      .concat((s.picks || []).map(p => `${p.year} ${ord(p.round)}`));
+      .concat((s.picks || []).map(p => `${p.year} ${ord(p.round)}`), (s.faab || []).map(faabLabel));
     return bits.length ? bits.join(", ") : "nothing";
   }
   /* Cuts an older record's full name to the first. Labels like "Manager 1" or
@@ -1478,6 +1797,14 @@
   };
   const nameOf = v => (byId(v) ? shortName(v) : v);
 
+  /** One branch of a filed condition, in words. */
+  function scenarioText(s) {
+    if (s.reverse) return "the whole trade is undone";
+    const moves = (s.picks || []).map(p => `${p.year} ${ord(p.round)} ${nameOf(p.from)} → ${nameOf(p.to)}`)
+      .concat((s.faab || []).map(f => `${faabLabel(f)} ${nameOf(f.from)} → ${nameOf(f.to)}`));
+    return moves.length ? moves.join("; ") : "the trade stands";
+  }
+
   function entryNode(r) {
     const div = document.createElement("div");
     div.className = "entry" + (r.example ? " example" : "");
@@ -1486,7 +1813,11 @@
 
     const badge = document.createElement("span");
     if (r.example) { badge.className = "badge ex"; badge.textContent = "Example"; }
-    else if (r.status === "resolved") { badge.className = "badge clean"; badge.textContent = "Resolved"; }
+    else if (r.status === "resolved") {
+      const br = settledBranch(r);
+      badge.className = "badge clean";
+      badge.textContent = br === "if_true" ? "Resolved · it happened" : br === "if_false" ? "Resolved · it didn't" : "Resolved";
+    }
     else if (r.conditional) { badge.className = "badge cond"; badge.textContent = "Conditional"; }
     else { badge.className = "badge clean"; badge.textContent = "Settled"; }
     top.appendChild(badge);
@@ -1516,23 +1847,26 @@
       const q = document.createElement("span");
       q.className = "q"; q.textContent = "Condition — ";
       c.append(q, document.createTextNode(r.condition.text));
+      const taken = settledBranch(r);
       (r.scenarios || []).forEach(s => {
         const line = document.createElement("div");
         line.style.marginTop = "4px";
-        const picks = (s.picks || []).length
-          ? s.picks.map(p => `${p.year} ${ord(p.round)} ${nameOf(p.from)} → ${nameOf(p.to)}`).join("; ")
-          : "no picks move";
-        const head = s.branch === "if_true" ? "If met" : "If not";
-        line.textContent = `${head}: ${picks}` + (s.label ? `  (${s.label})` : "");
+        const head = s.branch === "if_true" ? "If it happens" : "If it doesn't";
+        line.textContent = `${head}: ${scenarioText(s)}` + (s.label ? `  (${s.label})` : "");
+        if (taken === s.branch) line.style.fontWeight = "700";
+        else if (taken) line.style.opacity = ".55";
         c.appendChild(line);
       });
       const terms = document.createElement("div");
       terms.className = "entry-terms";
-      terms.textContent = [
-        r.condition.window_text || `Weeks ${r.condition.from_week}–${r.condition.to_week}`,
-        RANK_TEXT[r.condition.rank_by] || r.condition.rank_by,
-        r.condition.scoring === "ppr" ? SCORING_TEXT : r.condition.scoring
-      ].join("  ·  ");
+      terms.textContent = r.condition.kind === "event"
+        ? ["the commissioner marks it", r.condition.decide_by && "expected by " + fmtDay(r.condition.decide_by)]
+            .filter(Boolean).join("  ·  ")
+        : [
+            r.condition.window_text || `Weeks ${r.condition.from_week}–${r.condition.to_week}`,
+            RANK_TEXT[r.condition.rank_by] || r.condition.rank_by,
+            r.condition.scoring === "ppr" ? SCORING_TEXT : r.condition.scoring
+          ].join("  ·  ");
       c.appendChild(terms);
       div.appendChild(c);
     }
@@ -1574,7 +1908,7 @@
   const SETTLES = {
     regular_season_end: "settles after the regular season",
     playoffs_end: "settles after the playoffs",
-    commissioner_call: "commissioner settles it",
+    commissioner_call: "the commissioner marks it",
   };
   const pickName = p => `${who(p.orig)}'s ${p.year} ${ord(p.round)}`;
   const condTag = n => n < 26 ? String.fromCharCode(65 + n) : "C" + (n + 1);
@@ -1659,10 +1993,26 @@
     const ul = document.createElement("ul"); ul.className = "cb-opts";
     ["if_true", "if_false"].forEach(br => {
       const opts = cond.options.filter(o => o.branch === br);
+      const sc = (t.scenarios || []).find(x => x.branch === br) || {};
       const li = document.createElement("li");
       const b = document.createElement("b"); b.textContent = BRANCH[br];
       li.appendChild(b);
-      if (!opts.length) { li.appendChild(document.createTextNode("no picks move")); ul.appendChild(li); return; }
+      if (sc.reverse) {
+        li.appendChild(document.createTextNode("the whole trade is undone"));
+        ul.appendChild(li);
+        opts.forEach(o => {
+          const row = document.createElement("li");
+          row.append(document.createElement("b"), document.createTextNode(`${pickName(o.pick)} → ${who(o.to)}`));
+          if (o === here) row.classList.add("here");
+          ul.appendChild(row);
+        });
+        return;
+      }
+      if (!opts.length) {
+        li.appendChild(document.createTextNode((sc.faab || []).length ? "no picks move" : "the trade stands"));
+        ul.appendChild(li);
+        return;
+      }
       opts.forEach((o, i) => {
         const row = i === 0 ? li : document.createElement("li");
         if (i > 0) { const pad = document.createElement("b"); row.appendChild(pad); }
@@ -1673,7 +2023,8 @@
     });
 
     el.append(h, q, ul);
-    const meta = [c.window_text, SETTLES[c.settle_when]].filter(Boolean).join(" · ");
+    const meta = [c.window_text, SETTLES[c.settle_when], c.decide_by && "expected by " + fmtDay(c.decide_by)]
+      .filter(Boolean).join(" · ");
     if (meta) { const m = document.createElement("div"); m.className = "cb-m"; m.textContent = meta; el.appendChild(m); }
     return el;
   }
@@ -1870,6 +2221,82 @@
       });
 
       if (selectedPick && board.selectedRow === m.id) row.appendChild(detailNode(selectedPick));
+      el.appendChild(row);
+    });
+    renderFaab();
+  }
+
+  /* ---------- FAAB owed ----------
+     Every dollar of traded FAAB, replayed the same way as the picks: a trade's own FAAB
+     counts as soon as it's filed, a condition's once it's decided, and an undecided one
+     shows on both managers as dashed. */
+  function faabMoves(trades) {
+    const out = [];
+    trades.forEach(t => {
+      const A = mgrId(t.side_a.manager_id), B = mgrId(t.side_b.manager_id);
+      (t.side_a.faab || []).forEach(f => out.push({ year: Number(f.year), amount: Number(f.amount), from: A, to: B, t }));
+      (t.side_b.faab || []).forEach(f => out.push({ year: Number(f.year), amount: Number(f.amount), from: B, to: A, t }));
+      if (!t.conditional) return;
+      const taken = settledBranch(t);
+      if (!taken && t.status === "resolved") return;
+      (t.scenarios || []).forEach(s => {
+        if (taken && s.branch !== taken) return;
+        (s.faab || []).forEach(f => out.push({
+          year: Number(f.year), amount: Number(f.amount), from: mgrId(f.from), to: mgrId(f.to), t,
+          pending: taken ? null : s.branch
+        }));
+      });
+    });
+    return out;
+  }
+
+  function renderFaab() {
+    const moves = faabMoves(allTrades);
+    $("faabBoard").hidden = !moves.length;
+    if (!moves.length) return;
+    const years = [...new Set(moves.map(m => m.year))].sort();
+    const el = $("faabGrid");
+    el.innerHTML = "";
+    el.style.setProperty("--years", years.length);
+
+    const head = document.createElement("div"); head.className = "brow head";
+    const h0 = document.createElement("div"); h0.textContent = "Manager"; head.appendChild(h0);
+    years.forEach(y => { const h = document.createElement("div"); h.className = "yr"; h.textContent = y; head.appendChild(h); });
+    el.appendChild(head);
+
+    const signed = (n, cls) => {
+      const e = document.createElement("span");
+      e.className = cls || (n > 0 ? "up" : n < 0 ? "down" : "zero");
+      e.textContent = n === 0 ? "—" : (n > 0 ? "+" : "−") + money(Math.abs(n));
+      return e;
+    };
+    ACTIVE.filter(m => moves.some(x => x.from === m.id || x.to === m.id)).forEach(m => {
+      const row = document.createElement("div"); row.className = "brow";
+      const info = document.createElement("div"); info.className = "bmgr";
+      const nm = document.createElement("div"); nm.className = "nm"; nm.textContent = m.name;
+      const tm = document.createElement("div"); tm.className = "tm"; tm.textContent = m.team_name || "";
+      info.append(nm, tm);
+      row.appendChild(info);
+
+      years.forEach(y => {
+        const cell = document.createElement("div"); cell.className = "fcell";
+        const tag = document.createElement("span"); tag.className = "yr-tag"; tag.textContent = y;
+        cell.appendChild(tag);
+        const mine = moves.filter(x => x.year === y && (x.from === m.id || x.to === m.id));
+        const sign = x => (x.to === m.id ? 1 : -1) * x.amount;
+        const net = mine.filter(x => !x.pending).reduce((a, x) => a + sign(x), 0);
+        const n = signed(net);
+        n.title = mine.filter(x => !x.pending)
+          .map(x => `${who(x.from)} → ${who(x.to)} ${money(x.amount)}, filed ${fmtDate(x.t.filed_at)}`).join("\n");
+        cell.appendChild(n);
+        mine.filter(x => x.pending).forEach(x => {
+          const pd = signed(sign(x), "pend");
+          pd.textContent += " " + BRANCH[x.pending];
+          pd.title = `${who(x.from)} → ${who(x.to)} ${BRANCH[x.pending]}: ${(x.t.condition || {}).text || "condition not written out"}`;
+          cell.appendChild(pd);
+        });
+        row.appendChild(cell);
+      });
       el.appendChild(row);
     });
   }
@@ -2109,14 +2536,14 @@
   /** Empty the form. After a filing the managers stay put (the same person often files
       again); `full` clears them too, for leaving a commissioner correction. */
   function clearForm(full) {
-    state.a.players = []; state.a.picks = [];
-    state.b.players = []; state.b.picks = [];
-    state.condition = { text: "", subject: null,
+    state.a.players = []; state.a.picks = []; state.a.faab = [];
+    state.b.players = []; state.b.picks = []; state.b.faab = [];
+    state.condition = { kind: null, text: "", subject: null, decide_by: "",
                         rank: full ? "total" : state.condition.rank, from_week: 1, to_week: REG_WEEKS };
-    state.scenarios = [ { picks: [] }, { picks: [] } ];
+    state.scenarios = blankScenarios();
     state.conditional = false;
     $("condOn").checked = false; $("condBody").hidden = true;
-    $("condText").value = "";
+    $("condText").value = ""; $("condBy").value = "";
     $("wkFrom").value = "1"; $("wkTo").value = String(REG_WEEKS);
     if (full) {
       state.a.manager = ""; state.b.manager = ""; state.filedBy = "";
@@ -2142,23 +2569,32 @@
       players: (s.players || []).map(p => ({ id: p.id, name: p.name, pos: p.pos, team: p.team })),
       picks: (s.picks || []).map(p => ({
         year: Number(p.year), round: Number(p.round), via: mgrId(p.via || owner), owner
-      }))
+      })),
+      faab: (s.faab || []).map(f => ({ year: Number(f.year), amount: Number(f.amount) }))
     });
     state.a = side(r.side_a, A);
     state.b = side(r.side_b, B);
     state.conditional = !!r.conditional;
     const c = r.condition || {};
     state.condition = {
+      // records filed before conditions had kinds were all stats/standings ones
+      kind: c.kind || (r.conditional ? "performance" : null),
       text: c.text || "", subject: c.subject_player || null, rank: c.rank_by || "total",
-      from_week: Number(c.from_week) || 1, to_week: Number(c.to_week) || REG_WEEKS
+      from_week: Number(c.from_week) || 1, to_week: Number(c.to_week) || REG_WEEKS,
+      decide_by: c.decide_by || ""
     };
     state.scenarios = ["if_true", "if_false"].map(br => {
-      const s = (r.scenarios || []).find(x => x.branch === br);
-      return { picks: ((s && s.picks) || []).map(p => {
+      const s = (r.scenarios || []).find(x => x.branch === br) || {};
+      // an undone trade's moves are regenerated from the trade itself, so they can't drift from it
+      if (s.reverse) return { mode: "undo", picks: [], faab: [] };
+      const picks = (s.picks || []).map(p => {
         const from = mgrId(p.from);
         return { year: Number(p.year), round: Number(p.round), from, to: mgrId(p.to),
                  via: mgrId(p.via || from), owner: mgrId(p.owner || from) };
-      }) };
+      });
+      const faab = (s.faab || []).map(f => ({ year: Number(f.year), amount: Number(f.amount),
+                                              from: mgrId(f.from), to: mgrId(f.to) }));
+      return { mode: picks.length || faab.length ? "more" : "stand", picks, faab };
     });
     const filer = r.filed_by ? mgrId(r.filed_by) : "";
     state.filedBy = byId(filer) ? filer : "";
@@ -2166,6 +2602,7 @@
     $("mgrA").value = A; $("mgrB").value = B; $("filedBy").value = state.filedBy;
     $("condOn").checked = state.conditional; $("condBody").hidden = !state.conditional;
     $("condText").value = state.condition.text;
+    $("condBy").value = state.condition.decide_by;
     $("condRank").value = state.condition.rank;
     $("wkFrom").value = String(state.condition.from_week);
     $("wkTo").value = String(state.condition.to_week);
@@ -2197,14 +2634,17 @@
   $("editCancel").addEventListener("click", () => { stopEdit(); showTab("commish"); });
 
   /** The form only models some fields. Anything else on the original record (a
-      scenario's label, a condition's settle_when) carries through untouched. */
+      scenario's label, a condition's settle_when) carries through untouched — unless the
+      condition changed kind, when the old kind's fields would only be noise. */
   function correctedRecord() {
     const fresh = record(), orig = editing;
+    const old = orig.condition || {};
+    const sameKind = fresh.condition && (old.kind || "performance") === fresh.condition.kind;
     return {
       ...orig, ...fresh,
       season: orig.season,
       filed_by: fresh.filed_by || orig.filed_by || null,
-      condition: fresh.condition ? { ...(orig.condition || {}), ...fresh.condition } : null,
+      condition: fresh.condition ? { ...(sameKind ? old : {}), ...fresh.condition } : null,
       scenarios: fresh.scenarios.map(s => {
         const o = (orig.scenarios || []).find(x => x.branch === s.branch);
         return o && o.label ? { ...s, label: o.label } : s;
@@ -2256,6 +2696,12 @@
       const id = document.createElement("span");
       id.className = "entry-id"; id.textContent = "#" + String(t.id).slice(0, 8);
       const tools = document.createElement("span"); tools.className = "entry-tools";
+      if (t.conditional && t.status === "pending_condition") {
+        tools.append(toolButton("It happened", () => resolveTrade(t, "if_true")),
+                     toolButton("It didn't", () => resolveTrade(t, "if_false")));
+      } else if (t.conditional && t.status === "resolved") {
+        tools.append(toolButton("Reopen", () => resolveTrade(t, null)));
+      }
       tools.append(toolButton("Edit", () => startEdit(t)),
                    toolButton("Delete", () => deleteTrade(t), true));
       top.append(id, tools);
@@ -2273,6 +2719,35 @@
         await loadLedger();
         await loadLog(pw);
         commishFlash("Deleted. Restore it from the log if that was a mistake.", false);
+      }
+    });
+  }
+
+  /** Settling a condition is one click: say which way it went, and the branch's moves
+      happen on the pick board and FAAB owed. `branch` null puts it back to undecided. */
+  function resolveTrade(t, branch) {
+    const c = t.condition || {};
+    const s = (t.scenarios || []).find(x => x.branch === branch) || {};
+    let what, title, go;
+    if (!branch) {
+      title = "Reopen the condition"; go = "Reopen it";
+      what = `“${c.text}” goes back to undecided, and whatever it moved goes back with it.`;
+    } else {
+      title = branch === "if_true" ? "It happened" : "It didn't happen"; go = "Settle it";
+      const players = (s.players || []).length
+        ? ` Players aren't tracked here: move ${s.players.map(p => p.name).join(", ")} back in ESPN yourself.` : "";
+      what = `“${c.text}” — ${branch === "if_true" ? "it happened" : "it didn't happen"}, so ` +
+        (s.reverse ? "the whole trade is undone." + players
+                   : scenarioText(s) === "the trade stands" ? "the trade stands and nothing else moves."
+                   : "this moves: " + scenarioText(s) + ".");
+    }
+    askPassword({
+      title, go, commish: true, note: true, what,
+      run: async (pw, note) => {
+        await api("/commish/resolve/" + t.id, { method: "POST", headers: commishAuth(pw), body: JSON.stringify({ branch, note }) });
+        await loadLedger();
+        await loadLog(pw);
+        commishFlash(branch ? "Settled. The pick board follows it." : "Reopened.", false);
       }
     });
   }
@@ -2331,12 +2806,14 @@
     }
   });
 
-  const ACTION = { edit: "Edited", delete: "Deleted", restore: "Restored" };
+  const ACTION = { edit: "Edited", delete: "Deleted", restore: "Restored", resolve: "Settled", reopen: "Reopened" };
   const snapText = s => {
     if (!s) return "not on the record";
-    const r = s.record;
+    const r = s.record, br = settledBranch({ ...r, status: s.status, resolution: s.resolution });
     return `${firstName(r.side_a.manager)} sent ${sideText(r.side_a)}; ` +
-           `${firstName(r.side_b.manager)} sent ${sideText(r.side_b)}` + (r.conditional ? "  (conditional)" : "");
+           `${firstName(r.side_b.manager)} sent ${sideText(r.side_b)}` +
+           (!r.conditional ? "" : br ? `  (condition settled: ${br === "if_true" ? "it happened" : "it didn't"})`
+                                     : "  (conditional, undecided)");
   };
 
   function renderLog(log) {

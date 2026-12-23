@@ -26,7 +26,7 @@ CREATE TABLE IF NOT EXISTS corrections (
   id          TEXT PRIMARY KEY,
   trade_id    TEXT NOT NULL,
   at          TEXT NOT NULL,                -- ISO 8601, worker clock
-  action      TEXT NOT NULL,                -- edit | delete | restore
+  action      TEXT NOT NULL,                -- edit | delete | restore | resolve | reopen
   note        TEXT,
   before_json TEXT,
   after_json  TEXT

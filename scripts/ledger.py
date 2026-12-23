@@ -57,7 +57,18 @@ def first_name(v) -> str:
 def describe(side: dict) -> str:
     bits = [f"{p['name']} ({p['pos']})" for p in side.get("players", [])]
     bits += [f"{p['year']} {ORD.get(p['round'], p['round'])}" for p in side.get("picks", [])]
+    bits += [f"${f['amount']} of {f['year']} FAAB" for f in side.get("faab", [])]
     return ", ".join(bits) or "nothing"
+
+
+def branch_text(s: dict) -> str:
+    if s.get("reverse"):
+        return "the whole trade is undone"
+    moves = [f"{p['year']} {ORD.get(p['round'], p['round'])} {first_name(p.get('from'))}"
+             f" -> {first_name(p.get('to'))}" for p in s.get("picks", [])]
+    moves += [f"${f['amount']} of {f['year']} FAAB {first_name(f.get('from'))} -> {first_name(f.get('to'))}"
+              for f in s.get("faab", [])]
+    return "; ".join(moves) or "the trade stands"
 
 
 def show(trades: list[dict]) -> None:
@@ -73,14 +84,16 @@ def show(trades: list[dict]) -> None:
         c = t.get("condition")
         if c:
             print(f"  Condition : {c.get('text')}")
-            print(f"  Measured  : {c.get('window_text')} · {c.get('rank_by')} · {c.get('scoring')}")
+            if c.get("kind") == "event":
+                by = f", expected by {c['decide_by']}" if c.get("decide_by") else ""
+                print(f"  Decided   : the commissioner marks it{by}")
+            else:
+                print(f"  Measured  : {c.get('window_text')} · {c.get('rank_by')} · {c.get('scoring')}")
+            res = t.get("resolution") or {}
             for s in t.get("scenarios", []):
-                picks = "; ".join(
-                    f"{p['year']} {ORD.get(p['round'], p['round'])} {first_name(p.get('from'))}"
-                    f" -> {first_name(p.get('to'))}" for p in s.get("picks", [])
-                ) or "no picks move"
                 head = "Yes" if s.get("branch") == "if_true" else "No "
-                print(f"    {head}: {s.get('label') or '—'} — {picks}")
+                took = "  <- what happened" if res.get("branch") == s.get("branch") else ""
+                print(f"    {head}: {s.get('label') or '—'} — {branch_text(s)}{took}")
     print(f"\n{len(trades)} trade(s).")
 
 
